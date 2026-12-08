@@ -1,0 +1,252 @@
+import { useEffect, useMemo, useRef, useState, Fragment } from 'react'
+import MiniSearch from 'minisearch'
+import { norm, WORD, words } from './norm.js'
+
+const ROUTE = () => decodeURIComponent(location.hash.replace(/^#/, ''))
+const go = (h) => { location.hash = h }
+const Icon = {
+  search: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>,
+  tag: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 12V4h8l10 10-8 8L3 12Z" /><circle cx="7.5" cy="7.5" r="1.5" /></svg>,
+  close: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 6l12 12M18 6 6 18" /></svg>,
+}
+
+export default function App() {
+  const [data, setData] = useState(null)
+  const [err, setErr] = useState(null)
+  const [route, setRoute] = useState(ROUTE())
+  const [word, setWord] = useState(null) // {entry, key}
+  const [query, setQuery] = useState('')
+
+  useEffect(() => {
+    fetch('./data.json').then(r => r.json()).then(setData).catch(e => setErr(String(e)))
+    const on = () => { setRoute(ROUTE()); setWord(null) }
+    addEventListener('hashchange', on)
+    return () => removeEventListener('hashchange', on)
+  }, [])
+
+  const db = useMemo(() => data && buildDb(data), [data])
+
+  useEffect(() => {
+    const m = route.match(/^k-(\d+)-(\d+)-s(\d+)$/)
+    if (m) setTimeout(() => document.getElementById('s' + m[3])?.scrollIntoView({ block: 'center' }), 60)
+    else if (!route.startsWith('search')) scrollTo(0, 0)
+  }, [route, db])
+
+  if (err) return <p className="wrap empty">Could not load the poems: {err}</p>
+  if (!db) return <p className="wrap empty">Loading Kalam-e-Raza…</p>
+
+  const openWord = (key, id) => setWord({ entry: db.dict[id], key })
+  const search = (q) => { setQuery(q); go('search') }
+  let view
+  const k = route.match(/^k-(\d+)-(\d+)(?:-s(\d+))?$/)
+  if (k) view = <Poem db={db} poem={db.byId[k[1] + '-' + k[2]]} target={k[3]} word={word} onWord={openWord} />
+  else if (route === 'themes') view = <Themes db={db} />
+  else if (route.startsWith('theme-')) view = <Theme db={db} id={route.slice(6)} word={word} onWord={openWord} />
+  else if (route === 'search') view = <Search db={db} q={query} setQ={setQuery} word={word} onWord={openWord} />
+  else view = <Home db={db} onSearch={search} word={word} onWord={openWord} />
+
+  return <>
+    <header className="top">
+      <a className="brand" href="#">Kalam-e-Raza<small>Hadaiq-e-Bakhshish · Roman Urdu</small></a>
+      <button className="ib" aria-label="Themes" onClick={() => go('themes')}>{Icon.tag}</button>
+      <button className="ib" aria-label="Search" onClick={() => go('search')}>{Icon.search}</button>
+    </header>
+    <main>{view}</main>
+    <footer className="wrap">
+      Poetry of Ala Hazrat Imam Ahmed Raza Khan (1856–1921). Transliteration from <i>Hadaa’iq e Bakhshish</i>, transliterated and translated by Muhammad Afthab Cassim Qaadiri Razvi Noori, Imam Mustafa Raza Research Centre, Durban. Prototype for review: theme tags and word meanings are drafts awaiting scholarly checking.
+    </footer>
+    {word && <WordSheet w={word} onClose={() => setWord(null)} onFind={(q) => { setWord(null); search(q) }} />}
+  </>
+}
+
+function buildDb(data) {
+  const byId = {}, shers = []
+  data.poems.forEach((p, pi) => {
+    byId[p.id] = p
+    p.s.forEach((s, si) => shers.push({ id: `${p.id}-s${si + 1}`, p, si, s }))
+  })
+  const ms = new MiniSearch({
+    fields: ['text'], storeFields: [],
+    tokenize: (t) => words(t), processTerm: (t) => norm(t) || null,
+    searchOptions: { prefix: (t) => t.length >= 4, fuzzy: (t) => (t.length > 4 ? 0.2 : 0) },
+  })
+  ms.addAll(shers.map((x, i) => ({ id: i, text: x.s.l.join(' ') })))
+  const themeCount = {}
+  shers.forEach(x => x.s.t.forEach(t => (themeCount[t] = (themeCount[t] || 0) + 1)))
+  const themes = data.themes.map(t => ({ ...t, n: themeCount[t.id] || 0 }))
+  const theme = Object.fromEntries(themes.map(t => [t.id, t]))
+  return { ...data, byId, shers, ms, themes, theme }
+}
+
+function Verse({ lines, word, onWord, idx }) {
+  return <p className="v">{lines.map((l, i) => <span className="ln" key={i}>{l.split(WORD).map((part, j) => {
+    if (j % 2 === 0) return <Fragment key={j}>{part}</Fragment>
+    const key = norm(part), id = idx[key]
+    if (id === undefined) return <Fragment key={j}>{part}</Fragment>
+    const on = word && word.key === key + '@' + i + '@' + j + '@' + lines[0]
+    return <button key={j} className={'w' + (on ? ' on' : '')} onClick={() => onWord(key + '@' + i + '@' + j + '@' + lines[0], id)}>{part}</button>
+  })}</span>)}</p>
+}
+
+function Sher({ db, x, n, word, onWord, showFrom, target }) {
+  const [copied, setCopied] = useState(false)
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(x.s.l.join('\n') + '\n— Ala Hazrat, ' + x.p.title); setCopied(true); setTimeout(() => setCopied(false), 1500) } catch { }
+  }
+  return <article className={'sher' + (target ? ' target' : '')} id={'s' + n}>
+    <Verse lines={x.s.l} word={word} onWord={onWord} idx={db.idx} />
+    {showFrom && <div className="from">from <a href={`#k-${x.p.id}-s${n}`}>{x.p.title}</a></div>}
+    <div className="sfoot">
+      {!showFrom && <span className="sno">{n}</span>}
+      {showFrom && <span className="sno" />}
+      {x.s.t.map(t => <button className="tag" key={t} onClick={() => go('theme-' + t)}>{db.theme[t]?.name}</button>)}
+      <button className="btn" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
+    </div>
+  </article>
+}
+
+function Home({ db, onSearch, word, onWord }) {
+  const [vol, setVol] = useState(1)
+  const [q, setQ] = useState('')
+  const now = new Date()
+  const day = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(now.getFullYear(), 0, 0)) / 864e5)
+  const daily = db.shers[(day * 37) % db.shers.length]
+  const list = db.poems.filter(p => p.v === vol)
+  return <>
+    <section className="hero"><div className="wrap">
+      <h1>The na’at of Ala Hazrat, in Roman Urdu</h1>
+      <p>Read all {db.poems.length} kalaam of Hadaiq-e-Bakhshish. Tap an underlined word for its meaning, or find couplets by theme.</p>
+      <form className="sbox" onSubmit={e => { e.preventDefault(); onSearch(q) }}>
+        <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search: qabr, Madina, intercession…" aria-label="Search the poems" enterKeyHint="search" />
+        <button className="ib" aria-label="Search">{Icon.search}</button>
+      </form>
+    </div></section>
+    <div className="wrap">
+      <div className="daily">
+        <div className="lbl">Sher of the day</div>
+        <Sher db={db} x={daily} n={daily.si + 1} word={word} onWord={onWord} showFrom />
+      </div>
+      <h2 className="sec">Browse by theme</h2>
+      <div className="chips">{db.themes.map(t => <button key={t.id} className="chip" onClick={() => go('theme-' + t.id)}>{t.name}<b>{t.n}</b></button>)}</div>
+      <h2 className="sec">All kalaam</h2>
+      <div className="tabs" role="tablist">{[1, 2].map(v => <button key={v} role="tab" aria-selected={vol === v} className={'tab' + (vol === v ? ' on' : '')} onClick={() => setVol(v)}>Volume {v} · {db.poems.filter(p => p.v === v).length}</button>)}</div>
+      {list.map(p => <button key={p.id} className="row" onClick={() => go('k-' + p.id)}><span className="num">{p.n}</span><span className="t">{p.title}</span><span className="c">{p.s.length}</span></button>)}
+    </div>
+  </>
+}
+
+function Poem({ db, poem, target, word, onWord }) {
+  if (!poem) return <p className="wrap empty">Kalaam not found. <a href="#">Back to all kalaam</a></p>
+  const i = db.poems.indexOf(poem), prev = db.poems[i - 1], next = db.poems[i + 1]
+  return <div className="wrap">
+    <div className="ph">
+      <button className="back" onClick={() => history.length > 1 ? history.back() : go('')}>‹ Back</button>
+      <h1>{poem.title}</h1>
+      <div className="meta"><span>Volume {poem.v}, kalaam {poem.n}</span><span>{poem.s.length} {poem.s.length === 1 ? 'stanza' : 'stanzas'}</span><span>Book page {poem.page}</span></div>
+      {poem.th.length > 0 && <div className="chips" style={{ marginTop: 10 }}>{poem.th.map(t => <button key={t} className="chip" onClick={() => go('theme-' + t)}>{db.theme[t].name}</button>)}</div>}
+    </div>
+    {poem.s.map((s, si) => <Sher key={si} db={db} x={{ s, p: poem, si }} n={si + 1} target={String(si + 1) === target} word={word} onWord={onWord} />)}
+    <div className="chips" style={{ justifyContent: 'space-between', marginTop: 18 }}>
+      {prev ? <button className="btn" onClick={() => go('k-' + prev.id)}>‹ {prev.title.slice(0, 28)}</button> : <span />}
+      {next && <button className="btn" onClick={() => go('k-' + next.id)}>{next.title.slice(0, 28)} ›</button>}
+    </div>
+  </div>
+}
+
+function Themes({ db }) {
+  return <div className="wrap">
+    <div className="ph"><h1>Themes</h1><div className="meta">Each couplet is tagged on its own, so a theme lists the exact sher, not just the poem.</div></div>
+    {db.themes.map(t => <button key={t.id} className="row" onClick={() => go('theme-' + t.id)}><span className="t">{t.name}<div className="lbl" style={{ fontFamily: 'Source Sans 3' }}>{t.desc}</div></span><span className="c">{t.n}</span></button>)}
+    <p className="draft">Tags are drafts made from keyword rules and still need review by a scholar.</p>
+  </div>
+}
+
+function Paged({ items, render }) {
+  const [n, setN] = useState(25)
+  useEffect(() => setN(25), [items])
+  return <>{items.slice(0, n).map(render)}{items.length > n && <button className="btn more" onClick={() => setN(n + 25)}>Show more ({items.length - n} left)</button>}</>
+}
+
+function Theme({ db, id, word, onWord }) {
+  const t = db.theme[id]
+  const items = useMemo(() => db.shers.filter(x => x.s.t.includes(id)), [db, id])
+  if (!t) return <p className="wrap empty">Theme not found.</p>
+  return <div className="wrap">
+    <div className="ph">
+      <button className="back" onClick={() => go('themes')}>‹ All themes</button>
+      <h1>{t.name}</h1><div className="meta"><span>{t.desc}</span><span>{items.length} couplets</span></div>
+    </div>
+    <Paged items={items} render={x => <Sher key={x.id} db={db} x={x} n={x.si + 1} word={word} onWord={onWord} showFrom />} />
+  </div>
+}
+
+// English words in the query are matched against dictionary meanings, so "grave" also searches qabr, lahad, gor, turbat.
+function expand(db, q) {
+  const eng = q.toLowerCase().match(/[a-z]+/g) || []
+  const hits = new Set()
+  for (const w of eng) {
+    if (w.length < 4) continue
+    const re = new RegExp('\\b' + w + '\\b')
+    db.dict.forEach(e => { if (e.m.some(m => re.test(m.toLowerCase()))) hits.add(e.w) })
+  }
+  return [...hits].slice(0, 8)
+}
+
+function Search({ db, q, setQ, word, onWord }) {
+  const [th, setTh] = useState('')
+  const inp = useRef()
+  useEffect(() => { inp.current?.focus() }, [])
+  const ex = useMemo(() => (q.trim() ? expand(db, q) : []), [db, q])
+  const results = useMemo(() => {
+    const text = [q, ...ex].join(' ').trim()
+    let r = text ? db.ms.search(text).map(h => db.shers[h.id]) : (th ? db.shers : [])
+    if (th) r = r.filter(x => x.s.t.includes(th))
+    return r
+  }, [db, q, ex, th])
+  const titles = useMemo(() => {
+    const t = words(q).map(norm).filter(Boolean)
+    return t.length ? db.poems.filter(p => t.every(w => norm(p.title.replace(/[^A-Za-zñ’' ]/g, '')).replace(/\s/g, '').includes(w))).slice(0, 5) : []
+  }, [db, q])
+  const ql = q.toLowerCase()
+  const themeHits = db.themes.filter(t => ql.length > 3 && (t.name + ' ' + t.desc).toLowerCase().includes(ql))
+  return <div className="wrap res">
+    <div className="ph">
+      <form className="sbox" style={{ border: '1px solid var(--line)' }} onSubmit={e => { e.preventDefault(); inp.current.blur() }}>
+        <input ref={inp} value={q} onChange={e => setQ(e.target.value)} placeholder="Roman Urdu or English: qabr, death, Taiba" aria-label="Search" enterKeyHint="search" />
+        {q && <button type="button" className="ib" aria-label="Clear" onClick={() => setQ('')}>{Icon.close}</button>}
+      </form>
+      <div className="chips" style={{ marginTop: 12 }}>
+        <button className={'chip' + (!th ? ' on' : '')} onClick={() => setTh('')}>All themes</button>
+        {db.themes.map(t => <button key={t.id} className={'chip' + (th === t.id ? ' on' : '')} onClick={() => setTh(th === t.id ? '' : t.id)}>{t.name}</button>)}
+      </div>
+      {ex.length > 0 && <div className="expand">Also searching words that mean this: <b>{ex.join(', ')}</b></div>}
+    </div>
+    {!q && !th && <p className="hint">Spelling doesn’t need to be exact: <i>kabr</i> finds <i>qabr</i>, <i>Madeena</i> finds <i>Madina</i>. English works too: try <i>grave</i>, <i>intercession</i> or <i>moon</i>.</p>}
+    {themeHits.length > 0 && <div className="chips wrapc" style={{ marginTop: 12 }}>{themeHits.map(t => <button key={t.id} className="chip" onClick={() => go('theme-' + t.id)}>Theme: {t.name}<b>{t.n}</b></button>)}</div>}
+    {titles.length > 0 && <><h2 className="sec">Kalaam</h2>{titles.map(p => <button key={p.id} className="row" onClick={() => go('k-' + p.id)}><span className="t">{p.title}</span><span className="c">Vol {p.v}</span></button>)}</>}
+    {(q || th) && <h2 className="sec">Couplets <span className="lbl">· {results.length}</span></h2>}
+    {(q || th) && results.length === 0 && <p className="empty">No couplets found. Try a different spelling or an English word.</p>}
+    <Paged items={results} render={x => <Sher key={x.id} db={db} x={x} n={x.si + 1} word={word} onWord={onWord} showFrom />} />
+  </div>
+}
+
+function WordSheet({ w, onClose, onFind }) {
+  const e = w.entry
+  useEffect(() => {
+    const k = (ev) => ev.key === 'Escape' && onClose()
+    addEventListener('keydown', k); return () => removeEventListener('keydown', k)
+  }, [onClose])
+  return <>
+    <div className="sheet-bg" onClick={onClose} />
+    <div className="sheet" role="dialog" aria-label={'Meaning of ' + e.w}>
+      <div className="grab" />
+      <div style={{ display: 'flex', alignItems: 'start' }}>
+        <div style={{ flex: 1 }}><h3>{e.w}</h3><div className="o">{e.o}</div></div>
+        <button className="ib" aria-label="Close" onClick={onClose}>{Icon.close}</button>
+      </div>
+      <ul>{e.m.map((m, i) => <li key={i}>{m}</li>)}</ul>
+      <div className="acts"><button className="btn" onClick={() => onFind(e.w)}>Find in all kalaam</button></div>
+      <p className="draft">Draft meaning, awaiting review.</p>
+    </div>
+  </>
+}
