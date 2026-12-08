@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, Fragment } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, Fragment } from 'react'
 import MiniSearch from 'minisearch'
 import { norm, WORD, words } from './norm.js'
 
@@ -10,7 +10,41 @@ const Icon = {
   close: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 6l12 12M18 6 6 18" /></svg>,
 }
 
+const Heart = ({ on }) => <svg viewBox="0 0 24 24" fill={on ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.1C1.4 8 3.3 4.5 6.9 4.5c2 0 3.7 1 5.1 2.9 1.4-1.9 3.1-2.9 5.1-2.9 3.6 0 5.5 3.5 4.2 6.9-1.8 4.5-9.3 9.1-9.3 9.1Z" /></svg>
+
+// Favourites live only in this browser's localStorage: s = couplet ids ("1-1-s3"), k = kalaam ids ("1-1"), newest first.
+const FAV_KEY = 'kalam-e-raza.fav.v1'
+const FavCtx = createContext(null)
+const idList = (a) => (Array.isArray(a) ? [...new Set(a.filter(x => typeof x === 'string'))] : [])
+const readFavs = () => {
+  try { const f = JSON.parse(localStorage.getItem(FAV_KEY)) || {}; return { s: idList(f.s), k: idList(f.k) } } catch { return { s: [], k: [] } }
+}
+function useFavStore() {
+  const [favs, setFavs] = useState(readFavs)
+  useEffect(() => {
+    const on = (e) => { if (e.key === FAV_KEY || e.key === null) setFavs(readFavs()) }
+    addEventListener('storage', on)
+    return () => removeEventListener('storage', on)
+  }, [])
+  const toggle = useCallback((kind, id) => setFavs(f => {
+    const next = { ...f, [kind]: f[kind].includes(id) ? f[kind].filter(x => x !== id) : [id, ...f[kind]] }
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(next)) } catch { } // storage blocked or full: keep it for this visit only
+    return next
+  }), [])
+  return useMemo(() => ({ favs, toggle }), [favs, toggle])
+}
+
+function FavBtn({ kind, id, label }) {
+  const { favs, toggle } = useContext(FavCtx)
+  const [pop, setPop] = useState(false)
+  const on = favs[kind].includes(id)
+  return <button className={'btn fav' + (on ? ' on' : '') + (pop && on ? ' pop' : '') + (label ? ' txt' : '')} aria-pressed={on}
+    aria-label={kind === 'k' ? 'Fav this kalaam' : 'Fav this couplet'} title={on ? 'Remove from Fav' : 'Add to Fav'}
+    onClick={() => { setPop(!on); toggle(kind, id) }}><Heart on={on} />{label && <span>{on ? 'In Fav' : label}</span>}</button>
+}
+
 export default function App() {
+  const favStore = useFavStore()
   const [data, setData] = useState(null)
   const [err, setErr] = useState(null)
   const [route, setRoute] = useState(ROUTE())
@@ -42,12 +76,14 @@ export default function App() {
   if (k) view = <Poem db={db} poem={db.byId[k[1] + '-' + k[2]]} target={k[3]} word={word} onWord={openWord} />
   else if (route === 'themes') view = <Themes db={db} />
   else if (route.startsWith('theme-')) view = <Theme db={db} id={route.slice(6)} word={word} onWord={openWord} />
+  else if (route === 'fav') view = <Favs db={db} word={word} onWord={openWord} />
   else if (route === 'search') view = <Search db={db} q={query} setQ={setQuery} word={word} onWord={openWord} />
   else view = <Home db={db} onSearch={search} word={word} onWord={openWord} />
 
-  return <>
+  return <FavCtx.Provider value={favStore}>
     <header className="top">
       <a className="brand" href="#">Kalam-e-Raza<small>Hadaiq-e-Bakhshish · Roman Urdu</small></a>
+      <button className="ib heart" aria-label="Fav" title="Fav" aria-current={route === 'fav' ? 'page' : undefined} onClick={() => go('fav')}><Heart on /></button>
       <button className="ib" aria-label="Themes" onClick={() => go('themes')}>{Icon.tag}</button>
       <button className="ib" aria-label="Search" onClick={() => go('search')}>{Icon.search}</button>
     </header>
@@ -56,7 +92,7 @@ export default function App() {
       Poetry of Ala Hazrat Imam Ahmed Raza Khan (1856–1921). Transliteration from <i>Hadaa’iq e Bakhshish</i>, transliterated and translated by Muhammad Afthab Cassim Qaadiri Razvi Noori, Imam Mustafa Raza Research Centre, Durban. Prototype for review: theme tags and word meanings are drafts awaiting scholarly checking.
     </footer>
     {word && <WordSheet w={word} onClose={() => setWord(null)} onFind={(q) => { setWord(null); search(q) }} />}
-  </>
+  </FavCtx.Provider>
 }
 
 function buildDb(data) {
@@ -75,7 +111,8 @@ function buildDb(data) {
   shers.forEach(x => x.s.t.forEach(t => (themeCount[t] = (themeCount[t] || 0) + 1)))
   const themes = data.themes.map(t => ({ ...t, n: themeCount[t.id] || 0 }))
   const theme = Object.fromEntries(themes.map(t => [t.id, t]))
-  return { ...data, byId, shers, ms, themes, theme }
+  const sherById = Object.fromEntries(shers.map(x => [x.id, x]))
+  return { ...data, byId, shers, sherById, ms, themes, theme }
 }
 
 function Verse({ lines, word, onWord, idx }) {
@@ -100,6 +137,7 @@ function Sher({ db, x, n, word, onWord, showFrom, target }) {
       {!showFrom && <span className="sno">{n}</span>}
       {showFrom && <span className="sno" />}
       {x.s.t.map(t => <button className="tag" key={t} onClick={() => go('theme-' + t)}>{db.theme[t]?.name}</button>)}
+      <FavBtn kind="s" id={`${x.p.id}-s${x.si + 1}`} />
       <button className="btn" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
     </div>
   </article>
@@ -140,7 +178,10 @@ function Poem({ db, poem, target, word, onWord }) {
   const i = db.poems.indexOf(poem), prev = db.poems[i - 1], next = db.poems[i + 1]
   return <div className="wrap">
     <div className="ph">
-      <button className="back" onClick={() => history.length > 1 ? history.back() : go('')}>‹ Back</button>
+      <div className="phbar">
+        <button className="back" onClick={() => history.length > 1 ? history.back() : go('')}>‹ Back</button>
+        <FavBtn kind="k" id={poem.id} label="Fav" />
+      </div>
       <h1>{poem.title}</h1>
       <div className="meta"><span>Volume {poem.v}, kalaam {poem.n}</span><span>{poem.s.length} {poem.s.length === 1 ? 'stanza' : 'stanzas'}</span><span>Book page {poem.page}</span></div>
       {poem.th.length > 0 && <div className="chips" style={{ marginTop: 10 }}>{poem.th.map(t => <button key={t} className="chip" onClick={() => go('theme-' + t)}>{db.theme[t].name}</button>)}</div>}
@@ -150,6 +191,34 @@ function Poem({ db, poem, target, word, onWord }) {
       {prev ? <button className="btn" onClick={() => go('k-' + prev.id)}>‹ {prev.title.slice(0, 28)}</button> : <span />}
       {next && <button className="btn" onClick={() => go('k-' + next.id)}>{next.title.slice(0, 28)} ›</button>}
     </div>
+  </div>
+}
+
+function Favs({ db, word, onWord }) {
+  const { favs } = useContext(FavCtx)
+  // The list is fixed while the page is open, so a couplet un-hearted by mistake stays put and can be hearted again.
+  const [shown] = useState(favs)
+  const shers = useMemo(() => shown.s.map(id => db.sherById[id]).filter(Boolean), [db, shown])
+  const poems = useMemo(() => shown.k.map(id => db.byId[id]).filter(Boolean), [db, shown])
+  const [tab, setTab] = useState(shers.length || !poems.length ? 's' : 'k')
+  const count = { s: favs.s.filter(id => db.sherById[id]).length, k: favs.k.filter(id => db.byId[id]).length }
+  const tabs = [['s', 'Couplets'], ['k', 'Kalaam']]
+  return <div className="wrap">
+    <div className="ph">
+      <h1 className="favh"><Heart on />Fav</h1>
+      <div className="meta">Your saved couplets and kalaam. They are kept on this device only, in this browser.</div>
+    </div>
+    {shers.length + poems.length === 0
+      ? <div className="empty favempty"><Heart /><p><b>Nothing in Fav yet</b></p><p>Tap the heart under any couplet, or at the top of a kalaam, to keep it here.</p><button className="btn" onClick={() => go('')}>Browse the kalaam</button></div>
+      : <>
+        <div className="tabs" role="tablist">{tabs.map(([id, name]) => <button key={id} role="tab" aria-selected={tab === id} className={'tab' + (tab === id ? ' on' : '')} onClick={() => setTab(id)}>{name} · {count[id]}</button>)}</div>
+        {tab === 's' && (shers.length
+          ? <Paged items={shers} render={x => <Sher key={x.id} db={db} x={x} n={x.si + 1} word={word} onWord={onWord} showFrom />} />
+          : <p className="empty">No couplets saved yet. Tap the heart under a couplet.</p>)}
+        {tab === 'k' && (poems.length
+          ? poems.map(p => <div className="frow" key={p.id}><button className="row" onClick={() => go('k-' + p.id)}><span className="t">{p.title}</span><span className="c">Vol {p.v} · {p.s.length}</span></button><FavBtn kind="k" id={p.id} /></div>)
+          : <p className="empty">No kalaam saved yet. Open a kalaam and tap Fav at the top.</p>)}
+      </>}
   </div>
 }
 

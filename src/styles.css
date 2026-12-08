@@ -7,7 +7,8 @@
  --bg:light-dark(#ffffff,#0f1513);--ink:light-dark(#16201c,#e8efe9);--soft:light-dark(#5b6b64,#9fb1a8);
  --green:light-dark(#0e5a3a,#3fa274);--band:light-dark(#0e5a3a,#0b2e21);--bandInk:#f4faf6;
  --gold:light-dark(#a87a1d,#d7ad55);--line:light-dark(#e3e9e5,#22302a);--tint:light-dark(#eef5f1,#15221c);
- --hl:light-dark(#0e5a3a,#3fa274);--hlInk:#fff}
+ --hl:light-dark(#0e5a3a,#3fa274);--hlInk:#fff;
+ --heart:light-dark(#d92d4a,#ff6b7d);--heartBand:#ff6b7d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
@@ -66,6 +67,23 @@ h2.sec{font:700 22px/1.2 "Crimson Pro",serif;margin:28px 0 12px}
 .tag{font-size:12.5px;color:var(--green);background:var(--tint);border-radius:999px;padding:3px 10px;border:0;cursor:pointer;min-height:28px}
 .sno{font-size:13px;color:var(--soft);margin-right:auto}
 .btn{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;min-height:40px;cursor:pointer;font-size:14px;color:var(--green);font-weight:600}
+.ib.heart{color:var(--heartBand)}
+.ib[aria-current=page]{background:rgba(255,255,255,.14)}
+.fav{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--soft)}
+.fav:not(.txt){width:40px;padding:0}
+.fav svg{width:20px;height:20px;flex:none}
+.fav.on{color:var(--heart);border-color:color-mix(in srgb,var(--heart) 45%,var(--line))}
+.fav.pop svg{animation:pop .28s ease-out}
+@keyframes pop{50%{transform:scale(1.35)}}
+.phbar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.favh{display:flex;align-items:center;gap:10px}
+.favh svg{width:.8em;height:.8em;color:var(--heart);flex:none}
+.frow{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.frow .row{border-bottom:0}
+.favempty svg{width:56px;height:56px;color:var(--heart);stroke-width:1.5}
+.favempty p{margin:6px auto;max-width:26em}
+.favempty b{color:var(--ink);font:700 22px/1.2 "Crimson Pro",serif}
+.favempty .btn{margin-top:12px}
 .from{font-size:14px;color:var(--soft);margin-top:6px}
 .from a{font-weight:600;text-decoration:none}
 
