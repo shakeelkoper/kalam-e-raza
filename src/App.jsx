@@ -178,7 +178,7 @@ function Home({ db, onSearch, word, onWord }) {
   return <>
     <section className="hero"><div className="wrap">
       <h1>The na’at of Ala Hazrat and the poets who followed him, in Roman Urdu</h1>
-      <p>Read {db.poems.length} kalaam: Hadaiq-e-Bakhshish by Ala Hazrat, the naat of his brother Maulana Hasan Raza Khan, of his son Mufti-e-Azam Hind Mustafa Raza Khan, of Maulana Ilyas Attar Qadri, of Owais Raza Qadri, and of Pir Naseeruddin Naseer. Tap an underlined word for its meaning, or browse by subject and theme.</p>
+      <p>Read {db.poems.length} kalaam: Hadaiq-e-Bakhshish by Ala Hazrat, and the naat of his brother Maulana Hasan Raza Khan, his son Mufti-e-Azam Hind Mustafa Raza Khan, his great-grandson Tajush Shariah Akhtar Raza Khan, Maulana Ilyas Attar Qadri, Owais Raza Qadri and Pir Naseeruddin Naseer. Tap an underlined word for its meaning, or browse by subject and theme.</p>
       <form className="sbox" onSubmit={e => { e.preventDefault(); onSearch(q) }}>
         <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search: qabr, Madina, intercession…" aria-label="Search the poems" enterKeyHint="search" />
         <button className="ib" aria-label="Search">{Icon.search}</button>
@@ -306,7 +306,7 @@ function expand(db, q) {
 }
 
 // Words that only name the poet, dropped from the text search once the poet is recognised.
-const POET_WORDS = { hb: ['maulana', 'molana'], hr: ['hasan', 'maulana', 'molana'], mr: ['mustafa', 'mufti', 'azam', 'hind', 'maulana', 'molana'], ia: ['ilyas', 'atar', 'kadri', 'amir', 'ahle', 'sunat', 'muhamad', 'maulana', 'molana'], or: ['ovais', 'avais', 'uvais', 'ubaid', 'obaid', 'raza', 'kadri', 'alhaj', 'muhamad'], nn: ['nasir', 'nasirudin', 'udin', 'pir', 'sayed', 'syed', 'shah', 'gilani', 'jilani', 'golra', 'golarvi', 'sharif'] }
+const POET_WORDS = { hb: ['maulana', 'molana'], hr: ['hasan', 'maulana', 'molana'], mr: ['mustafa', 'mufti', 'azam', 'hind', 'maulana', 'molana'], ia: ['ilyas', 'atar', 'kadri', 'amir', 'ahle', 'sunat', 'muhamad', 'maulana', 'molana'], or: ['ovais', 'avais', 'uvais', 'ubaid', 'obaid', 'raza', 'kadri', 'alhaj', 'muhamad'], nn: ['nasir', 'nasirudin', 'udin', 'pir', 'sayed', 'syed', 'shah', 'gilani', 'jilani', 'golra', 'golarvi', 'sharif'], ak: ['akhtar', 'raza', 'khan', 'mufti', 'azhari', 'tajush', 'shariah', 'tajushariah', 'miya', 'miyan', 'maulana', 'molana'] }
 function poetIn(q) {
   const w = words(q).map(norm)
   if (w.includes('mustafa') && w.some(x => ['raza', 'khan'].includes(x)) || w.includes('mufti') && w.includes('azam')) return 'mr'
@@ -315,6 +315,8 @@ function poetIn(q) {
   if (w.some(x => ['ovais', 'avais', 'uvais', 'ubaid', 'obaid'].includes(x))) return 'or' // owais -> ovais
   // "naseer" alone stays a plain word search: it is also an ordinary word (helper)
   if (w.includes('nasirudin') || w.includes('nasir') && w.some(x => ['pir', 'udin', 'sayed', 'syed', 'shah', 'gilani', 'golra', 'golarvi'].includes(x))) return 'nn'
+  // "akhtar" alone stays a plain word search: it is also an ordinary word (star)
+  if (w.includes('akhtar') && w.some(x => ['raza', 'khan', 'mufti', 'azhari'].includes(x)) || w.includes('tajushariah') || w.includes('tajush') && w.includes('shariah')) return 'ak'
   if (w.includes('hasan') && w.some(x => ['raza', 'khan', 'maulana', 'molana', 'mulana'].includes(x))) return 'hr'
   if (w.some(x => ['ala', 'aala', 'alahazrat'].includes(x)) && w.includes('hazrat') || w.includes('alahazrat')) return 'hb'
   return ''

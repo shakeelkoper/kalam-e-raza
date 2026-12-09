@@ -25,7 +25,7 @@ def conv(line):
     s = re.sub(r'\s+', ' ', s).strip()
     return ' '.join(word(w) for w in s.split(' '))
 SOURCES = [('hasan', 'hasan_poems.json'), ('mustafa', 'mustafa_poems.json'), ('ilyas', 'ilyas_poems.json'), ('owais', 'owais_poems.json'),
-           ('naseer', 'naseer_poems.json')]
+           ('naseer', 'naseer_poems.json'), ('akhtar', 'akhtar_poems.json')]
 for src, dest in SOURCES:
     poems = []
     for f in sorted(glob.glob(src + '/b*.txt')):

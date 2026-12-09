@@ -94,6 +94,13 @@ A_NASEER = {
  10:'fatima', 11:'ishq maut', 12:'ishq', 13:'awsaf', 14:'awsaf', 15:'ishq', 16:'fatima', 17:'awsaf', 18:'urs-ala-hazrat',
  19:'meraj awsaf', 20:'awsaf shafaat', 21:'ishq', 22:'munajat', 23:'husain muharram',
 }
+# Tajush Shariah Mufti Akhtar Raza Khan (src_i in akhtar_poems.json). Mostly the site's own labels.
+A_AKHTAR = {
+ 0:'husain muharram', 1:'ishq', 2:'ishq', 3:'shafaat ishq', 4:'gham-e-madina', 5:'awsaf', 6:'ishq', 9:'ishq madina',
+ 10:'ghaus munajat', 11:'safar-e-madina madina', 12:'safar-e-madina madina', 13:'awsaf', 14:'ishq', 15:'awsaf',
+ 16:'ishq maut', 17:'ishq', 18:'gham-e-madina madina ishq', 19:'madina', 20:'ishq', 21:'gham-e-madina madina',
+ 22:'awsaf', 23:'gham-e-madina madina',
+}
 def subjects():
     out=[]
     for line in SUBJECTS.strip().split('\n'):
