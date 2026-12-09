@@ -1,0 +1,62 @@
+# Subjects are tagged on the whole naat (unlike themes, which are tagged per couplet).
+# Each line: id | Roman name | Hindi name | what it covers | search aliases
+SUBJECTS = """
+awsaf|Awsaf-e-Mustafa ﷺ|अवसाफ-ए-मुस्तफ़ा ﷺ|Praise of the Prophet’s ﷺ qualities, beauty and rank|awsaf, ausaf, shaan e mustafa, praise, tareef
+ishq|Ishq|इश्क़|Love of the Prophet ﷺ and devotion to him|ishq, ishq e rasool, love, mohabbat
+husain|Imam-e-Husain|इमाम-ए-हुसैन|Imam Husain and the Ahl-e-Bait|imam husain, hussain, ahle bait, ahl e bait
+milad|Eid-e-Miladunnabi|ईद-ए-मीलादुन्नबी|The blessed birth of the Prophet ﷺ|milad, eid e milad, eid milad un nabi, miladunnabi, mawlid, wiladat, baarhween, 12 rabi ul awwal
+meraj|Eid-e-Me’rajunnabi|ईद-ए-मे'अराजुन्नबी|The night journey and Ascension|meraj, me'raj, miraj, shab e meraj, ascension
+urs-ala-hazrat|Urs-e-Aala Hazrat|उर्से-आला हज़रत|Kalaam for the Urs of Ala Hazrat|urs e ala hazrat, urs e razvi
+karbala|Karbala|कर्बला (करबला)|The martyrs of Karbala|karbala
+kaaba|Kaaba|क़ाबा|The Ka’ba and the Haram of Makkah|kaaba, kaba, ka'ba, makkah, mecca
+khwaja|Khwaja Moinuddin Chishti|ख़्वाजा मुइनुद्दीन चिस्ती|Manqabat of Khwaja Ghareeb Nawaz|khwaja, ghareeb nawaz, garib nawaz, ajmer
+gham-e-madina|Gham-e-Madina|ग़म-ए-मदीना|Longing for Madina and the pain of being far from it|gham e madina, hijr, yaad e madina, longing, separation, distance
+ghaus|Ghaus-e-Azam|ग़ौस-ए-आज़म (र. अ.)|Manqabat of Shaykh Abdul Qadir Jilani|ghaus e azam, ghous, gaus, abdul qadir jilani, gyarvi, baghdad
+pir|Pir (Murshid)|पीर (मुर्शिद)|The spiritual guide and the Qadiri Barakati chain|pir, peer, murshid, shajra, shajrah, silsila
+namaz|Namaz|नमाज़|Prayer|namaz, namaaz, salah
+madina|Madina|मदीना|Madina, Taiba and the blessed Rauza|madina, madeena, medina, taiba, rauza
+akhtar-raza|Manqabat-e-Akhtar Raza|मन्क़बते-अख़्तर रज़ा (र.अ.)|Manqabat of Tajush Shariah|akhtar raza, tajush shariah, azhari miya
+attar|Manqabat-e-Attar|मन्क़बते-अत्तार|Manqabat of Ameer-e-Ahle-Sunnat|attar, ilyas qadri
+masjid|Masjid|मस्जिद|The mosque|masjid, mosque
+maa|Maa|माँ|Mother|maa, mother
+maa-baap|Maa-Baap|माँ-बाप|Parents|maa baap, parents, walidain
+muharram|Muharram|मुहर्रम|Muharram and Ashura|muharram, ashura
+maut|Maut|मौत|Death, the grave and the hereafter|maut, death, qabr, grave, akhirat, hereafter
+yawm-e-raza|Yawm-e-Raza|यौमे-रज़ा|Kalaam for Yawm-e-Raza|yaum e raza, youm e raza
+ramzan|Ramzan|रमज़ान|The month of Ramadan|ramzan, ramadan, ramazan, roza
+safar-e-madina|Safar-e-Madina|सफर-ए-मदीना|The journey to Madina and presence at the Rauza|safar e madina, haaziri, hazri, journey, ziyarat
+abu-bakr|Hazrat Abu Bakr Siddiq|हज़रत अबू बकर सिद्दीक़ (रदी.)|Praise of Sayyiduna Abu Bakr Siddiq|abu bakr, abu bakar, siddiq, siddique e akbar
+ali|Hazrat Ali|हज़रत अली (रदी.)|Praise of Maula Ali|ali, hazrat ali, maula ali, mola ali, haidar, murtaza
+usman|Hazrat Usman-e-Ghani|हज़रत उस्मान-ए-ग़नी (रदी.)|Praise of Sayyiduna Usman|usman, uthman, usman e ghani, zunnoorain
+umar|Hazrat Umar|हज़रत उमर (रदी.)|Praise of Sayyiduna Umar Farooq|umar, omar, farooq e azam
+hajj|Hajj|हज|The pilgrimage and the pilgrims|hajj, haj, haji, pilgrimage
+shafaat|Shafa’at|शफ़ाअत|The Prophet’s ﷺ intercession for sinners|shafaat, shafa'at, intercession, shafi
+durood|Durood-o-Salaam|दुरूद-ओ-सलाम|Salutations upon the Prophet ﷺ|durood, darood, salaam, salam, salat o salam, mustafa jaan e rahmat
+munajat|Munajaat (Dua)|मुनाजात (दुआ)|Pleas and prayers for help and mercy|munajat, munajaat, dua, istighasa, faryad
+"""
+# Which subjects each naat belongs to, most central first. Key = "volume-kalaam".
+A = {
+ '1-1':'awsaf shafaat','1-2':'ghaus','1-3':'ghaus','1-4':'ghaus','1-5':'madina','1-6':'munajat','1-7':'awsaf',
+ '1-8':'shafaat awsaf','1-9':'awsaf gham-e-madina ishq','1-10':'madina','1-11':'ramzan','1-12':'gham-e-madina',
+ '1-13':'meraj awsaf','1-14':'awsaf','1-15':'madina','1-16':'gham-e-madina madina','1-17':'ishq awsaf','1-18':'awsaf',
+ '1-19':'awsaf','1-20':'shafaat munajat','1-21':'ghaus','1-22':'awsaf madina','1-23':'awsaf','1-24':'awsaf',
+ '1-25':'awsaf','1-26':'awsaf','1-27':'awsaf','1-28':'munajat','1-29':'awsaf','1-30':'ishq','1-31':'ishq gham-e-madina',
+ '1-32':'meraj','1-33':'gham-e-madina madina','1-34':'gham-e-madina','1-35':'shafaat','1-36':'awsaf madina','1-37':'awsaf',
+ '1-38':'awsaf','1-39':'awsaf','1-40':'awsaf','1-41':'awsaf','1-42':'awsaf','1-43':'pir','1-44':'safar-e-madina madina',
+ '1-45':'madina awsaf','1-46':'hajj safar-e-madina','1-47':'ishq gham-e-madina','1-48':'hajj madina kaaba safar-e-madina',
+ '1-49':'shafaat','1-50':'munajat maut','1-51':'shafaat','1-52':'ishq','1-53':'awsaf','1-54':'ishq','1-55':'ishq',
+ '1-56':'munajat','1-57':'pir munajat','1-58':'awsaf shafaat','1-59':'safar-e-madina gham-e-madina','1-60':'shafaat',
+ '1-61':'awsaf munajat','1-62':'gham-e-madina maut','1-63':'awsaf','1-64':'maut','1-65':'awsaf madina','1-66':'awsaf',
+ '1-67':'shafaat','1-68':'awsaf','1-69':'awsaf ishq','1-70':'shafaat munajat','1-71':'shafaat','1-72':'munajat',
+ '1-73':'awsaf','1-74':'meraj awsaf','1-75':'shafaat','1-76':'shafaat','1-77':'ishq milad',
+ '1-78':'safar-e-madina hajj madina kaaba','1-79':'madina safar-e-madina','1-80':'meraj','1-81':'awsaf',
+ '2-1':'milad awsaf','2-2':'ghaus','2-3':'ghaus','2-4':'ghaus','2-5':'ghaus','2-6':'durood awsaf',
+ '2-7':'durood awsaf milad husain abu-bakr umar usman ali ghaus','2-8':'awsaf munajat','2-9':'awsaf','2-10':'awsaf',
+ '2-11':'ishq awsaf','2-12':'awsaf','2-13':'awsaf','2-14':'madina ishq','2-15':'awsaf shafaat','2-16':'maut ishq','2-17':'maut',
+}
+def subjects():
+    out=[]
+    for line in SUBJECTS.strip().split('\n'):
+        i,name,hi,desc,k=[x.strip() for x in line.split('|')]
+        out.append(dict(id=i,name=name,hi=hi,desc=desc,k=[x.strip() for x in k.split(',')]))
+    return out

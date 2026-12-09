@@ -1,4 +1,5 @@
 import json,re
+from subjects import subjects, A
 def norm(w):
     w=w.lower()
     w=re.sub(r"[’'‘`\-]","",w).replace('ñ','n')
@@ -52,8 +53,8 @@ for i,p in enumerate(P):
         for t in tags: th_poem[t]=th_poem.get(t,0)+1
         sts.append(dict(l=s,t=tags))
     top=sorted(th_poem,key=lambda k:-th_poem[k])[:3]
-    poems.append(dict(id=pid,v=p['vol'],n=p['n'],title=p['title'],page=p['page'],th=[t for t in top if t!='maqta'],s=sts))
-out=dict(poems=poems,themes=[dict(id=a,name=b,desc=c) for a,b,c,_ in TH],dict=D,idx=idx)
+    poems.append(dict(id=pid,v=p['vol'],n=p['n'],title=p['title'],page=p['page'],th=[t for t in top if t!='maqta'],sub=A[pid].split(),s=sts))
+out=dict(poems=poems,themes=[dict(id=a,name=b,desc=c) for a,b,c,_ in TH],dict=D,idx=idx,subjects=subjects())
 json.dump(out,open('../public/data.json','w'),ensure_ascii=False,separators=(',',':'))
 from collections import Counter
 c=Counter(t for p in poems for s in p['s'] for t in s['t'])

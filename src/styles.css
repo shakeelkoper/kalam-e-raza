@@ -107,3 +107,8 @@ h2.sec{font:700 22px/1.2 "Crimson Pro",serif;margin:28px 0 12px}
 .empty{padding:28px 0;color:var(--soft);text-align:center}
 footer{margin-top:40px;padding:24px 0 40px;border-top:1px solid var(--line);font-size:13.5px;color:var(--soft)}
 @media(min-width:900px){.hero{padding:40px 0 44px}.v{font-size:24px}}
+
+.hi{font-family:"Noto Sans Devanagari","Source Sans 3",sans-serif}
+.row .lbl{font-family:"Source Sans 3",sans-serif;font-size:13.5px;margin-top:2px}
+.chip.subj{background:var(--green);color:#fff;border-color:var(--green)}
+.ph+.row,.draft+.ph{margin-top:0}.draft+.ph{margin-top:22px}

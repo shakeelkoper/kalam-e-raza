@@ -76,6 +76,7 @@ export default function App() {
   if (k) view = <Poem db={db} poem={db.byId[k[1] + '-' + k[2]]} target={k[3]} word={word} onWord={openWord} />
   else if (route === 'themes') view = <Themes db={db} />
   else if (route.startsWith('theme-')) view = <Theme db={db} id={route.slice(6)} word={word} onWord={openWord} />
+  else if (route.startsWith('subject-')) view = <Subject db={db} id={route.slice(8)} />
   else if (route === 'fav') view = <Favs db={db} word={word} onWord={openWord} />
   else if (route === 'search') view = <Search db={db} q={query} setQ={setQuery} word={word} onWord={openWord} />
   else view = <Home db={db} onSearch={search} word={word} onWord={openWord} />
@@ -84,7 +85,7 @@ export default function App() {
     <header className="top">
       <a className="brand" href="#">Kalam-e-Raza<small>Hadaiq-e-Bakhshish · Roman Urdu</small></a>
       <button className="ib heart" aria-label="Fav" title="Fav" aria-current={route === 'fav' ? 'page' : undefined} onClick={() => go('fav')}><Heart on /></button>
-      <button className="ib" aria-label="Themes" onClick={() => go('themes')}>{Icon.tag}</button>
+      <button className="ib" aria-label="Subjects and themes" onClick={() => go('themes')}>{Icon.tag}</button>
       <button className="ib" aria-label="Search" onClick={() => go('search')}>{Icon.search}</button>
     </header>
     <main>{view}</main>
@@ -112,7 +113,26 @@ function buildDb(data) {
   const themes = data.themes.map(t => ({ ...t, n: themeCount[t.id] || 0 }))
   const theme = Object.fromEntries(themes.map(t => [t.id, t]))
   const sherById = Object.fromEntries(shers.map(x => [x.id, x]))
-  return { ...data, byId, shers, sherById, ms, themes, theme }
+  const subjects = (data.subjects || []).map(su => ({ ...su, poems: data.poems.filter(p => (p.sub || []).includes(su.id)), keys: [su.name, ...su.k].map(phrase) }))
+  const subject = Object.fromEntries(subjects.map(su => [su.id, su]))
+  return { ...data, byId, shers, sherById, ms, themes, theme, subjects, subject }
+}
+
+// Subject search: "eid e milad naat ala hazrat" should land on the Milad subject, so filler words are dropped
+// and the rest is compared with each subject's names in normalised Roman Urdu.
+const FILLER = new Set(['nat', 'nats', 'kalam', 'ala', 'hazrat', 'ahmed', 'ahmad', 'raza', 'khan', 'ki', 'ke', 'ka', 'par', 'pe', 'on', 'of', 'the', 'about', 'for', 'poem', 'poems', 'manqabat', 'sharif'])
+const phrase = (t) => words(t).map(norm).filter(w => w && w !== 'e').join(' ')
+function matchSubjects(db, q) {
+  const raw = q.trim().toLowerCase()
+  if (raw.length < 3) return []
+  const qp = words(q).map(norm).filter(w => w && w !== 'e' && !FILLER.has(w)).join(' ')
+  return db.subjects.filter(su => su.poems.length && (
+    raw.includes(su.hi.replace(/ ?\(.*\)| ﷺ/g, '')) ||
+    (qp.length >= 3 && su.keys.some(k => (' ' + qp + ' ').includes(' ' + k + ' ') || (qp.length >= 4 && k.startsWith(qp))))))
+}
+
+function SubjectRow({ su }) {
+  return <button className="row" onClick={() => go('subject-' + su.id)}><span className="t">{su.name}<div className="lbl hi">{su.hi} · {su.desc}</div></span><span className="c">{su.poems.length}</span></button>
 }
 
 function Verse({ lines, word, onWord, idx }) {
@@ -153,7 +173,7 @@ function Home({ db, onSearch, word, onWord }) {
   return <>
     <section className="hero"><div className="wrap">
       <h1>The na’at of Ala Hazrat, in Roman Urdu</h1>
-      <p>Read all {db.poems.length} kalaam of Hadaiq-e-Bakhshish. Tap an underlined word for its meaning, or find couplets by theme.</p>
+      <p>Read all {db.poems.length} kalaam of Hadaiq-e-Bakhshish. Tap an underlined word for its meaning, or browse by subject and theme.</p>
       <form className="sbox" onSubmit={e => { e.preventDefault(); onSearch(q) }}>
         <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search: qabr, Madina, intercession…" aria-label="Search the poems" enterKeyHint="search" />
         <button className="ib" aria-label="Search">{Icon.search}</button>
@@ -164,6 +184,8 @@ function Home({ db, onSearch, word, onWord }) {
         <div className="lbl">Sher of the day</div>
         <Sher db={db} x={daily} n={daily.si + 1} word={word} onWord={onWord} showFrom />
       </div>
+      <h2 className="sec">Browse by subject</h2>
+      <div className="chips">{db.subjects.filter(su => su.poems.length).map(su => <button key={su.id} className="chip" onClick={() => go('subject-' + su.id)}>{su.name}<b>{su.poems.length}</b></button>)}</div>
       <h2 className="sec">Browse by theme</h2>
       <div className="chips">{db.themes.map(t => <button key={t.id} className="chip" onClick={() => go('theme-' + t.id)}>{t.name}<b>{t.n}</b></button>)}</div>
       <h2 className="sec">All kalaam</h2>
@@ -184,7 +206,8 @@ function Poem({ db, poem, target, word, onWord }) {
       </div>
       <h1>{poem.title}</h1>
       <div className="meta"><span>Volume {poem.v}, kalaam {poem.n}</span><span>{poem.s.length} {poem.s.length === 1 ? 'stanza' : 'stanzas'}</span><span>Book page {poem.page}</span></div>
-      {poem.th.length > 0 && <div className="chips" style={{ marginTop: 10 }}>{poem.th.map(t => <button key={t} className="chip" onClick={() => go('theme-' + t)}>{db.theme[t].name}</button>)}</div>}
+      {(poem.sub || []).length > 0 && <div className="chips" style={{ marginTop: 10 }}>{poem.sub.map(t => <button key={t} className="chip subj" onClick={() => go('subject-' + t)}>{db.subject[t].name}</button>)}</div>}
+      {poem.th.length > 0 && <div className="chips">{poem.th.map(t => <button key={t} className="chip" onClick={() => go('theme-' + t)}>{db.theme[t].name}</button>)}</div>}
     </div>
     {poem.s.map((s, si) => <Sher key={si} db={db} x={{ s, p: poem, si }} n={si + 1} target={String(si + 1) === target} word={word} onWord={onWord} />)}
     <div className="chips" style={{ justifyContent: 'space-between', marginTop: 18 }}>
@@ -224,9 +247,25 @@ function Favs({ db, word, onWord }) {
 
 function Themes({ db }) {
   return <div className="wrap">
+    <div className="ph"><h1>Subjects</h1><div className="meta">What each naat as a whole is about. A naat can sit under more than one subject.</div></div>
+    {db.subjects.filter(su => su.poems.length).map(su => <SubjectRow key={su.id} su={su} />)}
+    <p className="draft">Subjects were assigned by reading each kalaam and are drafts awaiting review. Not in this book yet: {db.subjects.filter(su => !su.poems.length).map(su => su.name).join(', ')}.</p>
     <div className="ph"><h1>Themes</h1><div className="meta">Each couplet is tagged on its own, so a theme lists the exact sher, not just the poem.</div></div>
     {db.themes.map(t => <button key={t.id} className="row" onClick={() => go('theme-' + t.id)}><span className="t">{t.name}<div className="lbl" style={{ fontFamily: 'Source Sans 3' }}>{t.desc}</div></span><span className="c">{t.n}</span></button>)}
     <p className="draft">Tags are drafts made from keyword rules and still need review by a scholar.</p>
+  </div>
+}
+
+function Subject({ db, id }) {
+  const su = db.subject[id]
+  if (!su) return <p className="wrap empty">Subject not found.</p>
+  return <div className="wrap">
+    <div className="ph">
+      <button className="back" onClick={() => go('themes')}>‹ All subjects</button>
+      <h1>{su.name}</h1><div className="meta"><span className="hi">{su.hi}</span><span>{su.desc}</span><span>{su.poems.length} kalaam</span></div>
+    </div>
+    {su.poems.map(p => <div className="frow" key={p.id}><button className="row" onClick={() => go('k-' + p.id)}><span className="t">{p.title}<div className="lbl">{p.sub.map(x => db.subject[x].name).join(' · ')}</div></span><span className="c">Vol {p.v} · {p.s.length}</span></button><FavBtn kind="k" id={p.id} /></div>)}
+    <p className="draft">Draft tagging, awaiting review.</p>
   </div>
 }
 
@@ -267,7 +306,9 @@ function Search({ db, q, setQ, word, onWord }) {
   useEffect(() => { inp.current?.focus() }, [])
   const ex = useMemo(() => (q.trim() ? expand(db, q) : []), [db, q])
   const results = useMemo(() => {
-    const text = [q, ...ex].join(' ').trim()
+    const toks = words(q).filter(w => norm(w).length > 1)
+    const core = toks.length > 1 ? toks.filter(w => !FILLER.has(norm(w))) : toks
+    const text = [...core, ...ex].join(' ').trim()
     let r = text ? db.ms.search(text).map(h => db.shers[h.id]) : (th ? db.shers : [])
     if (th) r = r.filter(x => x.s.t.includes(th))
     return r
@@ -276,12 +317,13 @@ function Search({ db, q, setQ, word, onWord }) {
     const t = words(q).map(norm).filter(Boolean)
     return t.length ? db.poems.filter(p => t.every(w => norm(p.title.replace(/[^A-Za-zñ’' ]/g, '')).replace(/\s/g, '').includes(w))).slice(0, 5) : []
   }, [db, q])
+  const subs = useMemo(() => matchSubjects(db, q), [db, q])
   const ql = q.toLowerCase()
   const themeHits = db.themes.filter(t => ql.length > 3 && (t.name + ' ' + t.desc).toLowerCase().includes(ql))
   return <div className="wrap res">
     <div className="ph">
       <form className="sbox" style={{ border: '1px solid var(--line)' }} onSubmit={e => { e.preventDefault(); inp.current.blur() }}>
-        <input ref={inp} value={q} onChange={e => setQ(e.target.value)} placeholder="Roman Urdu or English: qabr, death, Taiba" aria-label="Search" enterKeyHint="search" />
+        <input ref={inp} value={q} onChange={e => setQ(e.target.value)} placeholder="Try: eid e milad, qabr, Ghaus e Azam" aria-label="Search" enterKeyHint="search" />
         {q && <button type="button" className="ib" aria-label="Clear" onClick={() => setQ('')}>{Icon.close}</button>}
       </form>
       <div className="chips" style={{ marginTop: 12 }}>
@@ -292,9 +334,14 @@ function Search({ db, q, setQ, word, onWord }) {
     </div>
     {!q && !th && <p className="hint">Spelling doesn’t need to be exact: <i>kabr</i> finds <i>qabr</i>, <i>Madeena</i> finds <i>Madina</i>. English works too: try <i>grave</i>, <i>intercession</i> or <i>moon</i>.</p>}
     {themeHits.length > 0 && <div className="chips wrapc" style={{ marginTop: 12 }}>{themeHits.map(t => <button key={t.id} className="chip" onClick={() => go('theme-' + t.id)}>Theme: {t.name}<b>{t.n}</b></button>)}</div>}
+    {subs.map(su => <Fragment key={su.id}>
+      <h2 className="sec">Subject: {su.name} <span className="lbl">· {su.poems.length} kalaam</span></h2>
+      {su.poems.slice(0, 6).map(p => <button key={p.id} className="row" onClick={() => go('k-' + p.id)}><span className="t">{p.title}</span><span className="c">Vol {p.v}</span></button>)}
+      {su.poems.length > 6 && <button className="btn more" onClick={() => go('subject-' + su.id)}>See all {su.poems.length} kalaam on {su.name}</button>}
+    </Fragment>)}
     {titles.length > 0 && <><h2 className="sec">Kalaam</h2>{titles.map(p => <button key={p.id} className="row" onClick={() => go('k-' + p.id)}><span className="t">{p.title}</span><span className="c">Vol {p.v}</span></button>)}</>}
-    {(q || th) && <h2 className="sec">Couplets <span className="lbl">· {results.length}</span></h2>}
-    {(q || th) && results.length === 0 && <p className="empty">No couplets found. Try a different spelling or an English word.</p>}
+    {(q || th) && (results.length > 0 || subs.length === 0) && <h2 className="sec">Couplets <span className="lbl">· {results.length}</span></h2>}
+    {(q || th) && results.length === 0 && subs.length === 0 && <p className="empty">No couplets found. Try a different spelling or an English word.</p>}
     <Paged items={results} render={x => <Sher key={x.id} db={db} x={x} n={x.si + 1} word={word} onWord={onWord} showFrom />} />
   </div>
 }
