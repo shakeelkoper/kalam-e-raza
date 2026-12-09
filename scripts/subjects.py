@@ -77,6 +77,16 @@ A_ILYAS = {
  74:'safar-e-madina madina', 75:'safar-e-madina gham-e-madina madina', 76:'munajat', 77:'ramzan', 78:'munajat', 79:'ishq',
  80:'milad', 81:'gham-e-madina madina', 82:'safar-e-madina madina', 84:'husain karbala muharram', 86:'munajat maut', 88:'usman',
 }
+# Muhammad Owais Raza Qadri, pen name Ubaid (src_i in owais_poems.json). Mostly the site's own labels; the
+# manqabat of Ahmad Kabir Rifai (20) fits none of the subjects above.
+A_OWAIS = {
+ 0:'milad', 1:'milad', 2:'milad', 3:'milad', 4:'milad', 5:'ramzan', 7:'gham-e-madina madina', 8:'gham-e-madina madina',
+ 9:'shafaat ishq', 10:'munajat', 11:'gham-e-madina madina', 12:'ishq', 13:'munajat', 14:'safar-e-madina madina',
+ 15:'munajat', 16:'ishq awsaf', 17:'meraj awsaf', 18:'gham-e-madina madina kaaba', 19:'munajat', 20:'', 21:'ramzan',
+ 22:'milad', 23:'milad', 24:'munajat', 26:'safar-e-madina gham-e-madina madina', 27:'safar-e-madina madina', 28:'khwaja',
+ 29:'durood', 30:'ishq', 31:'ghaus', 32:'awsaf', 33:'milad', 34:'milad', 35:'hajj', 36:'ishq gham-e-madina',
+ 37:'gham-e-madina madina ramzan', 38:'urs-ala-hazrat', 39:'ishq', 40:'awsaf', 41:'awsaf', 42:'munajat',
+}
 def subjects():
     out=[]
     for line in SUBJECTS.strip().split('\n'):

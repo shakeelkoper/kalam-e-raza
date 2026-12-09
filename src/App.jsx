@@ -178,7 +178,7 @@ function Home({ db, onSearch, word, onWord }) {
   return <>
     <section className="hero"><div className="wrap">
       <h1>The na’at of Ala Hazrat and the poets who followed him, in Roman Urdu</h1>
-      <p>Read {db.poems.length} kalaam: Hadaiq-e-Bakhshish by Ala Hazrat, the naat of his brother Maulana Hasan Raza Khan, of his son Mufti-e-Azam Hind Mustafa Raza Khan, and of Maulana Ilyas Attar Qadri. Tap an underlined word for its meaning, or browse by subject and theme.</p>
+      <p>Read {db.poems.length} kalaam: Hadaiq-e-Bakhshish by Ala Hazrat, the naat of his brother Maulana Hasan Raza Khan, of his son Mufti-e-Azam Hind Mustafa Raza Khan, of Maulana Ilyas Attar Qadri, and of Owais Raza Qadri. Tap an underlined word for its meaning, or browse by subject and theme.</p>
       <form className="sbox" onSubmit={e => { e.preventDefault(); onSearch(q) }}>
         <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search: qabr, Madina, intercession…" aria-label="Search the poems" enterKeyHint="search" />
         <button className="ib" aria-label="Search">{Icon.search}</button>
@@ -306,12 +306,13 @@ function expand(db, q) {
 }
 
 // Words that only name the poet, dropped from the text search once the poet is recognised.
-const POET_WORDS = { hb: ['maulana', 'molana'], hr: ['hasan', 'maulana', 'molana'], mr: ['mustafa', 'mufti', 'azam', 'hind', 'maulana', 'molana'], ia: ['ilyas', 'atar', 'kadri', 'amir', 'ahle', 'sunat', 'muhamad', 'maulana', 'molana'] }
+const POET_WORDS = { hb: ['maulana', 'molana'], hr: ['hasan', 'maulana', 'molana'], mr: ['mustafa', 'mufti', 'azam', 'hind', 'maulana', 'molana'], ia: ['ilyas', 'atar', 'kadri', 'amir', 'ahle', 'sunat', 'muhamad', 'maulana', 'molana'], or: ['ovais', 'avais', 'uvais', 'ubaid', 'obaid', 'raza', 'kadri', 'alhaj', 'muhamad'] }
 function poetIn(q) {
   const w = words(q).map(norm)
   if (w.includes('mustafa') && w.some(x => ['raza', 'khan'].includes(x)) || w.includes('mufti') && w.includes('azam')) return 'mr'
   // these are spelled as norm() leaves them: attar -> atar, qadri -> kadri, ameer -> amir, sunnat -> sunat
   if (w.includes('ilyas') || w.includes('atar') && w.some(x => ['kadri', 'amir', 'maulana', 'molana'].includes(x)) || w.includes('amir') && w.includes('sunat')) return 'ia'
+  if (w.some(x => ['ovais', 'avais', 'uvais', 'ubaid', 'obaid'].includes(x))) return 'or' // owais -> ovais
   if (w.includes('hasan') && w.some(x => ['raza', 'khan', 'maulana', 'molana', 'mulana'].includes(x))) return 'hr'
   if (w.some(x => ['ala', 'aala', 'alahazrat'].includes(x)) && w.includes('hazrat') || w.includes('alahazrat')) return 'hb'
   return ''
