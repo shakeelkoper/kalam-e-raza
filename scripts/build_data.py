@@ -1,5 +1,5 @@
 import json,re
-from subjects import subjects, A, A_HASAN, A_MUSTAFA
+from subjects import subjects, A, A_HASAN, A_MUSTAFA, A_ILYAS
 def norm(w):
     w=w.lower()
     w=re.sub(r"[’'‘`\-]","",w).replace('ñ','n')
@@ -9,7 +9,7 @@ def norm(w):
     return w
 P=json.load(open('poems.json'))
 for p in P: p.update(c='hb', pid=f"{p['vol']}-{p['n']}", sub=A[f"{p['vol']}-{p['n']}"], sig='raza')
-for c, src, sig, subs in (('hr', 'hasan_poems.json', 'hasan', A_HASAN), ('mr', 'mustafa_poems.json', 'noori', A_MUSTAFA)):
+for c, src, sig, subs in (('hr', 'hasan_poems.json', 'hasan', A_HASAN), ('mr', 'mustafa_poems.json', 'noori', A_MUSTAFA), ('ia', 'ilyas_poems.json', 'attar', A_ILYAS)):
     for h in json.load(open(src)):
         P.append(dict(c=c, pid=f"{c}-{h['n']}", vol=None, n=h['n'], page=None, url=h['url'], sig=sig,
                       title=h['first'].rstrip('!?, '), stanzas=h['stanzas'], sub=subs[h['src_i']]))
@@ -41,7 +41,7 @@ TH=[
  ('hajj','Hajj and the Ka’ba','Pilgrims, the Ka’ba and the sacred sanctuary','hajj haaji haajiyo kaa’ba kaa’be zamzam ehraam tawaaf haram'),
  ('love','Love (ishq)','Ishq and devotion to the beloved Prophet ﷺ','ishq aashiq ’ishq mahboob habeeb mohabbat qurbaan nisaar fida'),
  ('paradise','Paradise','Khuld, jannat, firdaus, Kausar and Tooba','khuld jannat firdaus jinaañ kausar tooba'),
- ('maqta','The poet’s signature','Couplets where the poet names himself: Raza, Hasan or Noori','raza'),
+ ('maqta','The poet’s signature','Couplets where the poet names himself: Raza, Hasan, Noori or Attar','raza'),
 ]
 tw={t[0]:{norm(x) for x in t[3].split()} for t in TH}
 shers=[];
@@ -63,7 +63,8 @@ NH='Text gathered from naat-hindi.com and set in this site’s Roman spelling. R
 COLL=[dict(id='hb',name='Hadaiq-e-Bakhshish',short='Ala Hazrat',poet='Ala Hazrat Imam Ahmed Raza Khan',years='1856–1921',
   credit='Transliteration from Hadaa’iq e Bakhshish, transliterated and translated by Muhammad Afthab Cassim Qaadiri Razvi Noori, Imam Mustafa Raza Research Centre, Durban.'),
  dict(id='hr',name='Kalaam-e-Hasan',short='Hasan Raza',poet='Maulana Hasan Raza Khan',years='1859–1908',credit=NH),
- dict(id='mr',name='Kalaam-e-Noori',short='Mufti-e-Azam',poet='Mufti-e-Azam Hind Mustafa Raza Khan',years='1892–1981',credit=NH)]
+ dict(id='mr',name='Kalaam-e-Noori',short='Mufti-e-Azam',poet='Mufti-e-Azam Hind Mustafa Raza Khan',years='1892–1981',credit=NH),
+ dict(id='ia',name='Kalaam-e-Attar',short='Ilyas Qadri',poet='Ameer-e-Ahle-Sunnat Maulana Muhammad Ilyas Attar Qadri',years='born 1950',credit=NH)]
 out=dict(collections=COLL,poems=poems,themes=[dict(id=a,name=b,desc=c) for a,b,c,_ in TH],dict=D,idx=idx,subjects=subjects())
 json.dump(out,open('../public/data.json','w'),ensure_ascii=False,separators=(',',':'))
 from collections import Counter

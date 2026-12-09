@@ -59,6 +59,24 @@ A_MUSTAFA = {
  1:'milad awsaf', 2:'madina gham-e-madina', 3:'awsaf durood', 4:'ishq', 5:'awsaf shafaat', 6:'awsaf',
  7:'ishq', 9:'ghaus', 10:'awsaf madina', 11:'durood awsaf', 12:'gham-e-madina madina',
 }
+# Maulana Muhammad Ilyas Attar Qadri (src_i in ilyas_poems.json). Mostly the site's own labels; the wedding
+# sehras (16, 38) and the Dawat-e-Islami kalaam (44, 68) fit none of the subjects above.
+A_ILYAS = {
+ 0:'ghaus', 1:'ghaus', 2:'milad', 3:'urs-ala-hazrat', 4:'ishq', 5:'husain karbala muharram durood', 6:'husain muharram',
+ 7:'gham-e-madina madina', 8:'hajj munajat', 9:'hajj safar-e-madina', 10:'ramzan', 11:'ramzan', 12:'ramzan', 13:'ramzan',
+ 14:'maut munajat', 15:'munajat', 16:'', 17:'gham-e-madina madina durood', 18:'milad', 19:'milad', 20:'milad',
+ 22:'munajat gham-e-madina', 23:'gham-e-madina madina', 24:'munajat', 25:'ghaus', 26:'milad durood',
+ 27:'gham-e-madina madina', 28:'safar-e-madina madina', 29:'munajat', 30:'munajat', 31:'husain', 32:'ramzan', 33:'ramzan',
+ 34:'meraj', 35:'khwaja', 36:'khwaja', 37:'safar-e-madina gham-e-madina madina', 38:'',
+ 39:'safar-e-madina gham-e-madina madina', 40:'gham-e-madina madina', 41:'ghaus', 42:'namaz', 43:'milad', 44:'',
+ 45:'safar-e-madina madina', 46:'gham-e-madina madina', 47:'safar-e-madina gham-e-madina madina', 48:'gham-e-madina madina',
+ 49:'munajat', 50:'ramzan', 51:'ramzan', 52:'gham-e-madina madina', 53:'munajat', 54:'ramzan', 55:'ramzan', 56:'ramzan',
+ 57:'ramzan', 58:'ramzan safar-e-madina gham-e-madina', 59:'munajat', 60:'safar-e-madina gham-e-madina madina',
+ 61:'gham-e-madina madina', 62:'khwaja', 63:'gham-e-madina', 64:'durood', 65:'ghaus', 66:'ghaus', 67:'urs-ala-hazrat',
+ 68:'', 69:'gham-e-madina madina', 70:'gham-e-madina madina durood', 71:'husain', 72:'gham-e-madina madina', 73:'ishq',
+ 74:'safar-e-madina madina', 75:'safar-e-madina gham-e-madina madina', 76:'munajat', 77:'ramzan', 78:'munajat', 79:'ishq',
+ 80:'milad', 81:'gham-e-madina madina', 82:'safar-e-madina madina', 84:'husain karbala muharram', 86:'munajat maut', 88:'usman',
+}
 def subjects():
     out=[]
     for line in SUBJECTS.strip().split('\n'):

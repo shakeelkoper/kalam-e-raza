@@ -83,7 +83,7 @@ export default function App() {
 
   return <FavCtx.Provider value={favStore}>
     <header className="top">
-      <a className="brand" href="#">Kalam-e-Raza<small>Ala Hazrat, Hasan Raza & <span style={{ whiteSpace: 'nowrap' }}>Mufti-e-Azam</span> · Roman Urdu</small></a>
+      <a className="brand" href="#">Kalam-e-Raza<small>Ala Hazrat & other poets · Roman Urdu</small></a>
       <button className="ib heart" aria-label="Fav" title="Fav" aria-current={route === 'fav' ? 'page' : undefined} onClick={() => go('fav')}><Heart on /></button>
       <button className="ib" aria-label="Subjects and themes" onClick={() => go('themes')}>{Icon.tag}</button>
       <button className="ib" aria-label="Search" onClick={() => go('search')}>{Icon.search}</button>
@@ -177,8 +177,8 @@ function Home({ db, onSearch, word, onWord }) {
   const list = db.poems.filter(tabs.find(t => t[0] === vol)[2])
   return <>
     <section className="hero"><div className="wrap">
-      <h1>The na’at of Ala Hazrat, Hasan Raza and Mufti-e-Azam, in Roman Urdu</h1>
-      <p>Read {db.poems.length} kalaam: Hadaiq-e-Bakhshish by Ala Hazrat, the naat of his brother Maulana Hasan Raza Khan, and of his son Mufti-e-Azam Hind Mustafa Raza Khan. Tap an underlined word for its meaning, or browse by subject and theme.</p>
+      <h1>The na’at of Ala Hazrat and the poets who followed him, in Roman Urdu</h1>
+      <p>Read {db.poems.length} kalaam: Hadaiq-e-Bakhshish by Ala Hazrat, the naat of his brother Maulana Hasan Raza Khan, of his son Mufti-e-Azam Hind Mustafa Raza Khan, and of Maulana Ilyas Attar Qadri. Tap an underlined word for its meaning, or browse by subject and theme.</p>
       <form className="sbox" onSubmit={e => { e.preventDefault(); onSearch(q) }}>
         <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search: qabr, Madina, intercession…" aria-label="Search the poems" enterKeyHint="search" />
         <button className="ib" aria-label="Search">{Icon.search}</button>
@@ -306,10 +306,12 @@ function expand(db, q) {
 }
 
 // Words that only name the poet, dropped from the text search once the poet is recognised.
-const POET_WORDS = { hb: ['maulana', 'molana'], hr: ['hasan', 'maulana', 'molana'], mr: ['mustafa', 'mufti', 'azam', 'hind', 'maulana', 'molana'] }
+const POET_WORDS = { hb: ['maulana', 'molana'], hr: ['hasan', 'maulana', 'molana'], mr: ['mustafa', 'mufti', 'azam', 'hind', 'maulana', 'molana'], ia: ['ilyas', 'atar', 'kadri', 'amir', 'ahle', 'sunat', 'muhamad', 'maulana', 'molana'] }
 function poetIn(q) {
   const w = words(q).map(norm)
   if (w.includes('mustafa') && w.some(x => ['raza', 'khan'].includes(x)) || w.includes('mufti') && w.includes('azam')) return 'mr'
+  // these are spelled as norm() leaves them: attar -> atar, qadri -> kadri, ameer -> amir, sunnat -> sunat
+  if (w.includes('ilyas') || w.includes('atar') && w.some(x => ['kadri', 'amir', 'maulana', 'molana'].includes(x)) || w.includes('amir') && w.includes('sunat')) return 'ia'
   if (w.includes('hasan') && w.some(x => ['raza', 'khan', 'maulana', 'molana', 'mulana'].includes(x))) return 'hr'
   if (w.some(x => ['ala', 'aala', 'alahazrat'].includes(x)) && w.includes('hazrat') || w.includes('alahazrat')) return 'hb'
   return ''
