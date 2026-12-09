@@ -44,8 +44,9 @@ h2.sec{font:700 22px/1.2 "Crimson Pro",serif;margin:28px 0 12px}
 .daily{margin-top:20px;border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;background:var(--tint)}
 .daily .lbl{color:var(--gold);font-weight:600}
 
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:4px}
-.tab{background:none;border:0;padding:12px 14px;min-height:44px;cursor:pointer;font-weight:600;color:var(--soft);border-bottom:3px solid transparent}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;white-space:nowrap;background:none;border:0;padding:12px 14px;min-height:44px;cursor:pointer;font-weight:600;color:var(--soft);border-bottom:3px solid transparent}
 .tab.on{color:var(--green);border-color:var(--green)}
 .row{display:flex;align-items:baseline;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 2px;cursor:pointer;min-height:52px}
 .row .num{flex:none;width:2em;color:var(--soft);font-size:14px;text-align:right}

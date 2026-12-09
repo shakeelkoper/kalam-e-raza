@@ -54,6 +54,11 @@ A = {
  '2-7':'durood awsaf milad husain abu-bakr umar usman ali ghaus','2-8':'awsaf munajat','2-9':'awsaf','2-10':'awsaf',
  '2-11':'ishq awsaf','2-12':'awsaf','2-13':'awsaf','2-14':'madina ishq','2-15':'awsaf shafaat','2-16':'maut ishq','2-17':'maut',
 }
+# Mufti-e-Azam Hind Mustafa Raza Khan, keyed the same way (src_i in mustafa_poems.json)
+A_MUSTAFA = {
+ 1:'milad awsaf', 2:'madina gham-e-madina', 3:'awsaf durood', 4:'ishq', 5:'awsaf shafaat', 6:'awsaf',
+ 7:'ishq', 9:'ghaus', 10:'awsaf madina', 11:'durood awsaf', 12:'gham-e-madina madina',
+}
 def subjects():
     out=[]
     for line in SUBJECTS.strip().split('\n'):

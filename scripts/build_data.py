@@ -1,5 +1,5 @@
 import json,re
-from subjects import subjects, A, A_HASAN
+from subjects import subjects, A, A_HASAN, A_MUSTAFA
 def norm(w):
     w=w.lower()
     w=re.sub(r"[’'‘`\-]","",w).replace('ñ','n')
@@ -9,9 +9,10 @@ def norm(w):
     return w
 P=json.load(open('poems.json'))
 for p in P: p.update(c='hb', pid=f"{p['vol']}-{p['n']}", sub=A[f"{p['vol']}-{p['n']}"], sig='raza')
-for h in json.load(open('hasan_poems.json')):
-    P.append(dict(c='hr', pid=f"hr-{h['n']}", vol=None, n=h['n'], page=None, url=h['url'], sig='hasan',
-                  title=h['first'].rstrip('!?, '), stanzas=h['stanzas'], sub=A_HASAN[h['src_i']]))
+for c, src, sig, subs in (('hr', 'hasan_poems.json', 'hasan', A_HASAN), ('mr', 'mustafa_poems.json', 'noori', A_MUSTAFA)):
+    for h in json.load(open(src)):
+        P.append(dict(c=c, pid=f"{c}-{h['n']}", vol=None, n=h['n'], page=None, url=h['url'], sig=sig,
+                      title=h['first'].rstrip('!?, '), stanzas=h['stanzas'], sub=subs[h['src_i']]))
 # dictionary
 D=[];idx={}
 for line in open('dict.txt',encoding='utf-8'):
@@ -40,7 +41,7 @@ TH=[
  ('hajj','Hajj and the Ka’ba','Pilgrims, the Ka’ba and the sacred sanctuary','hajj haaji haajiyo kaa’ba kaa’be zamzam ehraam tawaaf haram'),
  ('love','Love (ishq)','Ishq and devotion to the beloved Prophet ﷺ','ishq aashiq ’ishq mahboob habeeb mohabbat qurbaan nisaar fida'),
  ('paradise','Paradise','Khuld, jannat, firdaus, Kausar and Tooba','khuld jannat firdaus jinaañ kausar tooba'),
- ('maqta','The poet’s signature','Couplets where the poet names himself: Raza or Hasan','raza'),
+ ('maqta','The poet’s signature','Couplets where the poet names himself: Raza, Hasan or Noori','raza'),
 ]
 tw={t[0]:{norm(x) for x in t[3].split()} for t in TH}
 shers=[];
@@ -53,15 +54,16 @@ for i,p in enumerate(P):
         toks=[]
         for l in s:
             toks+= [norm(w) for w in re.findall(r"[A-Za-zñ’'‘\-]+",l)]
-        ts=set(toks); tags=[k for k,v in tw.items() if k!='maqta' and ts&v]+(['maqta'] if p['sig'] in ts else [])
+        ts=set(toks); tags=[k for k,v in tw.items() if k!='maqta' and ts&v]+(['maqta'] if norm(p['sig']) in ts else [])
         for t in tags: th_poem[t]=th_poem.get(t,0)+1
         sts.append(dict(l=s,t=tags))
     top=sorted(th_poem,key=lambda k:-th_poem[k])[:3]
     poems.append(dict(id=pid,c=p['c'],v=p['vol'],n=p['n'],title=p['title'],page=p['page'],url=p.get('url'),th=[t for t in top if t!='maqta'],sub=p['sub'].split(),s=sts))
-COLL=[dict(id='hb',name='Hadaiq-e-Bakhshish',poet='Ala Hazrat Imam Ahmed Raza Khan',years='1856–1921',
+NH='Text gathered from naat-hindi.com and set in this site’s Roman spelling. Reciters’ medleys and repeated refrains left out.'
+COLL=[dict(id='hb',name='Hadaiq-e-Bakhshish',short='Ala Hazrat',poet='Ala Hazrat Imam Ahmed Raza Khan',years='1856–1921',
   credit='Transliteration from Hadaa’iq e Bakhshish, transliterated and translated by Muhammad Afthab Cassim Qaadiri Razvi Noori, Imam Mustafa Raza Research Centre, Durban.'),
- dict(id='hr',name='Kalaam-e-Hasan',poet='Maulana Hasan Raza Khan',years='1859–1908',
-  credit='Text gathered from naat-hindi.com and set in this site’s Roman spelling. Reciters’ medleys and repeated refrains left out.')]
+ dict(id='hr',name='Kalaam-e-Hasan',short='Hasan Raza',poet='Maulana Hasan Raza Khan',years='1859–1908',credit=NH),
+ dict(id='mr',name='Kalaam-e-Noori',short='Mufti-e-Azam',poet='Mufti-e-Azam Hind Mustafa Raza Khan',years='1892–1981',credit=NH)]
 out=dict(collections=COLL,poems=poems,themes=[dict(id=a,name=b,desc=c) for a,b,c,_ in TH],dict=D,idx=idx,subjects=subjects())
 json.dump(out,open('../public/data.json','w'),ensure_ascii=False,separators=(',',':'))
 from collections import Counter

@@ -83,7 +83,7 @@ export default function App() {
 
   return <FavCtx.Provider value={favStore}>
     <header className="top">
-      <a className="brand" href="#">Kalam-e-Raza<small>Ala Hazrat & Hasan Raza · Roman Urdu</small></a>
+      <a className="brand" href="#">Kalam-e-Raza<small>Ala Hazrat, Hasan Raza & <span style={{ whiteSpace: 'nowrap' }}>Mufti-e-Azam</span> · Roman Urdu</small></a>
       <button className="ib heart" aria-label="Fav" title="Fav" aria-current={route === 'fav' ? 'page' : undefined} onClick={() => go('fav')}><Heart on /></button>
       <button className="ib" aria-label="Subjects and themes" onClick={() => go('themes')}>{Icon.tag}</button>
       <button className="ib" aria-label="Search" onClick={() => go('search')}>{Icon.search}</button>
@@ -115,7 +115,7 @@ function buildDb(data) {
   const theme = Object.fromEntries(themes.map(t => [t.id, t]))
   const sherById = Object.fromEntries(shers.map(x => [x.id, x]))
   const coll = Object.fromEntries(data.collections.map(c => [c.id, c]))
-  data.poems.forEach(p => { p.poet = coll[p.c].poet; p.short = p.c === 'hb' ? 'Hadaiq ' + p.v : 'Hasan Raza' })
+  data.poems.forEach(p => { p.poet = coll[p.c].poet; p.short = p.c === 'hb' ? 'Hadaiq ' + p.v : coll[p.c].short })
   const subjects = (data.subjects || []).map(su => ({ ...su, poems: data.poems.filter(p => (p.sub || []).includes(su.id)), keys: [su.name, ...su.k].map(phrase) }))
   const subject = Object.fromEntries(subjects.map(su => [su.id, su]))
   return { ...data, coll, byId, shers, sherById, ms, themes, theme, subjects, subject }
@@ -128,8 +128,8 @@ const phrase = (t) => words(t).map(norm).filter(w => w && w !== 'e').join(' ')
 function matchSubjects(db, q) {
   const raw = q.trim().toLowerCase()
   if (raw.length < 3) return []
-  const hr = poetIn(q) === 'hr'
-  const qp = words(q).map(norm).filter(w => w && w !== 'e' && !FILLER.has(w) && !(hr && ['hasan', 'maulana', 'molana'].includes(w))).join(' ')
+  const pw = POET_WORDS[poetIn(q)] || []
+  const qp = words(q).map(norm).filter(w => w && w !== 'e' && !FILLER.has(w) && !pw.includes(w)).join(' ')
   return db.subjects.filter(su => su.poems.length && (
     raw.includes(su.hi.replace(/ ?\(.*\)| ﷺ/g, '')) ||
     (qp.length >= 3 && su.keys.some(k => (' ' + qp + ' ').includes(' ' + k + ' ') || (qp.length >= 4 && k.startsWith(qp))))))
@@ -156,7 +156,7 @@ function Sher({ db, x, n, word, onWord, showFrom, target }) {
   }
   return <article className={'sher' + (target ? ' target' : '')} id={'s' + n}>
     <Verse lines={x.s.l} word={word} onWord={onWord} idx={db.idx} />
-    {showFrom && <div className="from">from <a href={`#k-${x.p.id}-s${n}`}>{x.p.title}</a> · {x.p.c === 'hb' ? 'Ala Hazrat' : 'Hasan Raza'}</div>}
+    {showFrom && <div className="from">from <a href={`#k-${x.p.id}-s${n}`}>{x.p.title}</a> · {db.coll[x.p.c].short}</div>}
     <div className="sfoot">
       {!showFrom && <span className="sno">{n}</span>}
       {showFrom && <span className="sno" />}
@@ -169,7 +169,7 @@ function Sher({ db, x, n, word, onWord, showFrom, target }) {
 
 function Home({ db, onSearch, word, onWord }) {
   const [vol, setVol] = useState('hb-1')
-  const tabs = [['hb-1', 'Hadaiq Vol 1', p => p.c === 'hb' && p.v === 1], ['hb-2', 'Hadaiq Vol 2', p => p.c === 'hb' && p.v === 2], ['hr', 'Hasan Raza', p => p.c === 'hr']]
+  const tabs = [['hb-1', 'Hadaiq Vol 1', p => p.c === 'hb' && p.v === 1], ['hb-2', 'Hadaiq Vol 2', p => p.c === 'hb' && p.v === 2], ...db.collections.filter(c => c.id !== 'hb').map(c => [c.id, c.short, p => p.c === c.id])]
   const [q, setQ] = useState('')
   const now = new Date()
   const day = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(now.getFullYear(), 0, 0)) / 864e5)
@@ -177,8 +177,8 @@ function Home({ db, onSearch, word, onWord }) {
   const list = db.poems.filter(tabs.find(t => t[0] === vol)[2])
   return <>
     <section className="hero"><div className="wrap">
-      <h1>The na’at of Ala Hazrat and Hasan Raza, in Roman Urdu</h1>
-      <p>Read {db.poems.length} kalaam: Hadaiq-e-Bakhshish by Ala Hazrat, and the naat of his brother Maulana Hasan Raza Khan. Tap an underlined word for its meaning, or browse by subject and theme.</p>
+      <h1>The na’at of Ala Hazrat, Hasan Raza and Mufti-e-Azam, in Roman Urdu</h1>
+      <p>Read {db.poems.length} kalaam: Hadaiq-e-Bakhshish by Ala Hazrat, the naat of his brother Maulana Hasan Raza Khan, and of his son Mufti-e-Azam Hind Mustafa Raza Khan. Tap an underlined word for its meaning, or browse by subject and theme.</p>
       <form className="sbox" onSubmit={e => { e.preventDefault(); onSearch(q) }}>
         <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search: qabr, Madina, intercession…" aria-label="Search the poems" enterKeyHint="search" />
         <button className="ib" aria-label="Search">{Icon.search}</button>
@@ -210,7 +210,7 @@ function Poem({ db, poem, target, word, onWord }) {
         <FavBtn kind="k" id={poem.id} label="Fav" />
       </div>
       <h1>{poem.title}</h1>
-      <div className="meta"><span>{poem.poet}</span>{poem.c === 'hb' ? <span>Hadaiq-e-Bakhshish vol {poem.v}, kalaam {poem.n}</span> : <span>Kalaam-e-Hasan, {poem.n}</span>}<span>{poem.s.length} {poem.s.length === 1 ? 'couplet' : 'couplets'}</span>{poem.page && <span>Book page {poem.page}</span>}{poem.url && <a href={poem.url} target="_blank" rel="noopener">Source</a>}</div>
+      <div className="meta"><span>{poem.poet}</span>{poem.c === 'hb' ? <span>Hadaiq-e-Bakhshish vol {poem.v}, kalaam {poem.n}</span> : <span>{db.coll[poem.c].name}, {poem.n}</span>}<span>{poem.s.length} {poem.s.length === 1 ? 'couplet' : 'couplets'}</span>{poem.page && <span>Book page {poem.page}</span>}{poem.url && <a href={poem.url} target="_blank" rel="noopener">Source</a>}</div>
       {(poem.sub || []).length > 0 && <div className="chips" style={{ marginTop: 10 }}>{poem.sub.map(t => <button key={t} className="chip subj" onClick={() => go('subject-' + t)}>{db.subject[t].name}</button>)}</div>}
       {poem.th.length > 0 && <div className="chips">{poem.th.map(t => <button key={t} className="chip" onClick={() => go('theme-' + t)}>{db.theme[t].name}</button>)}</div>}
     </div>
@@ -305,9 +305,11 @@ function expand(db, q) {
   return [...hits].slice(0, 8)
 }
 
-const POETS = [['hb', 'Ala Hazrat'], ['hr', 'Hasan Raza']]
+// Words that only name the poet, dropped from the text search once the poet is recognised.
+const POET_WORDS = { hb: ['maulana', 'molana'], hr: ['hasan', 'maulana', 'molana'], mr: ['mustafa', 'mufti', 'azam', 'hind', 'maulana', 'molana'] }
 function poetIn(q) {
   const w = words(q).map(norm)
+  if (w.includes('mustafa') && w.some(x => ['raza', 'khan'].includes(x)) || w.includes('mufti') && w.includes('azam')) return 'mr'
   if (w.includes('hasan') && w.some(x => ['raza', 'khan', 'maulana', 'molana', 'mulana'].includes(x))) return 'hr'
   if (w.some(x => ['ala', 'aala', 'alahazrat'].includes(x)) && w.includes('hazrat') || w.includes('alahazrat')) return 'hb'
   return ''
@@ -321,7 +323,7 @@ function Search({ db, q, setQ, word, onWord }) {
   const ex = useMemo(() => (q.trim() ? expand(db, q) : []), [db, q])
   const results = useMemo(() => {
     const toks = words(q).filter(w => norm(w).length > 1)
-    const core = toks.length > 1 ? toks.filter(w => !FILLER.has(norm(w)) && !(poetIn(q) && ['hasan', 'maulana', 'molana'].includes(norm(w)))) : toks
+    const core = toks.length > 1 ? toks.filter(w => !FILLER.has(norm(w)) && !(POET_WORDS[poetIn(q)] || []).includes(norm(w))) : toks
     const text = [...core, ...ex].join(' ').trim()
     let r = text ? db.ms.search(text).map(h => db.shers[h.id]) : (th ? db.shers : [])
     if (!text && !th && poet) r = db.shers
@@ -343,8 +345,8 @@ function Search({ db, q, setQ, word, onWord }) {
         {q && <button type="button" className="ib" aria-label="Clear" onClick={() => setQ('')}>{Icon.close}</button>}
       </form>
       <div className="chips" style={{ marginTop: 12 }}>
-        <button className={'chip' + (!poet ? ' on' : '')} onClick={() => setPick('')}>Both poets</button>
-        {POETS.map(([id, name]) => <button key={id} className={'chip' + (poet === id ? ' on' : '')} onClick={() => setPick(poet === id ? '' : id)}>{name}</button>)}
+        <button className={'chip' + (!poet ? ' on' : '')} onClick={() => setPick('')}>All poets</button>
+        {db.collections.map(({ id, short: name }) => <button key={id} className={'chip' + (poet === id ? ' on' : '')} onClick={() => setPick(poet === id ? '' : id)}>{name}</button>)}
       </div>
       <div className="chips">
         <button className={'chip' + (!th ? ' on' : '')} onClick={() => setTh('')}>All themes</button>

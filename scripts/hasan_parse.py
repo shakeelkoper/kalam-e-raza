@@ -1,5 +1,6 @@
-# Maulana Hasan Raza Khan: naat-hindi.com text (Rekhta-style scheme: KH, G, .n, .D, T, D) -> site Roman style.
-# Source batches are in hasan/b*.txt, one "## id|script|title|url" header per kalaam and one couplet per line ("line 1 / line 2").
+# naat-hindi.com text (Rekhta-style scheme: KH, G, .n, .D, T, D) -> site Roman style, for the poets in SOURCES.
+# Source batches are in <dir>/b*.txt, one "## id|script|title|url" header per kalaam and one stanza per line ("line 1 / line 2").
+# New batches come from scrape_naat_hindi.py.
 import re, json, glob
 def word(w):
     if w in ('e', 'o'): return w
@@ -23,21 +24,24 @@ def conv(line):
     s = re.sub(r'\s+([!?,])', r'\1', s)
     s = re.sub(r'\s+', ' ', s).strip()
     return ' '.join(word(w) for w in s.split(' '))
-poems = []
-for f in sorted(glob.glob('hasan/b*.txt')):
-    cur = None
-    for line in open(f, encoding='utf-8'):
-        line = line.rstrip('\n')
-        if not line.strip(): continue
-        if line.startswith('## '):
-            i, sc, title, url = line[3:].split('|')
-            cur = dict(src_i=int(i), script=sc, title=title.strip(), url=url.strip(), stanzas=[])
-            poems.append(cur)
-        else:
-            cur['stanzas'].append([conv(x) for x in line.split(' / ')])
-for n, p in enumerate(poems, 1):
-    p['n'] = n
-    p['first'] = p['stanzas'][0][0]
-json.dump(poems, open('hasan_poems.json', 'w'), ensure_ascii=False, indent=0)
-print(len(poems), 'kalaam', sum(len(p['stanzas']) for p in poems), 'couplets')
-for p in poems[:2] + poems[-2:]: print(p['n'], p['title'], '|', ' / '.join(p['stanzas'][0]), '|', ' / '.join(p['stanzas'][-1]))
+SOURCES = [('hasan', 'hasan_poems.json'), ('mustafa', 'mustafa_poems.json')]
+for src, dest in SOURCES:
+    poems = []
+    for f in sorted(glob.glob(src + '/b*.txt')):
+        cur = None
+        for line in open(f, encoding='utf-8'):
+            line = line.rstrip('\n')
+            if not line.strip(): continue
+            if line.startswith('## '):
+                i, sc, title, url = line[3:].split('|')
+                cur = dict(src_i=int(i), script=sc, title=title.strip(), url=url.strip(), stanzas=[])
+                poems.append(cur)
+            else:
+                assert line.isascii(), f'{f}: not transliterated yet: {line}'
+                cur['stanzas'].append([conv(x) for x in line.split(' / ')])
+    for n, p in enumerate(poems, 1):
+        p['n'] = n
+        p['first'] = p['stanzas'][0][0]
+    json.dump(poems, open(dest, 'w'), ensure_ascii=False, indent=0)
+    print(src, len(poems), 'kalaam', sum(len(p['stanzas']) for p in poems), 'stanzas')
+    for p in poems[:2] + poems[-2:]: print(p['n'], p['title'], '|', ' / '.join(p['stanzas'][0]), '|', ' / '.join(p['stanzas'][-1]))
