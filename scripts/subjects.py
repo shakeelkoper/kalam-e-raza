@@ -60,3 +60,12 @@ def subjects():
         i,name,hi,desc,k=[x.strip() for x in line.split('|')]
         out.append(dict(id=i,name=name,hi=hi,desc=desc,k=[x.strip() for x in k.split(',')]))
     return out
+
+# Maulana Hasan Raza Khan, keyed by the naat-hindi.com list position (src_i in hasan_poems.json)
+A_HASAN = {
+ 0:'awsaf', 1:'awsaf munajat', 2:'ghaus munajat', 3:'usman', 4:'madina gham-e-madina', 5:'ishq maut',
+ 6:'khwaja ghaus', 7:'abu-bakr', 9:'awsaf ishq', 10:'awsaf', 11:'munajat awsaf', 13:'awsaf madina',
+ 14:'awsaf', 15:'umar', 16:'durood munajat shafaat', 17:'madina gham-e-madina', 18:'munajat', 19:'ghaus',
+ 20:'awsaf shafaat', 22:'milad', 24:'madina', 25:'awsaf maut', 26:'munajat', 27:'husain', 28:'milad',
+ 29:'awsaf madina', 30:'shafaat',
+}
