@@ -27,6 +27,7 @@ ramzan|Ramzan|रमज़ान|The month of Ramadan|ramzan, ramadan, ramazan, 
 safar-e-madina|Safar-e-Madina|सफर-ए-मदीना|The journey to Madina and presence at the Rauza|safar e madina, haaziri, hazri, journey, ziyarat
 abu-bakr|Hazrat Abu Bakr Siddiq|हज़रत अबू बकर सिद्दीक़ (रदी.)|Praise of Sayyiduna Abu Bakr Siddiq|abu bakr, abu bakar, siddiq, siddique e akbar
 ali|Hazrat Ali|हज़रत अली (रदी.)|Praise of Maula Ali|ali, hazrat ali, maula ali, mola ali, haidar, murtaza
+fatima|Hazrat Fatima Zahra|हज़रत फ़ातिमा ज़हरा (रदी.)|Praise of Sayyida Fatima Zahra|fatima, fatimah, zahra, batool, khatoon e jannat
 usman|Hazrat Usman-e-Ghani|हज़रत उस्मान-ए-ग़नी (रदी.)|Praise of Sayyiduna Usman|usman, uthman, usman e ghani, zunnoorain
 umar|Hazrat Umar|हज़रत उमर (रदी.)|Praise of Sayyiduna Umar Farooq|umar, omar, farooq e azam
 hajj|Hajj|हज|The pilgrimage and the pilgrims|hajj, haj, haji, pilgrimage
@@ -86,6 +87,12 @@ A_OWAIS = {
  22:'milad', 23:'milad', 24:'munajat', 26:'safar-e-madina gham-e-madina madina', 27:'safar-e-madina madina', 28:'khwaja',
  29:'durood', 30:'ishq', 31:'ghaus', 32:'awsaf', 33:'milad', 34:'milad', 35:'hajj', 36:'ishq gham-e-madina',
  37:'gham-e-madina madina ramzan', 38:'urs-ala-hazrat', 39:'ishq', 40:'awsaf', 41:'awsaf', 42:'munajat',
+}
+# Pir Syed Naseeruddin Naseer of Golra Sharif (src_i in naseer_poems.json). Mostly the site's own labels.
+A_NASEER = {
+ 0:'abu-bakr', 1:'awsaf ishq', 2:'ali', 3:'karbala husain muharram', 4:'ishq', 5:'awsaf', 6:'ghaus', 7:'ghaus', 9:'maut',
+ 10:'fatima', 11:'ishq maut', 12:'ishq', 13:'awsaf', 14:'awsaf', 15:'ishq', 16:'fatima', 17:'awsaf', 18:'urs-ala-hazrat',
+ 19:'meraj awsaf', 20:'awsaf shafaat', 21:'ishq', 22:'munajat', 23:'husain muharram',
 }
 def subjects():
     out=[]
