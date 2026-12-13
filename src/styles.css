@@ -54,7 +54,7 @@ a{color:var(--accent)}
 .nb{background:none;border:0;min-width:52px;height:48px;border-radius:var(--r-ctl);display:grid;place-items:center;align-content:center;gap:2px;cursor:pointer;color:inherit;font:600 var(--fs-nav)/1 var(--font-ui);padding:0 var(--s1);transition:background var(--dur-state) var(--ease)}
 .nb svg{width:20px;height:20px}
 .nb.heart svg{color:var(--heart-band)}
-.nb:hover,.nb[aria-current=page]{background:var(--band-wash)}
+
 
 .wrap{max-width:var(--col);margin:0 auto;padding:0 max(4vw,var(--s4))}
 .hero{background:var(--band);color:var(--band-ink);padding:var(--s5) 0 var(--s7)}
@@ -70,7 +70,7 @@ h2.sec{font:700 var(--fs-title)/1.2 var(--font-verse);margin:var(--s7) 0 var(--s
 .chips{display:flex;gap:var(--s2);overflow-x:auto;padding:2px 0 var(--s2);scroll-snap-type:x proximity}
 .chips.wrapc{flex-wrap:wrap;overflow:visible}
 .chip{flex:none;border:1px solid var(--line);background:var(--tint);color:var(--text);border-radius:var(--r-pill);padding:var(--s2) 14px;min-height:40px;cursor:pointer;font-size:var(--fs-ui);white-space:nowrap;transition:border-color var(--dur-state) var(--ease),background var(--dur-state) var(--ease)}
-.chip:hover{border-color:var(--accent)}
+
 .chip:active{transform:translateY(1px)}
 .chip b{font-weight:600;color:var(--text-soft);margin-left:var(--s1)}
 .chip.on,.chip.subj{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
@@ -82,10 +82,10 @@ h2.sec{font:700 var(--fs-title)/1.2 var(--font-verse);margin:var(--s7) 0 var(--s
 .tabs{display:flex;gap:var(--s1);border-bottom:1px solid var(--line);margin-bottom:var(--s1);overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;white-space:nowrap;background:none;border:0;padding:var(--s3) 14px;min-height:44px;cursor:pointer;font-weight:600;color:var(--text-soft);border-bottom:3px solid transparent;transition:color var(--dur-state) var(--ease),border-color var(--dur-state) var(--ease)}
-.tab:hover{color:var(--text)}
+
 .tab.on{color:var(--accent);border-color:var(--accent)}
 .row{display:flex;align-items:baseline;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 2px;cursor:pointer;min-height:52px;color:var(--text)}
-.row:hover .t{color:var(--accent)}
+
 .row .num{flex:none;width:2em;color:var(--text-soft);font-size:var(--fs-meta);text-align:right}
 .row .t{font:500 var(--fs-list)/1.3 var(--font-verse);flex:1;transition:color var(--dur-state) var(--ease)}
 .row .c{flex:none;color:var(--text-soft);font-size:var(--fs-label)}
@@ -99,7 +99,7 @@ h2.sec{font:700 var(--fs-title)/1.2 var(--font-verse);margin:var(--s7) 0 var(--s
 /* Kalaam header: trail and verse size control (ia.md F1, F4) */
 .trail{font-size:var(--fs-meta);color:var(--text-soft);margin-top:var(--s1)}
 .trail a{color:var(--accent);text-decoration:none;font-weight:600}
-.trail a:hover{text-decoration:underline}
+
 .acts{display:flex;gap:var(--s2);align-items:center}
 .sizectl{display:flex;gap:var(--s1)}
 .sizectl .btn{min-width:44px;padding:var(--s2) 10px;font-weight:700}
@@ -112,14 +112,14 @@ h2.sec{font:700 var(--fs-title)/1.2 var(--font-verse);margin:var(--s7) 0 var(--s
 /* Each misra breaks into even halves instead of leaving one word alone (design-plan §3) */
 .v span.ln{display:block;padding-left:1.1em;text-indent:-1.1em;text-wrap:balance}
 .w{background:none;border:0;padding:0 1px;margin:0;font:inherit;cursor:pointer;border-radius:var(--r-word);text-decoration:underline dotted color-mix(in srgb,var(--accent) 45%,transparent);text-underline-offset:5px;text-decoration-thickness:1px}
-.w:hover{text-decoration-color:var(--accent)}
+
 .w.on{background:var(--accent);color:var(--on-accent);text-decoration:none;padding:0 var(--s1)}
 .sfoot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:var(--s2)}
 .tag{font-size:var(--fs-label);color:var(--accent);background:var(--tint);border-radius:var(--r-pill);padding:3px 10px;border:0;cursor:pointer;min-height:28px}
-.tag:hover{text-decoration:underline}
+
 .sno{font-size:var(--fs-label);color:var(--text-soft);margin-right:auto}
 .btn{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-ctl);padding:var(--s2) var(--s3);min-height:40px;cursor:pointer;font-size:var(--fs-meta);color:var(--accent);font-weight:600;transition:border-color var(--dur-state) var(--ease),background var(--dur-press) var(--ease)}
-.btn:hover{border-color:var(--accent)}
+
 .btn:active{background:var(--tint)}
 .fav{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--text-soft)}
 .fav:not(.txt){width:40px;padding:0}
@@ -184,7 +184,7 @@ footer{margin-top:var(--s8);padding:var(--s6) 0 var(--s8);border-top:1px solid v
 .rnav{justify-content:space-between;border-top:1px solid var(--line);padding-bottom:calc(var(--s2) + env(safe-area-inset-bottom))}
 .btn:disabled{opacity:.4;cursor:default}
 .recite-btn{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
-.recite-btn:hover{background:var(--accent);filter:brightness(1.1)}
+
 
 /* break-ui fixes (.ui-workflow/components.md) */
 .brand{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -193,3 +193,25 @@ footer{margin-top:var(--s8);padding:var(--s6) 0 var(--s8);border-top:1px solid v
 .acts{flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:359px){.nb{min-width:44px}}
 @media(max-width:279px){.top{flex-wrap:wrap}.brand{flex-basis:100%}}
+
+/* Hover only where a pointer hovers, so taps on phones don't leave sticky states (mobile-native) */
+.nb[aria-current=page]{background:var(--band-wash)}
+@media (hover:hover){
+.nb:hover{background:var(--band-wash)}
+.chip:hover{border-color:var(--accent)}
+.tab:hover{color:var(--text)}
+.row:hover .t{color:var(--accent)}
+.trail a:hover{text-decoration:underline}
+.w:hover{text-decoration-color:var(--accent)}
+.tag:hover{text-decoration:underline}
+.btn:hover{border-color:var(--accent)}
+.recite-btn:hover{background:var(--accent);filter:brightness(1.1)}
+}
+/* Phone feel: no grey tap flash, no double-tap zoom delay on controls */
+button,a,.w{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* Whole-screen states: loading, error, not found, offline (Phase 6) */
+.state{padding:var(--s8) max(4vw,var(--s4))}
+.state h1{font:700 clamp(28px,7vw,40px)/1.1 var(--font-verse);margin:0 0 var(--s3)}
+.state p{color:var(--text-soft);max-width:34em}
+.state .btn{margin-right:var(--s2)}
+.offline{margin:0;padding:var(--s2) max(4vw,var(--s4));font-size:var(--fs-label);background:var(--tint);color:var(--text);text-align:center}

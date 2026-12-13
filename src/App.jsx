@@ -88,13 +88,19 @@ export default function App() {
   const [route, setRoute] = useState(ROUTE())
   const [word, setWord] = useState(null) // {entry, key}
   const [query, setQuery] = useState('')
+  const [online, setOnline] = useState(navigator.onLine)
+  const [tries, setTries] = useState(0) // bumped by Try again to fetch the data again
 
   useEffect(() => {
-    fetch('./data.json').then(r => r.json()).then(d => setData(worstCase(d))).catch(e => setErr(String(e)))
     const on = () => { setRoute(ROUTE()); setWord(null) }
-    addEventListener('hashchange', on)
-    return () => removeEventListener('hashchange', on)
+    const net = () => setOnline(navigator.onLine)
+    addEventListener('hashchange', on); addEventListener('online', net); addEventListener('offline', net)
+    return () => { removeEventListener('hashchange', on); removeEventListener('online', net); removeEventListener('offline', net) }
   }, [])
+  useEffect(() => {
+    setErr(null)
+    fetch('./data.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json() }).then(d => setData(worstCase(d))).catch(e => setErr(String(e)))
+  }, [tries])
 
   const db = useMemo(() => data && buildDb(data), [data])
 
@@ -104,8 +110,13 @@ export default function App() {
     else if (!route.startsWith('search')) scrollTo(0, 0)
   }, [route, db])
 
-  if (err) return <p className="wrap empty">Could not load the poems: {err}</p>
-  if (!db) return <p className="wrap empty">Loading Kalam-e-Raza…</p>
+  if (err) return <div className="wrap state" role="alert">
+    <h1>The kalaam didn't load</h1>
+    <p>{online ? 'The connection may be slow or the site busy. Try again in a moment.' : "You're offline, and this device hasn't saved the kalaam yet. Connect once and they stay available offline."}</p>
+    <button className="btn" onClick={() => setTries(t => t + 1)}>Try again</button>
+    <p className="lbl">Details: {err}</p>
+  </div>
+  if (!db) return <p className="wrap state" role="status">Opening the kalaam…</p>
 
   const openWord = (key, id) => setWord({ entry: db.dict[id], key })
   const search = (q) => { setQuery(q); go('search') }
@@ -130,6 +141,7 @@ export default function App() {
       <button className="nb" aria-current={route === 'themes' ? 'page' : undefined} onClick={() => go('themes')}>{Icon.book}<span>Browse</span></button>
       <button className="nb heart" aria-current={route === 'fav' ? 'page' : undefined} onClick={() => go('fav')}><Heart on /><span>Fav</span></button>
     </header>
+    {!online && <p className="offline" role="status">You're offline. Every kalaam still opens; source and Rekhta links need a connection.</p>}
     <main>{view}</main>
     <footer className="wrap">
       {db.collections.map(c => <p key={c.id}><b>{c.name}</b>: poetry of {c.poet} ({c.years}). {c.credit}</p>)}
@@ -259,6 +271,14 @@ function Home({ db, onSearch, word, onWord }) {
 }
 
 // Recite ("Mehfil lamp", DESIGN.md): verse at lectern size, one couplet lit, screen kept awake.
+function NotFound({ what }) {
+  return <div className="wrap state">
+    <h1>{what} not found</h1>
+    <p>The link may be old or mistyped.</p>
+    <div className="chips"><button className="btn" onClick={() => go('search')}>Search</button><button className="btn" onClick={() => go('themes')}>Browse</button><button className="btn" onClick={() => go('')}>Home</button></div>
+  </div>
+}
+
 function Recite({ db, poem, start, size, word, onWord, onClose }) {
   const n = poem.s.length
   const [i, setI] = useState(Math.min(start, Math.max(n - 1, 0)))
@@ -324,7 +344,7 @@ function Recite({ db, poem, start, size, word, onWord, onClose }) {
 function Poem({ db, poem, target, word, onWord, size }) {
   const [recite, setRecite] = useState(null) // index of the couplet Recite opened at, or null
   const closeRecite = useCallback((at) => { setRecite(null); setTimeout(() => document.getElementById('s' + (at + 1))?.scrollIntoView({ block: 'center' }), 0) }, [])
-  if (!poem) return <p className="wrap empty">Kalaam not found. <a href="#">Back to all kalaam</a></p>
+  if (!poem) return <NotFound what="Kalaam" />
   const i = db.poems.indexOf(poem), prev = db.poems[i - 1], next = db.poems[i + 1]
   return <div className="wrap">
     <div className="ph">
@@ -400,7 +420,7 @@ function PoetRow({ db, c }) {
 
 function Poet({ db, id }) {
   const c = db.coll[id]
-  if (!c) return <p className="wrap empty">Poet not found.</p>
+  if (!c) return <NotFound what="Poet" />
   const poems = db.poems.filter(p => p.c === id)
   const parts = id === 'hb' ? [['Volume 1', poems.filter(p => p.v === 1)], ['Volume 2', poems.filter(p => p.v === 2)]] : [['', poems]]
   return <div className="wrap">
@@ -418,7 +438,7 @@ function Poet({ db, id }) {
 
 function Subject({ db, id }) {
   const su = db.subject[id]
-  if (!su) return <p className="wrap empty">Subject not found.</p>
+  if (!su) return <NotFound what="Subject" />
   return <div className="wrap">
     <div className="ph">
       <button className="back" onClick={() => go('themes')}>‹ All subjects</button>
@@ -438,7 +458,7 @@ function Paged({ items, render }) {
 function Theme({ db, id, word, onWord }) {
   const t = db.theme[id]
   const items = useMemo(() => db.shers.filter(x => x.s.t.includes(id)), [db, id])
-  if (!t) return <p className="wrap empty">Theme not found.</p>
+  if (!t) return <NotFound what="Theme" />
   return <div className="wrap">
     <div className="ph">
       <button className="back" onClick={() => go('themes')}>‹ All themes</button>
