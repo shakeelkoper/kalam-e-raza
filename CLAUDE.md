@@ -1,0 +1,72 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+Kalam-e-Raza is a mobile-first, static React reader for na'at and kalaam in Roman Urdu. It covers Ala Hazrat's Hadaiq-e-Bakhshish and six later poets of the same tradition. There is no server and no database, and all search runs in the browser. Product facts and audiences are in `PRODUCT.md`, and the visual system (tokens, rules, components) is in `DESIGN.md`. Read both before UI work.
+
+## Commands
+
+```bash
+npm install
+npm run dev          # Vite dev server
+npm run build        # static site in dist/
+cd scripts && python3 build_data.py   # rebuild public/data.json after any content change
+```
+
+There are no tests and no linter. Check a change by building and opening it in the dev server.
+
+Pushing to `main` deploys. `.github/workflows/deploy.yml` runs `npm ci && npm run build` and publishes `dist/` to GitHub Pages. CI does **not** run the Python pipeline, so `public/data.json` must be rebuilt locally and committed.
+
+## Architecture
+
+### Two halves joined by one file
+
+- **`scripts/` (Python, offline).** Turns source texts into `public/data.json`.
+- **`src/` (React).** Fetches `./data.json` once at start-up and builds everything in memory with `buildDb()` in `App.jsx`: the search index (MiniSearch over every couplet), the subject and theme indexes, and the lookup maps.
+
+`data.json` holds `collections`, `poems` (each with stanzas `s[].l` lines and `s[].t` couplet theme tags, plus `sub` subjects, `ht` hand-tagged themes and `th` display themes), `themes`, `subjects`, `dict` (word meanings, with an optional Rekhta slug `r`) and `idx` (normalised word to dict id).
+
+### Spelling normalisation is duplicated and must stay identical
+
+`norm()` exists twice: in `scripts/build_data.py` and in `src/norm.js`. The dictionary index is built with the Python one and looked up with the JS one. If the rules differ, word meanings and search silently stop matching. Change both together.
+
+### The UI is a single file
+
+`src/App.jsx` holds every view. Routing is hash-based (`#k-<poem id>`, `#k-<id>-s<n>` for one couplet, `#theme-…`, `#subject-…`, `#search`, `#fav`, `#themes`). Links to kalaam and couplets are shared publicly, so keep these routes stable. The `ALIAS` map in `App.jsx` redirects old theme and subject ids, so add to it when renaming one. Favourites live in `localStorage` under `kalam-e-raza.fav.v1`. All styles are in `src/styles.css`, as CSS custom properties using `light-dark()` for both themes.
+
+### Content pipeline (`scripts/`, run from inside `scripts/`)
+
+**Sources**
+- **Hadaiq-e-Bakhshish** (collection `hb`, ids like `1-23` for volume and kalaam):
+  1. `pdftotext -layout hadaiqe-bakshish.pdf hb.txt`
+  2. `parse.py` writes `poems.json`.
+- **Six other poets** (collections `hr`, `mr`, `ia`, `or`, `nn`, `ak`; ids like `ia-12`), all from naat-hindi.com:
+  1. `scrape_naat_hindi.py "<label>" > <poet>/bN.txt` reads the site's Blogger feed. robots.txt allows `/feeds`, not `/search`.
+  2. Hand-clean the batches. The script's comment lists what to remove.
+  3. `hasan_parse.py` converts every poet in its `SOURCES` list to the site's Roman spelling and writes `<poet>_poems.json`. Despite its name, it handles all six poets.
+
+**Subjects and themes** (`subjects.py`, imported by `build_data.py`)
+- **Subjects** are the six genres: Hamd, Naat, Manqabat, Munajat, Salam and Nasheed.
+- **Themes** are everything else. A theme can be:
+  - tagged by hand on a whole kalaam (the `A_*` dicts, keyed by poem id or by `src_i` in the poet's JSON), or
+  - matched by keyword on single couplets (the last field of each `THEMES` line), or both.
+- `classify()` maps the hand tags to themes and subjects.
+- **`scripts/genres.txt` sets each kalaam's subject and overrides the tags.** One line per kalaam: `id|subjects|source url|what the source says`. Most lines cite a naat-hindi.com or Dawat-e-Islami label. Lines marked `inferred` had no source. Edit this file to change a subject.
+
+**Dictionary**
+- `dict.txt` is written by hand, one entry per line: `headword|variants|origin|meaning; meaning`. It wins over everything else.
+- `rekhta_lookup.py` queries rekhtadictionary.com for uncovered words at under 2 requests a second and caches results in `rekhta_cache.json`.
+- `rekhta_dict.py` turns the cache into `rekhta_dict.txt`, which has a fifth field: the Rekhta slug. Per-word picks go in `rekhta_pick.txt`.
+- `rekhta_dict.py review` lists every meaning for checking by eye.
+
+## Content rules
+
+- **Drafts are labelled.** Theme tags, inferred subjects and many word meanings are drafts awaiting scholarly review. The UI shows a draft note and must keep doing so. Never present a draft or an inference as sourced.
+- **Credits stay in the footer.** Each collection keeps its source credit there. Rekhta-sourced meanings link back to their Rekhta entry.
+- **Keep the transliteration faithful.** Reciters' medleys and repeated refrains are left out of the text on purpose. Don't "fix" the Roman spelling of the verse by hand; spelling comes from the source plus `hasan_parse.py`.
+
+## UI workflow
+
+`.ui-workflow/STATE.md` tracks a gated, phase-by-phase design process run with the `/ui-workflow` skill. Phase 1 (Setup) has passed, and **awwwards** is the chosen style director. Check STATE.md before design work, and don't skip a phase gate.

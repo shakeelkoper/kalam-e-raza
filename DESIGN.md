@@ -1,0 +1,221 @@
+---
+name: Kalam-e-Raza
+description: The na'at of Ala Hazrat and the poets who followed him, in Roman Urdu
+colors:
+  page: "#ffffff"
+  ink: "#16201c"
+  ink-soft: "#5b6b64"
+  gumbad-green: "#0e5a3a"
+  zari-gold: "#a87a1d"
+  hairline: "#e3e9e5"
+  green-tint: "#eef5f1"
+  band-ink: "#f4faf6"
+  heart: "#d92d4a"
+typography:
+  display:
+    fontFamily: "Crimson Pro, serif"
+    fontSize: "clamp(32px, 8vw, 48px)"
+    fontWeight: 700
+    lineHeight: 1.05
+  headline:
+    fontFamily: "Crimson Pro, serif"
+    fontSize: "clamp(28px, 7vw, 40px)"
+    fontWeight: 700
+    lineHeight: 1.1
+  title:
+    fontFamily: "Crimson Pro, serif"
+    fontSize: "22px"
+    fontWeight: 700
+    lineHeight: 1.2
+  verse:
+    fontFamily: "Crimson Pro, serif"
+    fontSize: "clamp(19px, 5.2vw, 23px)"
+    fontWeight: 400
+    lineHeight: 1.75
+  list-title:
+    fontFamily: "Crimson Pro, serif"
+    fontSize: "19px"
+    fontWeight: 500
+    lineHeight: 1.3
+  body:
+    fontFamily: "Source Sans 3, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.55
+  label:
+    fontFamily: "Source Sans 3, system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 400
+    lineHeight: 1.4
+rounded:
+  word: "4px"
+  note: "8px"
+  button: "10px"
+  search: "12px"
+  card: "14px"
+  sheet: "18px"
+  pill: "999px"
+spacing:
+  xs: "4px"
+  sm: "8px"
+  md: "14px"
+  lg: "18px"
+  xl: "28px"
+  column: "720px"
+components:
+  top-bar:
+    backgroundColor: "{colors.gumbad-green}"
+    textColor: "{colors.band-ink}"
+    height: "56px"
+  chip:
+    backgroundColor: "{colors.green-tint}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "8px 14px"
+    height: "40px"
+  chip-on:
+    backgroundColor: "{colors.gumbad-green}"
+    textColor: "{colors.page}"
+  button:
+    backgroundColor: "{colors.page}"
+    textColor: "{colors.gumbad-green}"
+    rounded: "{rounded.button}"
+    padding: "8px 12px"
+    height: "40px"
+  search-box:
+    backgroundColor: "{colors.page}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.search}"
+    height: "50px"
+  verse-word-active:
+    backgroundColor: "{colors.gumbad-green}"
+    textColor: "{colors.page}"
+    rounded: "{rounded.word}"
+  draft-note:
+    backgroundColor: "{colors.green-tint}"
+    textColor: "{colors.ink-soft}"
+    rounded: "{rounded.note}"
+    padding: "8px 12px"
+---
+
+# Design System: Kalam-e-Raza
+
+## Overview
+
+**Creative North Star: "The Well-Kept Diwan"**
+
+Kalam-e-Raza should feel like a cherished, well-bound book of poetry, kept with care and opened often. The verse is the only hero. It sits in a single generous column, set large in italic serif, one couplet at a time, with quiet margins around it. The green binding (the top bar and hero band) frames the book. Thin gold appears where a reader's attention is invited, such as the "Sher of the day" label and focus rings, and nowhere else.
+
+The diwan is a reading object, not an app. Interface parts (chips, tabs, buttons, the meaning sheet) are plain, small and soft-edged, and they step back from the text. Help is close at hand but never covers the verse: a word's meaning rises in a bottom sheet, and subjects and themes sit as small labels below.
+
+The site never looks like generic app or SaaS UI (cards, gradients, badges, dashboards), busy Islamic clip-art (mosque silhouettes, heavy arabesque borders, glitter, stock patterns), lyrics-site clutter (ads, pop-ups, sidebars, walls of related links) or stark tech minimalism (cold black and white, monospace, hairline-thin type).
+
+**Key Characteristics:**
+- One reading column, at most 720px wide, mobile first
+- Verse set in Crimson Pro italic at 19 to 24px with a 1.75 line height
+- A Gumbad Green binding with a white page; Zari Gold used sparingly
+- Flat surfaces with hairline rules, separated by tone rather than shadow
+- Light and dark themes from the same tokens, using `light-dark()`
+
+## Colors
+
+Two signature colours on a white page: Gumbad Green carries identity and action, and Zari Gold marks attention. Every colour has a light and a dark value in `src/styles.css`. The frontmatter lists the light values.
+
+### Primary
+- **Gumbad Green** (#0e5a3a, dark theme #3fa274): the binding (top bar and hero band, dark theme #0b2e21), links, active chips and tabs, a selected word, and button text.
+
+### Secondary
+- **Zari Gold** (#a87a1d, dark theme #d7ad55): focus rings (3px) and the "Sher of the day" label. Gold is never a fill or a background.
+
+### Neutral
+- **Page** (#ffffff, dark theme #0f1513): the reading surface.
+- **Ink** (#16201c, dark theme #e8efe9): verse and body text.
+- **Ink Soft** (#5b6b64, dark theme #9fb1a8): meta lines, counts, labels and couplet numbers.
+- **Hairline** (#e3e9e5, dark theme #22302a): rules between rows and couplets, and chip and button borders.
+- **Green Tint** (#eef5f1, dark theme #15221c): chip fill, the daily card, draft notes and a linked couplet's highlight.
+- **Band Ink** (#f4faf6): text on the green binding.
+- **Heart** (#d92d4a, dark theme #ff6b7d): the Fav heart only.
+
+### Named Rules
+**The Gold Thread Rule.** Gold appears in lines and small words, never as an area. If gold fills a shape, it is wrong.
+
+**The One Binding Rule.** Solid green fills belong to the binding (top bar and hero band) and to the single active state of a control. Never use more than one solid green block per view beyond those.
+
+## Typography
+
+**Verse and Display Font:** Crimson Pro (serif). A bookish old-style face whose italic carries the poetry.
+**Interface Font:** Source Sans 3 (system-ui fallback). A plain humanist sans for everything that is not verse or a heading.
+**Hindi Labels:** Noto Sans Devanagari, used for the Hindi names of subjects and themes.
+
+### Hierarchy
+- **Display** (700, clamp(32px, 8vw, 48px), line height 1.05, balanced wrap): the home hero headline only.
+- **Headline** (700, clamp(28px, 7vw, 40px), line height 1.1): kalaam, subject and theme page titles.
+- **Title** (700, 22px, line height 1.2; 19px on search results): section headings.
+- **Verse** (italic 400, clamp(19px, 5.2vw, 23px), 24px at 900px and up, line height 1.75): couplets. Each line hangs with a 1.1em negative indent, so wrapped lines indent under the first.
+- **List Title** (500, 19px, line height 1.3): kalaam names in lists.
+- **Body** (400, 16px, line height 1.55): interface text and descriptions.
+- **Label** (400, 13px, Ink Soft): meta lines, counts and draft notes.
+
+### Named Rules
+**The Italic Is Sacred Rule.** Crimson Pro italic is reserved for verse. Headings use the upright 700 and interface text uses Source Sans.
+
+## Layout
+
+- **Column:** a single centred column, at most 720px wide, with side padding of max(4vw, 16px). The top bar uses max(4vw, 12px).
+- **Top bar:** sticky, at least 56px tall. `scroll-padding-top` and `scroll-margin-top` are 72px so linked couplets land clear of it.
+- **Rhythm:** gaps of 4, 8, 14, 18, 22 and 28px recur. Sections open with 28px above their heading, and couplets have 22px above and 14px below.
+- **Breakpoint:** one breakpoint at 900px, where the hero gets more padding and the verse grows to 24px. Everything else is fluid.
+- **Horizontal scrolling:** chip rows and tab rows scroll sideways on narrow screens instead of wrapping. Search results switch to wrapping.
+
+## Elevation & Depth
+
+Flat by default. Surfaces separate by tone (Green Tint on Page) and by hairline rules, not by shadow. Only two things lift: the search box, with a hard 2px drop on the green hero, and the meaning sheet, which floats above the page.
+
+**Shadow Vocabulary**
+- `0 2px 0 rgba(0,0,0,.15)`: the search box on the hero band.
+- `0 -8px 30px rgba(0,0,0,.18)`: the bottom sheet for meanings, over a scrim of `rgba(0,0,0,.35)`.
+
+## Shapes
+
+Soft and small. Radii grow with the size of the surface: 4px on a word, 8px on notes and a linked couplet's highlight, 10px on buttons, 12px on the search box, 14px on the daily card, and 18px on the top corners of the sheet. Chips and tags are full pills. Icon buttons are 44px circles.
+
+## Components
+
+**Top Bar (the binding).** The book's spine. It is Gumbad Green with Band Ink, holding the brand in Crimson Pro 700 at 21px with a small Source Sans tagline, and three 44px icon buttons: Fav, Subjects and themes, and Search. The current page's icon gets a 14% white wash.
+
+**Search Box.** A white field on the green hero, 50px tall, with a 12px radius and a 16px input (so iOS does not zoom). On the search page it sits on the page with a hairline border instead.
+
+**Chips.** Pills on Green Tint with a hairline border, at least 40px tall, with 15px text and an optional soft count in 600 weight. When active (`.on`) a chip fills Gumbad Green with white text. Subject chips on a kalaam page are always filled green. They scroll horizontally.
+
+**Tabs.** Text tabs at least 44px tall in Ink Soft 600. The active tab turns Gumbad Green with a 3px underline.
+
+**List Row.** A full-width button with a hairline bottom rule, at least 52px tall. It holds an optional right-aligned number, the title in List Title type with an optional label line, and a soft count on the right. Fav rows add a 40px heart button.
+
+**Couplet (signature component).** The verse in Verse type. Every word that has a meaning is a button with a dotted Gumbad Green underline at 45% opacity, offset 5px. A selected word fills Gumbad Green with white text. Below the verse sits a footer: the couplet number, theme tags (12.5px pills on Green Tint), and the Fav and Copy buttons. A couplet opened from a link gets a Green Tint gradient wash.
+
+**Meaning Sheet.** A bottom sheet with 18px top corners, at most 75vh tall, rising in 0.22s with a grab handle. It shows the headword in Crimson Pro 700 at 32px, the origin in Ink Soft, and the meanings as a 17px list. A "Find in all kalaam" action sits below, then a draft or Rekhta source note.
+
+**Buttons.** A secondary style only: Page fill, hairline border, 10px radius, Gumbad Green 600 text at 14px, and at least 40px tall. Fav buttons turn Heart-coloured when on, and the heart pops (scale 1.35 over 0.28s).
+
+**Draft Note.** Label text on Green Tint with an 8px radius. It marks content still awaiting review.
+
+**Focus.** Every interactive element shows a 3px Zari Gold outline offset by 2px on `:focus-visible`.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** keep every screen to one reading column of at most 720px.
+- **Do** set verse only in Crimson Pro italic, with a line height of 1.75 and hanging-indented lines.
+- **Do** keep tap targets at least 40px (chips and buttons), 44px for icon buttons and tabs, and 52px for list rows.
+- **Do** define every colour with `light-dark()`, so both themes stay in step.
+- **Do** label drafts with the Draft Note, and credit sources in the footer.
+- **Do** respect `prefers-reduced-motion`: all animation and transitions turn off under it.
+
+### Don't:
+- **Don't** use cards, gradients, badges or dashboard patterns. That is generic app/SaaS UI.
+- **Don't** add mosque silhouettes, arabesque borders, glitter or stock Islamic patterns.
+- **Don't** add ads, pop-ups, sidebars or walls of related links.
+- **Don't** go cold and stark: no monospace, no hairline-thin type, no pure black on white for verse.
+- **Don't** fill any area with Zari Gold. It is a thread, not a cloth.
+- **Don't** use italic for anything but verse.
+- **Don't** lift surfaces with shadows beyond the two in the Shadow Vocabulary.
