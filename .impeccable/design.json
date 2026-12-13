@@ -1,39 +1,170 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T00:00:00Z",
+  "generatedAt": "2026-12-13T16:00:00Z",
   "title": "Design System: Kalam-e-Raza",
   "extensions": {
     "colorMeta": {
-      "page": { "role": "neutral", "displayName": "Page", "canonical": "light-dark(#ffffff, #0f1513)", "tonalRamp": ["#0f1513", "#1d2622", "#33403a", "#5b6b64", "#9fb1a8", "#d3ddd8", "#eef5f1", "#ffffff"] },
-      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "light-dark(#16201c, #e8efe9)" },
-      "ink-soft": { "role": "neutral", "displayName": "Ink Soft", "canonical": "light-dark(#5b6b64, #9fb1a8)" },
-      "gumbad-green": { "role": "primary", "displayName": "Gumbad Green", "canonical": "light-dark(#0e5a3a, #3fa274)", "tonalRamp": ["#0b2e21", "#0e5a3a", "#1a6e4a", "#2b8a5e", "#3fa274", "#7fc4a1", "#c6e5d4", "#eef5f1"] },
-      "zari-gold": { "role": "secondary", "displayName": "Zari Gold", "canonical": "light-dark(#a87a1d, #d7ad55)", "tonalRamp": ["#3d2c08", "#6b4e12", "#a87a1d", "#c4953a", "#d7ad55", "#e6c98c", "#f3e4c4", "#fbf5e8"] },
-      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "light-dark(#e3e9e5, #22302a)" },
-      "green-tint": { "role": "neutral", "displayName": "Green Tint", "canonical": "light-dark(#eef5f1, #15221c)" },
-      "band-ink": { "role": "neutral", "displayName": "Band Ink", "canonical": "#f4faf6" },
-      "heart": { "role": "accent", "displayName": "Heart", "canonical": "light-dark(#d92d4a, #ff6b7d)" }
+      "page": {
+        "role": "neutral",
+        "displayName": "Page",
+        "canonical": "light-dark(#ffffff, #0f1513)",
+        "tonalRamp": [
+          "#0f1513",
+          "#1d2622",
+          "#33403a",
+          "#5b6b64",
+          "#9fb1a8",
+          "#d3ddd8",
+          "#eef5f1",
+          "#ffffff"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "light-dark(#16201c, #e8efe9)"
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "light-dark(#5b6b64, #9fb1a8)"
+      },
+      "gumbad-green": {
+        "role": "primary",
+        "displayName": "Gumbad Green",
+        "canonical": "light-dark(#0e5a3a, #3fa274)",
+        "tonalRamp": [
+          "#0b2e21",
+          "#0e5a3a",
+          "#1a6e4a",
+          "#2b8a5e",
+          "#3fa274",
+          "#7fc4a1",
+          "#c6e5d4",
+          "#eef5f1"
+        ]
+      },
+      "zari-gold": {
+        "role": "secondary",
+        "displayName": "Zari Gold, thread",
+        "canonical": "light-dark(#a87a1d, #d7ad55)",
+        "tonalRamp": [
+          "#3d2c08",
+          "#6b4e12",
+          "#a87a1d",
+          "#c4953a",
+          "#d7ad55",
+          "#e6c98c",
+          "#f3e4c4",
+          "#fbf5e8"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "light-dark(#e3e9e5, #22302a)"
+      },
+      "green-tint": {
+        "role": "neutral",
+        "displayName": "Green Tint",
+        "canonical": "light-dark(#eef5f1, #15221c)"
+      },
+      "band-ink": {
+        "role": "neutral",
+        "displayName": "Band Ink",
+        "canonical": "#f4faf6"
+      },
+      "heart": {
+        "role": "accent",
+        "displayName": "Heart",
+        "canonical": "light-dark(#d92d4a, #ff6b7d)"
+      },
+      "zari-gold-ink": {
+        "role": "secondary",
+        "displayName": "Zari Gold, ink",
+        "canonical": "light-dark(#87601a, #d7ad55)"
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#0f1513"
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Home hero headline only." },
-      "headline": { "displayName": "Headline", "purpose": "Kalaam, subject and theme page titles." },
-      "title": { "displayName": "Title", "purpose": "Section headings." },
-      "verse": { "displayName": "Verse", "purpose": "Couplets only, always italic." },
-      "list-title": { "displayName": "List Title", "purpose": "Kalaam names in lists." },
-      "body": { "displayName": "Body", "purpose": "Interface text." },
-      "label": { "displayName": "Label", "purpose": "Meta, counts, draft notes." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Kalaam, subject and theme page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings."
+      },
+      "verse": {
+        "displayName": "Verse",
+        "purpose": "Couplets only, always italic."
+      },
+      "list-title": {
+        "displayName": "List Title",
+        "purpose": "Kalaam names in lists."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Interface text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Meta, counts, draft notes."
+      }
     },
     "shadows": [
-      { "name": "search-drop", "value": "0 2px 0 rgba(0,0,0,.15)", "purpose": "Search box on the green hero band." },
-      { "name": "sheet", "value": "0 -8px 30px rgba(0,0,0,.18)", "purpose": "Bottom sheet for word meanings, over a rgba(0,0,0,.35) scrim." }
+      {
+        "name": "search-drop",
+        "value": "0 2px 0 rgba(0,0,0,.15)",
+        "purpose": "Search box on the green hero band."
+      },
+      {
+        "name": "sheet",
+        "value": "0 -8px 30px rgba(0,0,0,.18)",
+        "purpose": "Bottom sheet for word meanings, over a rgba(0,0,0,.35) scrim."
+      }
     ],
     "motion": [
-      { "name": "sheet-up", "value": "transform translateY(100%) to none, 0.22s ease-out", "purpose": "Meaning sheet rising." },
-      { "name": "scrim-fade", "value": "opacity 0 to 1, 0.2s", "purpose": "Scrim behind the sheet." },
-      { "name": "heart-pop", "value": "scale 1 to 1.35 to 1, 0.28s ease-out", "purpose": "Fav heart when turned on." },
-      { "name": "reduced-motion", "value": "animation and transition none", "purpose": "All motion off under prefers-reduced-motion." }
+      {
+        "name": "dur-press",
+        "value": "120ms",
+        "purpose": "Press feedback."
+      },
+      {
+        "name": "dur-state",
+        "value": "200ms",
+        "purpose": "Chip, tab, size step, scrim."
+      },
+      {
+        "name": "dur-sheet",
+        "value": "280ms",
+        "purpose": "Meaning sheet rising, heart pop, Recite step."
+      },
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.2, .7, .2, 1)",
+        "purpose": "The one ease (\"settle like a page\")."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition none",
+        "purpose": "All motion off under prefers-reduced-motion."
+      }
     ],
-    "breakpoints": [ { "name": "wide", "value": "900px" } ]
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "900px"
+      }
+    ]
   },
   "components": [
     {
@@ -50,7 +181,7 @@
       "refersTo": "button",
       "description": "The one button style: quiet, outlined, green text.",
       "html": "<button class=\"ds-btn\">Copy</button>",
-      "css": ".ds-btn{border:1px solid #e3e9e5;background:#fff;border-radius:10px;padding:8px 12px;min-height:40px;font:600 14px 'Source Sans 3',sans-serif;color:#0e5a3a;cursor:pointer}.ds-btn:hover{border-color:#0e5a3a}.ds-btn:focus-visible{outline:3px solid #a87a1d;outline-offset:2px}.ds-btn:active{background:#eef5f1}"
+      "css": ".ds-btn{border:1px solid #e3e9e5;background:#fff;border-radius:8px;padding:8px 12px;min-height:40px;font:600 14px 'Source Sans 3',sans-serif;color:#0e5a3a;cursor:pointer}.ds-btn:hover{border-color:#0e5a3a}.ds-btn:focus-visible{outline:3px solid #a87a1d;outline-offset:2px}.ds-btn:active{background:#eef5f1}"
     },
     {
       "name": "Search Box",
@@ -96,9 +227,21 @@
       "Light and dark themes from the same tokens, using `light-dark()`"
     ],
     "rules": [
-      { "name": "The Gold Thread Rule", "body": "Gold appears in lines and small words, never as an area. If gold fills a shape, it is wrong.", "section": "colors" },
-      { "name": "The One Binding Rule", "body": "Solid green fills belong to the binding (top bar and hero band) and to the single active state of a control. Never use more than one solid green block per view beyond those.", "section": "colors" },
-      { "name": "The Italic Is Sacred Rule", "body": "Crimson Pro italic is reserved for verse. Headings use the upright 700 and interface text uses Source Sans.", "section": "typography" }
+      {
+        "name": "The Gold Thread Rule",
+        "body": "Gold appears in lines and small words, never as an area. If gold fills a shape, it is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Binding Rule",
+        "body": "Solid green fills belong to the binding (top bar and hero band) and to the single active state of a control. Never use more than one solid green block per view beyond those.",
+        "section": "colors"
+      },
+      {
+        "name": "The Italic Is Sacred Rule",
+        "body": "Crimson Pro italic is reserved for verse. Headings use the upright 700 and interface text uses Source Sans.",
+        "section": "typography"
+      }
     ],
     "dos": [
       "Do keep every screen to one reading column of at most 720px.",

@@ -7,6 +7,8 @@ colors:
   ink-soft: "#5b6b64"
   gumbad-green: "#0e5a3a"
   zari-gold: "#a87a1d"
+  zari-gold-ink: "#87601a"
+  night: "#0f1513"
   hairline: "#e3e9e5"
   green-tint: "#eef5f1"
   band-ink: "#f4faf6"
@@ -42,25 +44,56 @@ typography:
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.55
+  nav-label:
+    fontFamily: "Source Sans 3, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 600
+    lineHeight: 1
   label:
     fontFamily: "Source Sans 3, system-ui, sans-serif"
     fontSize: "13px"
     fontWeight: 400
     lineHeight: 1.4
+  meta:
+    fontFamily: "Source Sans 3, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: 1.4
+  ui:
+    fontFamily: "Source Sans 3, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.3
+  lead:
+    fontFamily: "Source Sans 3, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.5
+  brand:
+    fontFamily: "Crimson Pro, serif"
+    fontSize: "21px"
+    fontWeight: 700
+    lineHeight: 1
+  headword:
+    fontFamily: "Crimson Pro, serif"
+    fontSize: "32px"
+    fontWeight: 700
+    lineHeight: 1.1
 rounded:
   word: "4px"
-  note: "8px"
-  button: "10px"
-  search: "12px"
-  card: "14px"
+  control: "8px"
+  card: "12px"
   sheet: "18px"
   pill: "999px"
 spacing:
-  xs: "4px"
-  sm: "8px"
-  md: "14px"
-  lg: "18px"
-  xl: "28px"
+  s1: "4px"
+  s2: "8px"
+  s3: "12px"
+  s4: "16px"
+  s5: "20px"
+  s6: "24px"
+  s7: "28px"
+  s8: "40px"
   column: "720px"
 components:
   top-bar:
@@ -79,13 +112,13 @@ components:
   button:
     backgroundColor: "{colors.page}"
     textColor: "{colors.gumbad-green}"
-    rounded: "{rounded.button}"
+    rounded: "{rounded.control}"
     padding: "8px 12px"
     height: "40px"
   search-box:
     backgroundColor: "{colors.page}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.search}"
+    rounded: "{rounded.card}"
     height: "50px"
   verse-word-active:
     backgroundColor: "{colors.gumbad-green}"
@@ -94,7 +127,7 @@ components:
   draft-note:
     backgroundColor: "{colors.green-tint}"
     textColor: "{colors.ink-soft}"
-    rounded: "{rounded.note}"
+    rounded: "{rounded.control}"
     padding: "8px 12px"
 ---
 
@@ -109,6 +142,8 @@ Kalam-e-Raza should feel like a cherished, well-bound book of poetry, kept with 
 The diwan is a reading object, not an app. Interface parts (chips, tabs, buttons, the meaning sheet) are plain, small and soft-edged, and they step back from the text. Help is close at hand but never covers the verse: a word's meaning rises in a bottom sheet, and subjects and themes sit as small labels below.
 
 The site never looks like generic app or SaaS UI (cards, gradients, badges, dashboards), busy Islamic clip-art (mosque silhouettes, heavy arabesque borders, glitter, stock patterns), lyrics-site clutter (ads, pop-ups, sidebars, walls of related links) or stark tech minimalism (cold black and white, monospace, hairline-thin type).
+
+**Signature: "Mehfil lamp".** When a reciter taps Recite, the diwan becomes a lamp-lit lectern. The verse is set at lectern size, the current couplet is lit on Green Tint and marked by one gold thread, and the others are dimmed but readable (at least 3:1). The screen is kept awake, and a tap moves to the next couplet. The motion verb is "settle like a page": short and soft, and nothing bounces. The page is still while the reader is idle; this is a deliberate choice for a reading site used in a gathering. The full concept and the alternatives are in `.ui-workflow/design-plan.md`.
 
 **Key Characteristics:**
 - One reading column, at most 720px wide, mobile first
@@ -125,7 +160,8 @@ Two signature colours on a white page: Gumbad Green carries identity and action,
 - **Gumbad Green** (#0e5a3a, dark theme #3fa274): the binding (top bar and hero band, dark theme #0b2e21), links, active chips and tabs, a selected word, and button text.
 
 ### Secondary
-- **Zari Gold** (#a87a1d, dark theme #d7ad55): focus rings (3px) and the "Sher of the day" label. Gold is never a fill or a background.
+- **Zari Gold, thread** (#a87a1d, dark theme #d7ad55): focus rings (3px) and the Recite thread. These are lines only; as non-text they need 3:1, and measure 3.8:1 in light and 8.8:1 in dark.
+- **Zari Gold, ink** (#87601a, dark theme #d7ad55): small gold words, such as the "Sher of the day" label. It measures 5.1:1 on Green Tint; the lighter thread gold failed at 3.5:1. Gold is never a fill or a background.
 
 ### Neutral
 - **Page** (#ffffff, dark theme #0f1513): the reading surface.
@@ -134,6 +170,7 @@ Two signature colours on a white page: Gumbad Green carries identity and action,
 - **Hairline** (#e3e9e5, dark theme #22302a): rules between rows and couplets, and chip and button borders.
 - **Green Tint** (#eef5f1, dark theme #15221c): chip fill, the daily card, draft notes and a linked couplet's highlight.
 - **Band Ink** (#f4faf6): text on the green binding.
+- **On Green** (#ffffff, dark theme #0f1513): text on any green fill (active chip, subject chip, selected word). Dark text in the dark theme measures 5.8:1; white failed at 3.2:1.
 - **Heart** (#d92d4a, dark theme #ff6b7d): the Fav heart only.
 
 ### Named Rules
@@ -151,10 +188,15 @@ Two signature colours on a white page: Gumbad Green carries identity and action,
 - **Display** (700, clamp(32px, 8vw, 48px), line height 1.05, balanced wrap): the home hero headline only.
 - **Headline** (700, clamp(28px, 7vw, 40px), line height 1.1): kalaam, subject and theme page titles.
 - **Title** (700, 22px, line height 1.2; 19px on search results): section headings.
-- **Verse** (italic 400, clamp(19px, 5.2vw, 23px), 24px at 900px and up, line height 1.75): couplets. Each line hangs with a 1.1em negative indent, so wrapped lines indent under the first.
+- **Verse** (italic 400, clamp(19px, 5.2vw, 23px), 24px at 900px and up, line height 1.75): couplets. Each line hangs with a 1.1em negative indent, so wrapped lines indent under the first, and is set with `text-wrap: balance`, so a long misra breaks into two even halves instead of leaving one word alone. Reader steps multiply this size (see Verse Size Control).
 - **List Title** (500, 19px, line height 1.3): kalaam names in lists.
 - **Body** (400, 16px, line height 1.55): interface text and descriptions.
-- **Label** (400, 13px, Ink Soft): meta lines, counts and draft notes.
+- **Label** (400, 13px, Ink Soft): meta lines, counts, tags and draft notes.
+- **Nav Label** (600, 12px): the words under the top-bar icons.
+- **Meta** (400, 14px): meta lines, the header trail and button text. **UI** (400, 15px): chip text and the meaning's origin line. **Lead** (400, 17px): meanings in the sheet. **Brand** (Crimson Pro 700, 21px): the name in the top bar. **Headword** (Crimson Pro 700, 32px): the word in the meaning sheet.
+
+### Motion tokens
+Press 120ms, state changes 200ms, sheet and Recite steps 280ms, with one ease, `cubic-bezier(.2, .7, .2, 1)`. Only opacity and transform move, and everything is instant under `prefers-reduced-motion`.
 
 ### Named Rules
 **The Italic Is Sacred Rule.** Crimson Pro italic is reserved for verse. Headings use the upright 700 and interface text uses Source Sans.
@@ -163,7 +205,7 @@ Two signature colours on a white page: Gumbad Green carries identity and action,
 
 - **Column:** a single centred column, at most 720px wide, with side padding of max(4vw, 16px). The top bar uses max(4vw, 12px).
 - **Top bar:** sticky, at least 56px tall. `scroll-padding-top` and `scroll-margin-top` are 72px so linked couplets land clear of it.
-- **Rhythm:** gaps of 4, 8, 14, 18, 22 and 28px recur. Sections open with 28px above their heading, and couplets have 22px above and 14px below.
+- **Rhythm:** a spacing scale of 4, 8, 12, 16, 20, 24, 28 and 40px (`--s1` to `--s8`). A few established gaps (14px in rows and chips, 22px above couplets) are kept as they are. Sections open with 28px above their heading, and couplets have 22px above and 14px below.
 - **Breakpoint:** one breakpoint at 900px, where the hero gets more padding and the verse grows to 24px. Everything else is fluid.
 - **Horizontal scrolling:** chip rows and tab rows scroll sideways on narrow screens instead of wrapping. Search results switch to wrapping.
 
@@ -177,7 +219,7 @@ Flat by default. Surfaces separate by tone (Green Tint on Page) and by hairline 
 
 ## Shapes
 
-Soft and small. Radii grow with the size of the surface: 4px on a word, 8px on notes and a linked couplet's highlight, 10px on buttons, 12px on the search box, 14px on the daily card, and 18px on the top corners of the sheet. Chips and tags are full pills. Icon buttons are 44px circles.
+One rule: the radius grows with the surface. It is 4px on a word, 8px on controls and notes (buttons, nav buttons, draft notes, a linked couplet), 12px on the search box and cards, and 18px on the top corners of the sheet. Chips, tags, icon buttons and the sheet's grab handle are full pills.
 
 ## Components
 
@@ -196,6 +238,10 @@ Soft and small. Radii grow with the size of the surface: 4px on a word, 8px on n
 **Meaning Sheet.** A bottom sheet with 18px top corners, at most 75vh tall, rising in 0.22s with a grab handle. It shows the headword in Crimson Pro 700 at 32px, the origin in Ink Soft, and the meanings as a 17px list. A "Find in all kalaam" action sits below, then a draft or Rekhta source note.
 
 **Buttons.** A secondary style only: Page fill, hairline border, 10px radius, Gumbad Green 600 text at 14px, and at least 40px tall. Fav buttons turn Heart-coloured when on, and the heart pops (scale 1.35 over 0.28s).
+
+**Verse Size Control.** Two buttons, A− and A+, in the kalaam header next to Fav. They step the verse type through ×1, ×1.15, ×1.3 and ×1.5 (`--vs` on `<html>`); interface type does not change. The choice is kept on the device (`kalam-e-raza.size.v1`) and applies to every kalaam. A button is disabled at the end of the range.
+
+**Recite (signature, planned for Phases 5 to 7).** A full-screen reading mode opened from the kalaam header. Verse is set at ×1.3 or the reader's size, whichever is larger. The current couplet sits on Green Tint with a gold thread; the others are dimmed to no less than 3:1. Tapping the lower half moves to the next couplet and the upper half to the previous one; on desktop, arrow keys and Space do the same. The Screen Wake Lock keeps the phone awake, with a one-line note where the browser lacks it. "Done" or Esc returns to the same couplet.
 
 **Draft Note.** Label text on Green Tint with an 8px radius. It marks content still awaiting review.
 
