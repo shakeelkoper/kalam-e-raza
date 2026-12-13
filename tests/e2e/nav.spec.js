@@ -1,0 +1,91 @@
+// Navigation (ia.md §8): tabs that always show where you are, one Back labelled with where it goes,
+// Back to the same place in a list, Continue reading, poet filters on long lists, recent searches.
+import { test, expect } from '@playwright/test'
+import { open } from './helpers.js'
+
+const isPhone = (page) => page.viewportSize().width < 900
+const mainNav = (page) => page.getByRole('navigation', { name: 'Main' }).locator('visible=true')
+
+test('tabs mark the current section on every page, and Back names where it goes', async ({ page }) => {
+  await open(page)
+  const nav = mainNav(page)
+  await expect(nav.getByRole('link')).toHaveCount(4)
+  await expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page')
+
+  await nav.getByRole('link', { name: 'Library' }).click()
+  await expect(page).toHaveURL(/#poets$/)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Library')
+  await page.getByRole('link', { name: /^Hasan Raza/ }).click()
+  await expect(nav.getByRole('link', { name: 'Library' })).toHaveAttribute('aria-current', 'page')
+  await expect(page.locator('.back:visible')).toHaveText('Poets')
+
+  await page.evaluate(() => scrollTo(0, 600))
+  const y = await page.evaluate(() => scrollY)
+  await page.locator('main a.row').nth(8).click()
+  await expect(page).toHaveURL(/#k-hr-\d+$/)
+  await expect(page.locator('.back:visible')).toHaveText('Hasan Raza')
+  await page.locator('.back:visible').click()
+  await expect(page).toHaveURL(/#poet-hr$/)
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(y) // back to the same place in the list
+})
+
+test('Home offers Continue reading at the couplet you were on', async ({ page }) => {
+  await open(page, 'k-hr-1-s7')
+  await open(page)
+  const cont = page.getByRole('link', { name: /Continue reading/ })
+  await expect(cont).toContainText('couplet 7 of')
+  await cont.click()
+  await expect(page).toHaveURL(/#k-hr-1-s7$/)
+  await expect(page.locator('#s7')).toHaveClass(/target/)
+})
+
+test('the tab bar steps aside while reading a kalaam on a phone', async ({ page }) => {
+  test.skip(!isPhone(page), 'phones only; wide screens keep the links in the top bar')
+  await open(page, 'k-1-1')
+  const bar = page.locator('.tabbar')
+  await page.mouse.wheel(0, 300); await page.mouse.wheel(0, 600)
+  await expect(bar).toHaveClass(/away/)
+  await page.mouse.wheel(0, -300)
+  await expect(bar).not.toHaveClass(/away/)
+})
+
+test('a long subject list narrows to one poet', async ({ page }) => {
+  await open(page, 'subject-naat')
+  const rows = page.locator('main a.row')
+  const all = await rows.count()
+  await page.getByRole('button', { name: /^Owais Qadri/ }).click()
+  await expect(page.getByRole('button', { name: /^Owais Qadri/ })).toHaveAttribute('aria-pressed', 'true')
+  await expect.poll(() => rows.count()).toBeLessThan(all)
+  await expect(page.locator('main .meta')).toContainText(/\d+ of \d+ kalaam/)
+  // the chip already names the poet, so rows don't repeat it; each count says what it counts
+  await expect(page.locator('main .row .c').first()).toHaveText(/^\d+ couplets?$/)
+})
+
+test('Search remembers recent searches on this device', async ({ page }) => {
+  await open(page, 'search')
+  await page.getByRole('searchbox', { name: 'Search' }).fill('madina')
+  await page.keyboard.press('Enter')
+  await page.getByRole('searchbox', { name: 'Search' }).fill('')
+  await expect(page.getByRole('heading', { name: /Recent searches/ })).toBeVisible()
+  await page.getByRole('button', { name: 'madina' }).click()
+  await expect(page.getByRole('searchbox', { name: 'Search' })).toHaveValue('madina')
+})
+
+test('the Library tab reopens the section last used, and Back names it', async ({ page }) => {
+  await open(page, 'subjects')
+  const lib = page.locator('nav[aria-label=Main]:visible').getByRole('link', { name: 'Library' })
+  await page.locator('nav[aria-label=Main]:visible').getByRole('link', { name: 'Home' }).click()
+  await lib.click()
+  await expect(page).toHaveURL(/#subjects$/)
+  await page.locator('main a.row').first().click() // Hamd
+  await page.locator('main a.row').first().click()
+  await expect(page.locator('.back:visible')).toHaveText('Hamd')
+})
+
+test('no page is wider than the screen (chip rows with hidden units)', async ({ page }) => {
+  for (const h of ['', 'subject-naat', 'theme-milad', 'search', 'occasions']) {
+    await open(page, h)
+    const [sw, cw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth])
+    expect(sw, '#' + h).toBeLessThanOrEqual(cw)
+  }
+})

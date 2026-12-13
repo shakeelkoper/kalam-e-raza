@@ -1,0 +1,93 @@
+{
+  "$schema": "https://aka.ms/codetour-schema",
+  "title": "Kalam-e-Raza for a new maintainer",
+  "description": "From source text to a couplet on a phone: the offline pipeline, the one data file, the single-file React reader, and the rules that keep it honest. About 15 minutes.",
+  "steps": [
+    {
+      "directory": "scripts",
+      "title": "Two halves joined by one file",
+      "description": "Everything here runs offline on your machine and ends in `public/data.json`. The React app in `src/` only reads that file. CI does **not** run these scripts, so after any content change run `cd scripts && python3 build_data.py` and commit the new `data.json`.\n\nGotcha: `hasan_parse.py` handles all six later poets despite its name."
+    },
+    {
+      "file": "scripts/genres.txt",
+      "line": 1,
+      "title": "Where a kalaam's subject comes from",
+      "description": "One line per kalaam: `id|subjects|source url|what the source says`. This file overrides every hand tag in `subjects.py`. Lines marked `inferred` had no source; the UI must keep showing those as drafts. Edit here, not in the JSON, to change a subject."
+    },
+    {
+      "file": "scripts/build_data.py",
+      "pattern": "^def norm",
+      "title": "Spelling normalisation, copy one of two",
+      "description": "Roman Urdu has many spellings of one word (qabr, kabr, qabar). `norm()` folds them to one key. The dictionary index in `data.json` is built with this Python copy..."
+    },
+    {
+      "file": "src/norm.js",
+      "pattern": "export function norm",
+      "title": "...and copy two",
+      "description": "...and looked up in the browser with this JS copy. If the two ever differ, word meanings and search stop matching **with no error**. Change both in the same commit and spot-check a few dotted words afterwards."
+    },
+    {
+      "file": "src/App.jsx",
+      "pattern": "fetch\\('\\./data\\.json'",
+      "title": "Start-up: one fetch, then everything in memory",
+      "description": "The app fetches `./data.json` once (relative, because GitHub Pages serves it under a sub-path) and `buildDb()` builds the MiniSearch index, theme and subject indexes and lookup maps. There is no server. `worstCase()` wraps the data only in dev with `?data=worst`, for stress-testing layouts."
+    },
+    {
+      "file": "src/App.jsx",
+      "pattern": "const ALIAS",
+      "title": "Routes are public promises",
+      "description": "Routing is the URL hash: `#k-<id>`, `#k-<id>-s<n>` for one couplet, `#theme-…`, `#subject-…`, `#poet-…`, `#search`, `#fav`, `#themes`. People share these links in chats, so never change their shape. Renaming a theme or subject id? Add the old id here so old links still land."
+    },
+    {
+      "file": "src/App.jsx",
+      "pattern": "^function Back\\(",
+      "title": "Back that never leaves the site",
+      "description": "Every history entry is stamped with `{from, tab}` when you arrive, and the first page of a visit is `{entry:true}`. `<Back>` uses `history.back()` when `from` is set, so you return to the page you came from at its old scroll position, and it is labelled with that page name. With no `from` (a shared link), it goes up via `upOf()`, e.g. a kalaam goes to its poet, instead of leaving the site. Use `<Back>` for any new back control rather than calling `history.back()` yourself. The tab bar lives in the same shell (`tabLinks`); on kalaam pages it hides on scroll down."
+    },
+    {
+      "file": "src/App.jsx",
+      "pattern": "function useModal",
+      "title": "One rule for every overlay",
+      "description": "The meaning sheet and Recite both call `useModal(rootRef, firstFocusRef)`. It sets `inert` on every sibling up the tree, focuses the first control, and on close lifts inert and returns focus to what opened it. Any new overlay must use it; Phase 8 found focus escaping before this existed."
+    },
+    {
+      "file": "src/App.jsx",
+      "pattern": "function Verse",
+      "title": "A couplet's words",
+      "description": "Each word is looked up via `norm()` in `idx`. Words with a meaning become `<button class=\"w\">` with a dotted underline; others stay text. Pass `idx={NO_WORDS}` to make a couplet read-only (Recite does this for every couplet except the lit one)."
+    },
+    {
+      "file": "src/App.jsx",
+      "pattern": "function Sher",
+      "title": "The couplet card",
+      "description": "On a kalaam page (`onPick` given) Fav and Copy show only under the picked couplet: the linked one, or the one tapped or opened with its number button. A saved couplet keeps a small heart when closed. In lists of single couplets (search, Fav, themes) the actions always show. Theme tags are filtered against `db.theme`, so an unknown id never renders an empty pill."
+    },
+    {
+      "file": "src/App.jsx",
+      "pattern": "function Recite",
+      "title": "The signature: Recite",
+      "description": "A full-screen reading view that keeps the screen awake (Wake Lock). Tap any couplet to light it; tap the lit one to move on; arrow keys and Next/Previous do the same. Only the lit couplet's words open meanings, so a stray tap while reciting doesn't open a sheet."
+    },
+    {
+      "file": "src/styles.css",
+      "pattern": ":root\\{color-scheme",
+      "title": "Tokens, both themes at once",
+      "description": "All colour, type, space and motion values are CSS custom properties in three layers (primitive, semantic, component), with `light-dark()` so light and dark stay in step. Use a token, never a one-off value; `DESIGN.md` lists every token and why it exists."
+    },
+    {
+      "file": "public/sw.js",
+      "line": 1,
+      "title": "Offline after one visit",
+      "description": "Hashed build files are cache-first; the page and `data.json` are network-first with a 4 s fallback. Bump `CACHE` if you change the caching rules, or old clients keep the old strategy."
+    },
+    {
+      "directory": "tests/e2e",
+      "title": "Checking a change",
+      "description": "One Playwright journey per top job: J1 Recite, J2 Understand a word, J3 Choose a kalaam. `npm run test:e2e` builds the site, serves it like Pages does, and runs each at phone and desktop size. Then open `npm run dev` and look at 390 px and 1280 px, light and dark."
+    },
+    {
+      "title": "What you can do now",
+      "description": "Change content (scripts, rebuild data.json, commit it), add a screen (a hash route, `pageTitle`, tokens only, `useModal` for overlays, a draft note on anything inferred) and prove it with an e2e journey. Before UI work, read `PRODUCT.md` and `DESIGN.md`."
+    }
+  ]
+}

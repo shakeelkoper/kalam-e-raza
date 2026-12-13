@@ -57,7 +57,7 @@ These three together, which neighbouring sites (Rekhta, naat-hindi.com, Dawat-e-
 **Constraints**
 - **Static site.** React and Vite with no server or database, deployed to GitHub Pages by GitHub Actions. All search runs in the browser from one `data.json`.
 - **Free, with no ads and no login.** No accounts and no tracking beyond basic hosting. Favourites stay on the device.
-- **Works on slow, low-data connections.** Offline reading after the first visit is a goal. It is not built yet: there is no service worker.
+- **Works on slow, low-data connections.** After one visit every kalaam opens offline (`public/sw.js`: built files cache-first; the page and `data.json` network-first with a 4-second fallback).
 - **Terms.** "Kalaam" is the unit, and a couplet is a "sher". The six subjects are Hamd, Naat, Manqabat, Munajat (Munajaat), Salam (Salaam) and Nasheed. Themes are the topics within them.
 - **Undecided.** Urdu (Nastaliq) or Hindi (Devanagari) text alongside the Roman has not been chosen as a requirement.
 
@@ -75,7 +75,7 @@ These three together, which neighbouring sites (Rekhta, naat-hindi.com, Dawat-e-
 **Real content**
 - `public/data.json`, built by `scripts/build_data.py`.
 - Source texts in `scripts/*_poems.json`.
-- The dictionary: `scripts/dict.txt` (hand-written) and `scripts/rekhta_dict.txt`, with 567 words in all.
+- The dictionary: `scripts/dict.txt` (hand-written) and `scripts/rekhta_dict.txt`, with 569 words in all (146 of them shortened from Rekhta).
 - Subject sources in `scripts/genres.txt`: 275 kalaam labelled by naat-hindi.com, Dawat-e-Islami or musjidulhaq.com, and 32 judged from the text and marked "inferred".
 
 **Not on hand: do not invent**
