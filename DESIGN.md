@@ -195,11 +195,20 @@ Two signature colours on a white page: Gumbad Green carries identity and action,
 - **Nav Label** (600, 12px): the words under the top-bar icons.
 - **Meta** (400, 14px): meta lines, the header trail and button text. **UI** (400, 15px): chip text and the meaning's origin line. **Lead** (400, 17px): meanings in the sheet. **Brand** (Crimson Pro 700, 21px): the name in the top bar. **Headword** (Crimson Pro 700, 32px): the word in the meaning sheet.
 
-### Motion tokens
-Press 120ms, state changes 200ms, sheet and Recite steps 280ms, with one ease, `cubic-bezier(.2, .7, .2, 1)`. Only opacity and transform move, and everything is instant under `prefers-reduced-motion`.
+### Motion
 
-### Named Rules
-**The Italic Is Sacred Rule.** Crimson Pro italic is reserved for verse. Headings use the upright 700 and interface text uses Source Sans.
+The motion verb is "settle like a page": short and soft, and nothing bounces. Timings come from tokens: press 120ms (`--dur-press`), state changes 200ms (`--dur-state`), and sheet and Recite steps 280ms (`--dur-sheet`), all with one ease, `cubic-bezier(.2, .7, .2, 1)` (`--ease`). Only opacity, transform and colour move. Under `prefers-reduced-motion` every animation and transition is switched off, and Recite scrolls to the next couplet instantly instead of smoothly.
+
+| What moves | How | Timing | Why |
+| --- | --- | --- | --- |
+| Meaning sheet | Rises from the bottom (transform) over a fading scrim | 280ms; scrim 200ms | Shows the meaning comes from the word below and keeps the verse in place behind it |
+| Recite opening | Fades in (opacity) | 200ms | Marks the change into reciting without a hard cut |
+| Recite step | The lit couplet's ground and ink cross-fade; the list scrolls to centre it | 280ms; scroll is the browser's smooth scroll | Keeps the reciter's place: the eye follows the light, not a jump |
+| Fav heart | Scales to 1.35 and back once when turned on | 280ms | Confirms the save; the only playful moment, and it happens only on a deliberate tap |
+| Buttons and top-bar buttons | Scale to 0.97 while pressed | 120ms | Touch has no hover, so a press needs its own feedback |
+| Chips, tabs, rows, links | Colour or border change on hover or selection | 200ms | Shows what will respond, without movement |
+
+**Deliberately still:** the size steps (animating font size would move the layout under the reader), page changes, and closing the sheet or Recite (leaving should be immediate). The page does nothing while the reader is idle.
 
 ## Layout
 

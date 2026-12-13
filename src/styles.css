@@ -51,7 +51,7 @@ a{color:var(--accent)}
 .ib{background:none;border:0;width:44px;height:44px;border-radius:var(--r-pill);display:grid;place-items:center;cursor:pointer;color:inherit}
 .ib svg{width:22px;height:22px}
 /* Labelled top-bar buttons (ia.md F2) */
-.nb{background:none;border:0;min-width:52px;height:48px;border-radius:var(--r-ctl);display:grid;place-items:center;align-content:center;gap:2px;cursor:pointer;color:inherit;font:600 var(--fs-nav)/1 var(--font-ui);padding:0 var(--s1);transition:background var(--dur-state) var(--ease)}
+.nb{background:none;border:0;min-width:52px;height:48px;border-radius:var(--r-ctl);display:grid;place-items:center;align-content:center;gap:2px;cursor:pointer;color:inherit;font:600 var(--fs-nav)/1 var(--font-ui);padding:0 var(--s1);transition:background var(--dur-state) var(--ease),transform var(--dur-press) var(--ease)}
 .nb svg{width:20px;height:20px}
 .nb.heart svg{color:var(--heart-band)}
 
@@ -118,7 +118,7 @@ h2.sec{font:700 var(--fs-title)/1.2 var(--font-verse);margin:var(--s7) 0 var(--s
 .tag{font-size:var(--fs-label);color:var(--accent);background:var(--tint);border-radius:var(--r-pill);padding:3px 10px;border:0;cursor:pointer;min-height:28px}
 
 .sno{font-size:var(--fs-label);color:var(--text-soft);margin-right:auto}
-.btn{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-ctl);padding:var(--s2) var(--s3);min-height:40px;cursor:pointer;font-size:var(--fs-meta);color:var(--accent);font-weight:600;transition:border-color var(--dur-state) var(--ease),background var(--dur-press) var(--ease)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-ctl);padding:var(--s2) var(--s3);min-height:40px;cursor:pointer;font-size:var(--fs-meta);color:var(--accent);font-weight:600;transition:border-color var(--dur-state) var(--ease),background var(--dur-press) var(--ease),transform var(--dur-press) var(--ease)}
 
 .btn:active{background:var(--tint)}
 .fav{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--text-soft)}
@@ -215,3 +215,7 @@ button,a,.w{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .state p{color:var(--text-soft);max-width:34em}
 .state .btn{margin-right:var(--s2)}
 .offline{margin:0;padding:var(--s2) max(4vw,var(--s4));font-size:var(--fs-label);background:var(--tint);color:var(--text);text-align:center}
+
+/* Motion (Phase 7, DESIGN.md "Motion"): press feedback for touch, and Recite settles in */
+.btn:active:not(:disabled),.nb:active{transform:scale(.97)}
+.recite{animation:fade var(--dur-state) var(--ease)}
