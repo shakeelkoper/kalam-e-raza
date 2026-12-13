@@ -91,3 +91,69 @@ Not taken: the critic's multi-column desktop layout, flooding hovers and view tr
 | Every fix re-checked | Pass | Each row's last column; C16 and C18 re-checked in the running app; swipe-to-close re-checked with synthesized touch only (a real phone is still owed) |
 
 Cut list, decided 14 Dec: both cuts are to be built in Phase 9: show Fav and Copy only on the tapped or linked couplet, and trim the ~40 theme chips on Search (keep the poet filter). Gate approved 14 Dec.
+
+---
+
+# Phase 8 re-run: the new navigation (14 Dec 2026)
+
+Scope: what Phase 3 (reopened) changed. That is the tab bar, the top bar and Back, Home, the Library, poet filters, recent searches, the ⋯ on couplet numbers, and the tab bar sliding away while reading. Everything else passed Phase 8 above.
+
+## R1. Measure
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Click paths (impeccable audit, ecc:click-path-audit) | 14 routes: each has one H1, the right title and the right tab; all 19 links from Home resolve; no console errors | Script over `#`, the four Library sections, search, fav, about, poet, subject, theme, kalaam, couplet, unknown |
+| Layout shift (fix-layout-shift) | 0.0015–0.0019 on a fresh load of 7 pages (limit 0.1) | The tab bar is fixed and moves only by transform; Continue reading renders from `localStorage` in the first frame. A first scripted run read 7.47 because pages changed without a tap; real taps exclude those shifts |
+| Interruption (interrupt-ui) | The tab bar slide reverses mid-way on a change of scroll direction (CSS transition); Tab into the hidden bar brings it back (`:focus-within`) | Keyboard test: footer, then Tab: focus on "Home", bar transform `none`, focus ring solid |
+| Modal layering | The sheet and Recite make the tab bar inert; it is released on close | `tabbar.inert` true with the sheet open, false after Esc |
+| Accessibility (ecc:accessibility) | Lighthouse a11y / best practices / SEO 100 / 100 / 100 on Home (with history), Occasions and a kalaam | Only `llms.txt` (agentic browsing) fails, as before; a Pages project site can't serve it at the domain root |
+| Motion performance (Phase 7 bar) | Tab bar slide at 4× CPU: p50 16.7ms, p95 17.5ms, worst 17.7ms, 0 frames over 20ms | rAF sampling over 3 slide cycles |
+| Reduced motion | The global kill rule covers the tab bar and title fade (they jump instead of moving) | `styles.css` reduced-motion rule |
+| Worst case at 320px | No overflow; four tabs at 78px; a long Back label truncates | `?data=worst` |
+| e2e | 25 passed, 1 skipped (the phone-only bar test on desktop) | `npm run test:e2e` |
+
+**Found and fixed in Measure:**
+
+| # | Issue | Sev. | Found by | Fix | Re-checked |
+| --- | --- | --- | --- | --- | --- |
+| M1 | The Not found page marked the Library tab as current | 2 | Click-path audit | `tabOf` returns no tab for unknown routes, and history entries for them store none | Not found shows no current tab |
+
+## R2. Critique and verdict
+
+Two independent reviewers judged screenshots only (no code, no conclusions from me): the impeccable finish reviewer and a Steve Jobs review. The first finish review refused two bad captures: the "phone dark" shot was really desktop, and a full-page shot had the fixed bar painted mid-page. All screenshots were retaken as `p8c-*` with the route in each filename. Full-page shots are taken with the bar hidden and marked NOBAR.
+
+| # | Issue | Sev. | Found by | Fix | Re-checked |
+| --- | --- | --- | --- | --- | --- |
+| C1 | Verse 1 started about 45% down the first screen, behind chips and the draft note | 3 | Steve Jobs | Subject and theme chips and the draft note moved below the couplets, under "Subject and themes" | p8c-08: verse at about 30% |
+| C2 | Poet filter chips wrapped to four rows (about 400px) before the results | 3 | Steve Jobs | One scrolling row, the same as on Search | p8c-07, p8c-19 |
+| C3 | Bare numbers ("· 22", "Eid-e-Miladunnabi 22") (T15) | 2 | Steve Jobs (twice) | `couplets()` on every row; "N kalaam" on rows and occasion chips; hidden " kalaam" on filter chips; no poet name on rows when filtered to one poet | p8c-02, p8c-07; e2e filter test |
+| C4 | The hero pushed Continue reading down for returning readers | 2 | Steve Jobs | `.hero.slim` once history exists (h1 kept for screen readers) | p8c-01 vs p8c-02 |
+| C5 | The Library rows on Home repeated the Library tab | 2 | Steve Jobs | Cut | p8c-03 |
+| C6 | Two search placeholders | 1 | Steve Jobs | One: "Search a line, a word or a poet" | p8c-02, p8c-11 |
+| C7 | "For an occasion" sat below the Sher of the day, off the first screen | 2 | Steve Jobs re-review | Moved above the sher | p8c-02 |
+| C8 | One poet had four names along a single path (Ala Hazrat / Hadaiq-e-Bakhshish / Hadaiq 1 / Vol 1) | 2 | Finish reviewer | Poet page h1, Back label and the kalaam's from-line use the short name; the book name is the poet page subtitle. Volume rows ("Hadaiq 1") are left as they are because they carry the volume | p8c-20; e2e Back labels "Ala Hazrat" and "Hasan Raza" |
+| C9 | Chip rows cut at the content gutter; the chosen chip could be half hidden | 2 | Finish reviewer | Rows bleed to the screen edge; a chosen chip scrolls itself into view | p8c-19 |
+| C10 | Hidden unit text (absolute) escaped the chip scroller and made subject and theme pages 1005px and 714px wide | 3 | My re-check of C9 | `.chips{position:relative}` | 12 pages at scrollWidth 390; new e2e guard |
+| C11 | Recent searches and Clear were set in the heading face | 2 | Finish reviewer | UI face, normal weight; Clear in the UI face at 600 | p8c-11; computed font |
+| C12 | The Search box had no icon, unlike the Home entry | 1 | Finish reviewer | Leading magnifier | p8c-11 |
+| C13 | The disabled A− almost vanished (about 1.3:1) | 1 | Finish reviewer | Full-opacity border, label at 40% of text-soft | p8c-20 (dark) |
+
+**Raised and not changed:**
+- **Back named the wrong page (p8b-3, p8c-14).** This was my capture notes, not the app. The Library tab reopens the last section used (Subjects), so "first row" was Hamd, and kalaam 1-50 is sourced as Hamd and Munajat (`genres.txt`). The new e2e test "the Library tab reopens the section last used, and Back names it" proves the behaviour.
+- **Hearts on every list row.** Both reviewers say cut them. This removes a feature, so it is the owner's call, asked at the gate.
+- **Edge states.** Empty Fav (p8c-17) and no results (p8c-18) were captured. Offline passed in Phase 8 and is unchanged. A real-phone run stays in T1–T3.
+
+**Verdict:**
+- **Steve Jobs:** 6/10 "don't ship", then 8/10, "explain p8c-14 and add the occasion unit, and I'll call it shippable". Both conditions were met (C3, C7 and the p8c-14 explanation above).
+- **Finish reviewer:** every listed fix was applied.
+- **After the fixes:** Lighthouse 100/100/100 on Naat (filtered) and Search; e2e 29 passed.
+
+**Final verdict (Steve Jobs): SHIP, 9/10.** Its last non-blocking point was "Hadaiq 1" on Home rows against "Ala Hazrat, Vol 1" on the kalaam. Fixed with `fromName()`, now used by Continue reading, Recently opened and the kalaam's from-line. Re-checked in the app; e2e 29 passed.
+
+**Gate:**
+- Serious or critical accessibility issues: 0. Lighthouse a11y is 100 on Home, Occasions, a kalaam, Naat (filtered) and Search.
+- Usability issues rated 3 or 4 left open: none. C1, C2 and C10 were fixed and re-checked.
+- Steve Jobs verdict: ship.
+- Every fix was re-checked, as the last column of each table shows.
+
+**Owner's decision at the gate:** keep the Fav heart on kalaam list rows, so saving from a list stays one tap. Both reviewers had suggested cutting it.

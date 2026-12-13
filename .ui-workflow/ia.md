@@ -133,3 +133,123 @@ Success measure: H4 (3 kalaam picked in under 2 minutes).
 - **Reading view** (verse only, no tags or buttons). Build it only if H3 fails with the text size control in place.
 - **Tap-for-meaning hint (F7).** Build it only if H2 fails.
 - **Offline (H6).** No change to the IA; Phase 6 owns it as a service worker.
+
+## 8. Revision, 14 Dec 2026: Phase 3 reopened for flow and navigation
+
+The owner reopened this phase after Phase 9 because the flow and the navigation felt wrong. They named all four problems: the nav is out of thumb reach, Home is too long and mixed, Browse overlaps Home, and they get lost going back. They asked for a full usability and navigation evaluation and chose a **bottom tab bar**.
+
+### 8.1 Audit of the shipped site (ux-heuristics; measured at 390x844)
+
+| # | Finding | Evidence | Heuristic | Sev. |
+| --- | --- | --- | --- | --- |
+| N1 | All navigation is at the top, far from the thumb | Nav bar bottom edge is 773px above the bottom of an 844px screen on every page | Fitts / thumb zone; Consistency with mobile platforms | 3 |
+| N2 | Home is a dump: hero, Sher of the day, subjects, occasions, poets, then 81 kalaam | 8.1 screens, 88 rows | Aesthetic and minimalist; Recognition | 3 |
+| N3 | The same entry points live in two places (poets, subjects, occasions on Home and on Browse) | Home and Browse both list them; Browse has 4 H1s with Poets last | Consistency; Krug: one obvious place | 3 |
+| N4 | No "you are here" on 6 of 9 pages (kalaam, poet, subject, theme, About, Home) | No `aria-current` in the bar on those pages | Trunk Test | 3 |
+| N5 | Back is labelled four ways (Back, Browse, All subjects, All themes) and doesn't always go where it says: a poet page opened from Home says "Browse" | Measured per page | Consistency; Match (labels must be honest) | 3 |
+| N6 | Nothing remembers where you were: no continue reading, no recent kalaam | Reciters return to the same kalaam before each gathering (research.md J1c) | Recognition over recall | 3 |
+| N7 | Long lists can't be narrowed: Naat is 25 screens, 212 rows, no poet filter | `#subject-naat` | Flexibility and efficiency | 3 |
+| N8 | Going Home means tapping the wordmark, which nothing signals | Home has no nav item | Visibility | 2 |
+| N9 | Two searches (the Home hero box and the Search page) with different placeholders | Home and `#search` | Consistency | 2 |
+| N10 | A kalaam page has Back *and* a trail *and* prev/next. Three ways out, none labelled with where it goes | `#k-…` | Minimalist; Trunk Test | 2 |
+
+Score before (ux-heuristics quick diagnostic): **6/10**. The navigation rows fail (no "you are here", nav location, inconsistent Back), with several major issues and no catastrophic ones.
+
+### 8.2 Tasks, before and after (taps, and screens scrolled)
+
+| Task | Before | After |
+| --- | --- | --- |
+| Reopen the kalaam I was reading yesterday, at the same couplet | Recall a line, then Search, type, tap: 2 taps plus typing, then find the couplet again | **1 tap**: Home, Continue reading |
+| Open a kalaam by a poet I know | Scroll 2.5 screens on Home, poet, row: 2 taps | Library (opens on Poets), poet, row: **3 taps, no scroll** |
+| Find a Naat by Owais Qadri | Subject page: scan 212 rows (25 screens) | Subject page, then Owais Qadri chip: **1 tap, 41 rows** |
+| Choose for a Milad | Scroll 2 screens, chip, row: 2 taps | Home occasion row (first screen) or Library, Occasions: **2 taps** |
+| Get Home from anywhere | Tap the wordmark (hidden) | **Home tab**, always visible |
+| Search | Home box or Search page | **Search tab**, one place, with recent searches |
+
+### 8.3 Navigation pattern (new)
+
+- **Bottom tab bar on phones (<900px):** Home · Library · Search · Fav. Each tab has an icon and a label, is at least 56px tall, and sits above the iOS home indicator (`env(safe-area-inset-bottom)`). The current tab is marked by `aria-current="page"`, a filled icon and Gumbad Green text. Every page belongs to exactly one tab, so "you are here" always shows.
+- **On a kalaam page the bar hides while you scroll down to read and returns on scroll up**, or at the end. Under reduced motion it shows and hides without sliding. It never hides on other pages.
+- **On wide screens (900px and up)** the same four items sit in the green top bar beside the wordmark, as labelled links. Bottom bars feel wrong on desktop.
+- **Slim top bar, one Back rule.** Inner pages show one Back control at the top left, labelled with the name of the page it goes to. If you came from a page inside the app, Back returns there (`history.back`) and shows that page's title. If you arrived by a shared link, Back goes up to the parent (kalaam to poet, poet to Library) and shows the parent's name. The trail goes. The poet and collection become plain links in the kalaam's meta line.
+- **Routes:** all existing hashes keep working. Library's four segments get their own shareable routes: `#poets`, `#subjects`, `#occasions` and `#themes`, which stays the Themes segment. `#poet-…`, `#subject-…` and `#theme-…` pages live under the Library tab. `#about` lives under Home.
+
+### 8.4 Sitemap (new)
+
+```mermaid
+flowchart TD
+  subgraph Tabs["Bottom tabs"]
+    Home["Home #"]
+    Library["Library #poets · #subjects · #occasions · #themes"]
+    Search["Search #search"]
+    Fav["Fav #fav"]
+  end
+  Home --> Continue["Continue reading → Kalaam at the couplet"]
+  Home --> Recent["Recent kalaam (up to 5)"]
+  Home --> Sher["Sher of the day → Couplet"]
+  Home --> OccRow["For an occasion (row) → Occasion"]
+  Home --> About["About #about"]
+  Library --> Poet["Poet #poet-id"]
+  Library --> Subject["Subject #subject-id (poet filter)"]
+  Library --> Occasion["Occasion #theme-id"]
+  Library --> Theme["Theme #theme-id (Kalaam | Couplets)"]
+  Poet --> Kalaam["Kalaam #k-id"]
+  Subject --> Kalaam
+  Occasion --> Kalaam
+  Theme --> Kalaam
+  Search --> Kalaam
+  Search --> Couplet
+  Fav --> Kalaam
+  Fav --> Couplet["Couplet #k-id-sN"]
+  Kalaam --> Couplet
+  Kalaam --> Recite["Recite (full screen)"]
+  Kalaam --> Word["Word meaning (sheet)"]
+  Word --> Search
+```
+
+### 8.5 Content model per screen (what changes)
+
+- **Home:** first come Continue reading (the last kalaam and couplet, one card) and Recent (up to 5 rows), both only once there's history. Then Sher of the day, then a "For an occasion" chip row, then a "Browse the library" link set (Poets, Subjects, Occasions, Themes), then About. The hero search box becomes a tap target that opens the Search tab, so there is one search. The 81-kalaam list and the poet tabs move to the poet pages.
+- **Library:** a segmented control (Poets · Subjects · Occasions · Themes) under one H1 "Library". Poets is the default segment; each segment is a route.
+- **Subject and Theme pages:** poet filter chips (only poets that have kalaam there) with counts. Theme pages get a Kalaam | Couplets switch instead of two stacked lists.
+- **Kalaam:** the slim bar holds Back and, once the title scrolls away, the title. The header keeps Recite, A−/A+ and Fav. The meta line links the poet and collection. Prev and next stay at the end. Reading position is saved on the device (the couplet across the middle of the screen) for Continue reading.
+- **Search:** with an empty box it shows recent searches (up to 5, on the device, clearable) and the poet chips.
+
+### 8.6 Flows for the top jobs (new)
+
+- **J1 Recite, returning:** Home, then Continue reading (lands on the saved couplet), then Recite. 2 taps.
+- **J1 Recite, from a remembered line:** Search tab, type, tap the couplet, then Recite. 3 taps.
+- **J1 Recite, from a shared link:** the link opens at the couplet; Back reads "Kalaam-e-Hasan" and goes up there.
+- **J2 Understand:** on any couplet, tap a dotted word to open the sheet, then close it or swipe it down. Unchanged.
+- **J3 Choose for the gathering:** Home's occasion row, or Library then Occasions or Subjects, then the occasion or subject, then a poet chip to suit the audience, then the kalaam.
+
+### 8.7 Not changed
+
+Hash routes, the meaning sheet, Recite, the size control, draft notes, credits, tokens and type. The look stays the Well-Kept Diwan; only where things live and how you move between them changes.
+
+### 8.8 Result (measured again at 390x844, same pages as 8.1)
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Nav distance from the bottom of the screen | 773px (top bar) | **0px** (tab bar; top bar on 900px and up) |
+| Pages with "you are here" | 3 of 9 | **11 of 11** |
+| Back labels | 4 wordings, one dishonest | **One rule**: the name of where it goes, back to the same scroll position |
+| Home length | 8.1 screens, 88 rows | **1.8 screens** |
+| H1s on the browse page | 4 | **1** ("Library") |
+| Naat narrowed to one poet | not possible (212 rows) | **1 tap** |
+| Reopen yesterday's kalaam at the couplet | recall plus search | **1 tap** (Continue reading) |
+| Lighthouse a11y / best practices / SEO (kalaam page) | 100 / 100 / 100 | 100 / 100 / 100 |
+| Impeccable detector (6 pages) | 0 | 0 |
+| e2e | 16 passed | **25 passed**, 1 skipped (the hiding-bar test is phone only); 75 of 75 with `--repeat-each=3` |
+
+Score after (ux-heuristics quick diagnostic): **8/10**. The navigation rows now pass. What remains is minor (severity 2): couplet actions sit behind the couplet number, and search ranking.
+
+**Walkthrough by someone other than the author** (a fresh agent with no project context, phone emulation, tapping only): all 7 tasks succeeded; navigation rated **4/5**. "The context-aware back link is the strongest part of the navigation"; reopening a kalaam at the saved couplet was "the best moment of the test". Fixed from its report:
+- the Home Occasions row claimed "from Milad to Urs" (there is no Urs occasion); it now lists the real ones
+- the subject count didn't follow the poet filter
+- the Library tab now returns to the section last used
+- deep in a page the bar now shows the page title beside Back
+- the poet chips wrap, so every poet shows
+- Library poet rows lead with the poet's known name ("Owais Qadri"), with the collection and full name under it
+
+Left open: tickets T12–T15.

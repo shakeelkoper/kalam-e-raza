@@ -35,7 +35,7 @@ Pushing to `main` deploys. `.github/workflows/deploy.yml` runs `npm ci && npm ru
 
 ### The UI is a single file
 
-`src/App.jsx` holds every view. Routing is hash-based (`#k-<poem id>`, `#k-<id>-s<n>` for one couplet, `#theme-…`, `#subject-…`, `#poet-…`, `#search`, `#fav`, `#themes`, `#about`). Links to kalaam and couplets are shared publicly, so keep these routes stable. The `ALIAS` map in `App.jsx` redirects old theme and subject ids, so add to it when renaming one. Favourites live in `localStorage` under `kalam-e-raza.fav.v1`. All styles are in `src/styles.css`, as CSS custom properties using `light-dark()` for both themes.
+`src/App.jsx` holds every view. Routing is hash-based (`#k-<poem id>`, `#k-<id>-s<n>` for one couplet, `#theme-…`, `#subject-…`, `#poet-…`, `#search`, `#fav`, `#about`, and the Library sections `#poets`, `#subjects`, `#occasions`, `#themes`). Navigation is a bottom tab bar on phones and top-bar links on wide screens; each history entry records where it came from so Back can name its target (see `.ui-workflow/ia.md` §8). Links to kalaam and couplets are shared publicly, so keep these routes stable. The `ALIAS` map in `App.jsx` redirects old theme and subject ids, so add to it when renaming one. Favourites live in `localStorage` under `kalam-e-raza.fav.v1`. All styles are in `src/styles.css`, as CSS custom properties using `light-dark()` for both themes.
 
 ### Content pipeline (`scripts/`, run from inside `scripts/`)
 

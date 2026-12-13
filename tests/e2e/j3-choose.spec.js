@@ -5,7 +5,7 @@ import { open } from './helpers.js'
 test('choose a kalaam for an occasion from home', async ({ page }) => {
   await open(page)
   const occasion = page.locator('h2:has-text("For an occasion") + .chips a').first()
-  const name = (await occasion.textContent()).replace(/\d+$/, '').trim()
+  const name = (await occasion.textContent()).replace(/\d+ kalaam$/, '').trim()
   await occasion.click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(name)
   await expect(page.getByText(/Draft theme/)).toBeVisible() // themes are labelled as drafts
@@ -38,6 +38,8 @@ test('a mistyped link shows a page with ways on', async ({ page }) => {
 
 test('Back on a page opened from a shared link goes up, not off the site', async ({ page }) => {
   await open(page, 'k-1-1') // a fresh load, as when a link is opened from a chat
-  await page.getByRole('button', { name: 'Back' }).click()
+  const back = page.locator('.back:visible') // in the top bar on phones, at the top of the page on desktop
+  await expect(back).toHaveText('Ala Hazrat') // labelled with where it goes
+  await back.click()
   await expect(page).toHaveURL(/#poet-hb$/)
 })

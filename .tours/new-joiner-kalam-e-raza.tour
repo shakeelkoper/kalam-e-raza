@@ -40,9 +40,9 @@
     },
     {
       "file": "src/App.jsx",
-      "pattern": "if \\(!history\\.state\\) history\\.replaceState",
+      "pattern": "^function Back\\(",
       "title": "Back that never leaves the site",
-      "description": "The first page of a visit is marked `{entry:true}`. `goBack(up)` goes *up* (e.g. to the poet page) on that entry instead of `history.back()`, which would close the site for someone who opened a shared link. Use `goBack`, not `history.back()`, for any new Back control."
+      "description": "Every history entry is stamped with `{from, tab}` when you arrive, and the first page of a visit is `{entry:true}`. `<Back>` uses `history.back()` when `from` is set, so you return to the page you came from at its old scroll position, and it is labelled with that page name. With no `from` (a shared link), it goes up via `upOf()`, e.g. a kalaam goes to its poet, instead of leaving the site. Use `<Back>` for any new back control rather than calling `history.back()` yourself. The tab bar lives in the same shell (`tabLinks`); on kalaam pages it hides on scroll down."
     },
     {
       "file": "src/App.jsx",

@@ -57,3 +57,21 @@ Done when: five interviews are logged and the assumptions table updated.
 ## Ideas noticed, not yet decided
 
 - A picked couplet could offer "Copy link" beside Copy. Couplet links are how the site spreads, and today a reader has to arrive by one to get one. This needs the owner's decision before it becomes a ticket.
+
+## From the navigation walkthrough (Phase 3 reopened, 14 Dec)
+
+**T12. Couplet actions are hard to discover on a kalaam page.** S. *Done 14 Dec: the owner chose a small ⋯ next to each couplet number.*
+Why: the walkthrough tester read the couplet number as a footnote and "would never have found" Fav and Copy behind it. Showing them only under the picked couplet was the owner's own choice in Phase 8.
+Done when: the owner picks one of these: a small "more" icon next to the number, a one-time hint on the first kalaam, or showing the actions again.
+
+**T13. Search shows couplets last, and one refrain floods the results.** M
+Why: for "madina", about 1000px of theme and kalaam blocks come before the couplets, and 19 of the first 25 couplets come from one kalaam's refrain.
+Done when: couplets come first, or a jump link reaches them; no more than 3 couplets per kalaam before a "more from this kalaam" link; with T5 highlighting.
+
+**T14. Keep the poet filter in the URL.** S
+Why: Back and shared links lose the filter.
+Done when: `#subject-naat?poet=or`, or an equivalent, restores the filter and stays a valid, stable route.
+
+**T15. Label the bare numbers (extends T4).** S. *Done 14 Dec (review.md C3); this also closes T4.*
+Why: the tester couldn't tell what "22", "Hadaiq 1 · 17" and "Gham-e-Madina 151" count.
+Done when: every count says its unit, visibly or as hidden text, with no title cut shorter at 320px.

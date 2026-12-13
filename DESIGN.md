@@ -216,13 +216,15 @@ The motion verb is "settle like a page": short and soft, and nothing bounces. Ti
 | Buttons and top-bar buttons | Scale to 0.97 while pressed (chips nudge down 1px); only when reduced motion is off | 120ms | Touch has no hover, so a press needs its own feedback |
 | Meaning sheet, swiped | Follows the finger; if let go short of closing, settles back from where it is | 280ms | The handle promises a drag, so it must answer one |
 | Chips, tabs, rows, links | Colour or border change on hover or selection | 200ms | Shows what will respond, without movement |
+| Tab bar on a kalaam page | Slides down out of view on scroll down, back up on scroll up | 280ms (`--dur-sheet`), `--ease` | Gives the verse the whole screen while reading, and is back the moment the reader reaches for it. Under reduced motion it hides and shows without moving |
 
 **Deliberately still:** the size steps (animating font size would move the layout under the reader), page changes, and closing the sheet or Recite (leaving should be immediate). The page does nothing while the reader is idle.
 
 ## Layout
 
 - **Column:** a single centred column, at most 720px wide, with side padding of max(4vw, 16px). The top bar uses max(4vw, 12px).
-- **Top bar:** sticky, at least 56px tall. On phones the tagline wraps to two short lines, so the bar is about 71px there. `scroll-padding-top` and `scroll-margin-top` are 88px so linked couplets land clear of it. At wide sizes its contents line up with the page column.
+- **Top bar:** sticky, at least 56px tall. On phones the tagline wraps to two short lines on tab pages, so the bar is about 71px there; inner pages show Back alone, about 60px. `scroll-padding-top` and `scroll-margin-top` are 88px so linked couplets land clear of it. At wide sizes its contents line up with the page column.
+- **Tab bar:** phones only, 64px plus the safe-area inset. The page keeps that much padding at the bottom so nothing hides under it.
 - **Rhythm:** a spacing scale of 4, 8, 12, 16, 20, 24, 28 and 40px (`--s1` to `--s8`). A few established gaps (14px in rows and chips, 22px above couplets) are kept as they are. Sections open with 28px above their heading, and couplets have 22px above and 14px below.
 - **Breakpoint:** one breakpoint at 900px, where the hero gets more padding and the verse grows to 24px. Everything else is fluid.
 - **Horizontal scrolling:** chip rows and tab rows scroll sideways on narrow screens instead of wrapping. Search results switch to wrapping.
@@ -241,7 +243,21 @@ One rule: the radius grows with the surface. It is 4px on a word, 8px on control
 
 ## Components
 
-**Top Bar (the binding).** The book's spine. It is Gumbad Green with Band Ink, holding the brand in Crimson Pro 700 at 21px with a small Source Sans tagline, and three labelled links, Search, Browse and Fav: a 20px icon over a 12px Source Sans 600 label, at least 52px wide and 48px tall (44px wide under 360px). The Fav heart is in Heart on Band. The current page gets `aria-current="page"` and a 14% white wash.
+**Top Bar (the binding).** The book's spine: Gumbad Green with Band Ink. On tab pages (Home, Library, Search, Fav) it holds the brand in Crimson Pro 700 at 21px with a small Source Sans tagline. On inner pages on phones (a kalaam, poet, subject, theme or About) it holds only **Back** instead. On wide screens (900px and up) it always holds the brand plus the four destinations as labelled links: a 20px icon over a 12px Source Sans 600 label, at least 52px wide and 48px tall, the current one with a 14% white wash.
+
+**Tab Bar (phones, under 900px).** Four labelled destinations at the thumb: Home, Library, Search and Fav. It is fixed to the bottom on Surface, under a hairline, 64px tall, with the iOS home-indicator inset added below. Each tab is a 20px icon over a 12px label. The current tab (`aria-current="page"`) turns Gumbad Green, with its icon on a Green Tint pill. Every page belongs to one tab: a kalaam belongs to the tab it was opened from, and to Library when opened from a link. On a kalaam page the bar slides away while the reader scrolls down and returns on scroll up, at the end of the page, or when focus enters it. It sits under the sheet and Recite, which make it inert.
+
+**Back.** One control on every inner page, always labelled with where it goes. Within a visit it returns to the page the reader came from, at the same scroll position. On a page opened from a link it goes up to the parent instead: kalaam to poet, poet to Poets, subject to Subjects, theme to Occasions or Themes, About to Home. On phones it sits in the top bar in Band Ink; on wide screens it sits at the top of the page in Gumbad Green. A long label ends in an ellipsis.
+
+**Library Sections.** One H1, "Library", over a row of four underlined tabs: Poets, Subjects, Occasions and Themes. Each is its own route (`#poets`, `#subjects`, `#occasions`, `#themes`), so a section can be linked and Back returns to it.
+
+**Continue Reading.** The first card on Home once the reader has opened a kalaam: Green Tint under one gold thread (like a linked couplet), with a Gumbad Green label, the title in Title type (at most three lines) and "<collection> · couplet N of M". It opens the kalaam at that couplet. Up to four more recent kalaam follow as rows. Both are kept on the device only.
+
+**Poet Filter.** On subject and theme pages with more than one poet: a chip row, "All poets" plus each poet present with a count, using `aria-pressed`. It is one scrolling row that runs to the screen edge, never a wrapped block, and the chosen chip scrolls itself into view. Counts carry a hidden " kalaam". While the list is filtered, rows drop the poet name, because the chip already names it.
+
+**Counts.** Every number says what it counts: "22 couplets" on kalaam rows, "N kalaam" on poets, subjects, themes and occasion chips. Filter chips may keep the unit as hidden text.
+
+**Poet names in navigation.** A poet is named by the collection's short name ("Ala Hazrat", "Hasan Raza") everywhere navigation names them: Library rows, chips, the poet page heading, Back and the kalaam's from-line. The book title ("Hadaiq-e-Bakhshish") is the poet page's subtitle.
 
 **Search Box.** A Page-coloured field (white, or Night in dark with a hairline) on the green hero, 50px tall, with a 12px radius and a 16px input (so iOS does not zoom). On the search page it sits on the page with a hairline border instead.
 
@@ -253,7 +269,7 @@ One rule: the radius grows with the surface. It is 4px on a word, 8px on control
 
 **Couplet (signature component).** The verse in Verse type. Every word that has a meaning is a button with a dotted Gumbad Green underline at 45% opacity, offset 5px. A selected word fills Gumbad Green with white text. The two misras of a couplet are .8em apart (1em in Recite), well beyond the 1.6 leading between the halves of a wrapped misra, so a wrapped couplet never reads as four lines of verse. Below the verse, theme tags (13px pills with a 40px hit area) wrap on their own row, then a fixed row holds the couplet number on the left and Fav and Copy on the right.
 
-On a kalaam page, Fav and Copy show only under the **picked** couplet, so a long kalaam reads as verse rather than as a column of button pairs. A couplet opened from a link starts picked. A tap anywhere on a couplet that isn't a word picks it, and the couplet number is a 40px button (`aria-expanded`, named "Couplet N: Fav or copy") that does the same from the keyboard and closes it again. On hover devices the number turns Gumbad Green while the couplet is under the pointer. A saved couplet that isn't picked keeps a small 16px heart beside its number. In lists of single couplets (search results, Fav, theme pages, the Sher of the day) Fav and Copy always show, because each item there stands alone. A couplet opened from a link sits on Green Tint under one gold thread, like the lit couplet in Recite.
+On a kalaam page, Fav and Copy show only under the **picked** couplet, so a long kalaam reads as verse rather than as a column of button pairs. A couplet opened from a link starts picked. A tap anywhere on a couplet that isn't a word picks it, and the couplet number, followed by a small ⋯ mark so it reads as tappable, is a 40px button (`aria-expanded`, named "Couplet N: Fav or copy") that does the same from the keyboard and closes it again. On hover devices the number turns Gumbad Green while the couplet is under the pointer. A saved couplet that isn't picked keeps a small 16px heart beside its number. In lists of single couplets (search results, Fav, theme pages, the Sher of the day) Fav and Copy always show, because each item there stands alone. A couplet opened from a link sits on Green Tint under one gold thread, like the lit couplet in Recite.
 
 **Meaning Sheet.** A bottom sheet with 18px top corners, at most 75vh tall, rising in 280ms with a grab handle. Swiping the handle or heading down closes it: it follows the finger, closes past 80px or on a flick, and otherwise settles back. Everything outside it is inert while it is open. It shows the headword in Crimson Pro 700 at 32px, the origin in Ink Soft, and the meanings as a 17px list. A "Find in all kalaam" action sits below, then a draft or Rekhta source note.
 
@@ -298,3 +314,9 @@ Each rule below came from a decision the owner made during review. The reason is
 - **Do** keep home and footer copy to one line where it can be. Fold credits under "Sources and credits". *Why:* the owner chose shorter copy over complete copy on the first screen. The credits stay one tap away and are never removed (Phase 8).
 - **Do** let the tagline wrap to two lines on phones rather than shrinking or cutting it (Phase 8).
 - **Do** keep a text size control on every reading surface. *Why:* the first interview put readability while reciting first, and the reader asked for one (Phase 2, H7).
+- **Do** keep the four destinations at the thumb on phones (bottom tab bar) and mark the current one on every page. *Why:* the owner found the top-bar navigation out of reach and got lost going back. The audit measured the nav 773px above the thumb and no "you are here" on 6 of 9 pages (Phase 3 reopened, 14 Dec).
+- **Do** label Back with the name of the page it goes to, and return to the same scroll position. *Why:* "Back", "Browse", "All subjects" and "All themes" pointed to different places, and a poet page opened from Home said "Browse" (14 Dec).
+- **Don't** put full lists on Home. Home is for picking up where you left off and for ways in; lists live in the Library. *Why:* the old Home ran 8 screens and duplicated Browse (14 Dec).
+- **Don't** put chips, tags or notes between a kalaam's title and its first couplet. Subject and theme chips and the draft note go below the text. *Why:* the reciter opens a kalaam to read verse 1; on a phone it had slipped to 45% down the first screen (Phase 8 re-run).
+- **Don't** repeat the Library on Home. The tab is always there. *Why:* "one home for each thing" (Phase 8 re-run).
+- **Do** keep the Fav heart on kalaam list rows. *Why:* the owner kept it at the Phase 8 re-run gate (both reviewers had suggested cutting it), so saving from a list stays one tap.

@@ -99,8 +99,6 @@ h2.sec{font:700 var(--fs-title)/1.2 var(--font-verse);margin:var(--s7) 0 var(--s
 .back{display:inline-flex;align-items:center;gap:var(--s1);background:none;border:0;color:var(--accent);font-weight:600;padding:10px 0;min-height:44px;cursor:pointer}
 .phbar{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
 /* Kalaam header: trail and verse size control (ia.md F1, F4) */
-.trail{font-size:var(--fs-meta);color:var(--text-soft);margin-top:var(--s1)}
-.trail a{color:var(--accent);text-decoration:none;font-weight:600}
 
 .acts{display:flex;gap:var(--s2);align-items:center}
 .sizectl{display:flex;gap:var(--s1)}
@@ -209,7 +207,7 @@ footer{margin-top:var(--s8);padding:var(--s6) 0 var(--s8);border-top:1px solid v
 .chip:hover{border-color:var(--accent)}
 .tab:hover{color:var(--text)}
 .row:hover .t{color:var(--accent)}
-.trail a:hover{text-decoration:underline}
+
 .w:hover{text-decoration-color:var(--accent)}
 .tag:hover{text-decoration:underline}
 .btn:hover{border-color:var(--accent)}
@@ -287,3 +285,73 @@ main:focus{outline:none}
 .about .chips{margin-bottom:var(--s2)}
 .flink{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
 @media (hover:hover){.flink:hover{text-decoration:underline}}
+
+/* Navigation (ia.md §8.3). Phones: four labelled tabs at the thumb, and a slim top bar holding one Back on inner
+   pages. Wide screens: the same four links in the green top bar, and Back at the top of the page. */
+:root{--tabbar-h:64px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--line);padding:0 var(--s1) env(safe-area-inset-bottom);transition:transform var(--dur-sheet) var(--ease)}
+.tabbar .nb{position:relative;width:100%;height:var(--tabbar-h);color:var(--text-soft);border-radius:0;gap:var(--s1)}
+.tabbar .nb svg{padding:var(--s1) var(--s4);border-radius:var(--r-pill);box-sizing:content-box;transition:background var(--dur-state) var(--ease)}
+.tabbar .nb[aria-current]{color:var(--accent);background:none}
+.tabbar .nb[aria-current] svg{background:var(--tint)}
+.tabbar.away:not(:focus-within){transform:translateY(100%)}
+body{padding-bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom))}
+.topnav{display:none}
+.top .back{color:var(--band-ink);padding:0;min-width:0;max-width:100%;font-size:var(--fs-ui)}
+.top .back span,.backrow .back span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top.inner .brand{display:none}
+.top.inner .back{flex:0 1 auto;max-width:45%}
+.bartitle{flex:1;min-width:0;font:600 var(--fs-ui)/1.2 var(--font-ui);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity var(--dur-state) var(--ease)}
+.bartitle.on{opacity:.85}
+.backrow{display:none}
+@media (min-width:900px){
+  .tabbar{display:none}
+  body{padding-bottom:0}
+  .topnav{display:flex;gap:var(--s1)}
+  .top.inner .brand{display:block}
+  .top .back{display:none}
+  .bartitle{display:none}
+  .backrow{display:block;padding-top:var(--s3)}
+}
+@media (hover:hover){.tabbar .nb:hover{background:none;color:var(--accent)}}
+/* Home */
+.sbox.go{gap:var(--s2);color:var(--text-soft);text-decoration:none;font-size:var(--fs-body)}
+.cont{display:block;margin-top:var(--s5);padding:var(--s4);background:var(--tint);border-top:1px solid var(--thread);border-radius:var(--r-ctl);color:var(--text);text-decoration:none}
+.cont .lbl{display:block;color:var(--accent);font-weight:600}
+.cont .t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:700 var(--fs-title)/1.2 var(--font-verse);margin:var(--s1) 0;text-wrap:balance}
+.cont .c{font-size:var(--fs-meta);color:var(--text-soft)}
+.row .c svg{width:18px;height:18px;vertical-align:middle;color:var(--text-soft)}
+/* Kalaam header: the collection link replaces the old trail */
+.kfrom{margin:var(--s1) 0 0;font-size:var(--fs-meta);color:var(--text-soft)}
+.kfrom a{color:var(--accent);font-weight:600;text-decoration:none}
+/* Library */
+.ph.lib{border-bottom:0;padding-bottom:0}
+.tabs.seg{margin-bottom:var(--s2)}
+a.tab{text-decoration:none}
+a.tab[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
+.meta.lead{margin:var(--s3) 0 var(--s2)}
+/* Search: recent searches */
+.btn.link{border:0;background:none;min-height:40px;padding:0 var(--s2);font-size:var(--fs-meta);margin-left:auto}
+h2.sec:has(.btn.link){display:flex;align-items:center}
+.qrow{width:100%;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;color:inherit;text-align:left;cursor:pointer;gap:var(--s3)}
+.qrow svg{width:18px;height:18px;color:var(--text-soft);flex:none}
+@media (hover:hover){.kfrom a:hover{text-decoration:underline}}
+/* The couplet number reads as a control: a small "more" mark beside it (walkthrough T12, owner's choice) */
+.sno.pick{display:inline-flex;align-items:center;gap:var(--s1)}
+.more-ic{width:18px;height:18px;opacity:.7}
+.sno.pick[aria-expanded="true"] .more-ic{opacity:1}
+/* Home for a returning reader: the band keeps only the search entry, so Continue reading sits near the top */
+.hero.slim{padding:var(--s3) 0 var(--s5)}
+.hero.slim h1,.hero.slim p{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Phase 8 re-run fixes */
+/* a scrolling chip row runs to the screen edge, so a cut chip reads as "more this way", not a layout bug */
+.wrap>.chips:not(.wrapc),.ph>.chips:not(.wrapc),.wrap>.ph+.chips:not(.wrapc){margin-inline:calc(-1 * max(4vw,var(--s4)));padding-inline:max(4vw,var(--s4));scroll-padding-inline:max(4vw,var(--s4))}
+/* search controls use the UI face, not the heading face they sit in */
+.btn.link{font-family:var(--font-ui);font-weight:600}
+.qrow{font:400 var(--fs-body)/1.4 var(--font-ui)}
+.sbox.boxed{gap:var(--s2)}
+/* the smallest-size A− stays visible as half of a pair */
+.sizectl .btn:disabled{opacity:1;border-color:var(--line);color:color-mix(in srgb,var(--text-soft) 40%,transparent)}
+/* the chip row contains its visually hidden unit text (.vh is absolute), or it would widen the page */
+.chips{position:relative}
+.qrow .t{font:400 var(--fs-body)/1.4 var(--font-ui)}
