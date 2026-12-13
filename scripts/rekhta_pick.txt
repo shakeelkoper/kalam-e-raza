@@ -1,0 +1,101 @@
+# Choices for rekhta_dict.py, one "key|choice" per line (see the comment at the top of rekhta_dict.py).
+#   key|1        use Rekhta's second result (2 = third)
+#   key|=text    our own meaning, shown as a draft with no Rekhta link
+#   key|-        no entry
+# First pass, 13 Dec 2026: Rekhta's first result was wrong for many common words (sar = "secret", pak = "cook").
+# Own meanings below are drafts like the rest and still need review by a knowledgeable reader.
+madine|1
+sar|=head
+dam|=breath; moment; life
+din|=day; (deen) faith, religion
+marhaba|=welcome! (a greeting of joy)
+karte|=doing (from karna, to do)
+jae|=may go (from jaana, to go)
+aya|=came (from aana, to come)
+nam|=name; fame
+karoron|=crores (tens of millions); countless
+pa|=foot (paa-e: at the feet of)
+bana|2
+khabar|=news; awareness; care
+ahl|=people; family (Ahl-e-Bait: the Prophet's ﷺ family)
+dur|1
+pak|=pure; holy
+yad|=memory; remembrance
+kam|=work; deed; task
+hae|=alas! (a cry of grief)
+hoga|=will be
+hona|=to be; to happen
+sada|=call; voice; (sadaa) always
+madani|=of Madina (a title of the Prophet ﷺ)
+chala|=went; moved (from chalna, to go)
+phul|=flower
+arz|=humble request; petition
+pas|=near; with
+karun|=may I do (from karna, to do)
+bat|=word; talk; matter
+chand|=moon
+den|=may give (from dena, to give)
+jane|=to go; (jaane) knows
+kab|=when?
+hasan|=beautiful; good (also the name Hasan)
+jaun|=may I go (from jaana, to go)
+ubaid|=humble servant (pen name of Owais Raza Qadri)
+karen|=may do (from karna, to do)
+jaenge|=will go
+darbar|=court (of a king or a saint)
+chor|=leave; let go
+bala|=calamity; affliction; (baala) high
+tar|=wet; moist
+bad|=bad; evil; (baad) after
+vohi|=that very one; the same
+chale|=went; moved
+kadmon|=feet
+va|=and
+jaen|=may go
+ala|2
+aye|=came; O (in calling)
+aik|=one
+man|=heart; mind
+karna|=to do
+chal|=walk; go (from chalna)
+mil|=meet; be found
+bara|=big; great
+sun|=listen; hear
+jana|=to go
+jaye|=may go
+ada|=done; fulfilled; grace
+jante|=know (from jaanna, to know)
+achchi|=good
+fatima|=Hazrat Fatima Zahra, daughter of the Prophet ﷺ
+jati|=goes
+bakhsh|=forgive; grant
+bait|=house (Ahl-e-Bait: the Prophet's ﷺ family); a couplet
+saman|=scene; atmosphere
+dastgir|=one who takes the hand; helper (a title of Ghaus-e-Azam)
+ul|-
+paya|=found; obtained; (paaya) rank
+ashab|=companions (of the Prophet ﷺ)
+jaega|=will go
+ana|=to come
+sham|=evening
+sunat|=the way of the Prophet ﷺ (Sunnah); Ahl-e-Sunnat: the people of the Sunnah
+ajab|=wonderful; strange
+baten|=words; talk
+bacha|=save; protect
+sari|=all
+did|1
+tarah|=manner; way; like
+mithe|=sweet
+karo|=do
+sara|2
+khali|=empty
+badal|=change; (baadal) cloud
+su|1
+bhikari|1
+bu|1
+mita|=erase; wipe out
+ru|=face
+para|=piece (paara paara: in pieces)
+rat|=night
+zat|=being; self; essence
+bagh|1
