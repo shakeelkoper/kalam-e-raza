@@ -4,6 +4,8 @@ import { norm, WORD, words } from './norm.js'
 
 const ROUTE = () => decodeURIComponent(location.hash.replace(/^#/, ''))
 const go = (h) => { location.hash = h }
+// Theme ids that were renamed, and old subjects that are now themes, so earlier links still open
+const ALIAS = { love: 'ishq', intercession: 'shafaat', longing: 'gham-e-madina', 'death-grave': 'maut', 'urs-ala-hazrat': 'ala-hazrat', 'yawm-e-raza': 'ala-hazrat', maa: 'maa-baap' }
 const Icon = {
   search: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>,
   tag: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 12V4h8l10 10-8 8L3 12Z" /><circle cx="7.5" cy="7.5" r="1.5" /></svg>,
@@ -75,8 +77,11 @@ export default function App() {
   const k = route.match(/^k-(\w+-\d+)(?:-s(\d+))?$/)
   if (k) view = <Poem db={db} poem={db.byId[k[1]]} target={k[2]} word={word} onWord={openWord} />
   else if (route === 'themes') view = <Themes db={db} />
-  else if (route.startsWith('theme-')) view = <Theme db={db} id={route.slice(6)} word={word} onWord={openWord} />
-  else if (route.startsWith('subject-')) view = <Subject db={db} id={route.slice(8)} />
+  else if (route.startsWith('theme-')) view = <Theme db={db} id={ALIAS[route.slice(6)] || route.slice(6)} word={word} onWord={openWord} />
+  else if (route.startsWith('subject-')) {
+    const id = route.slice(8) === 'durood' ? 'salam' : route.slice(8)
+    view = db.subject[id] ? <Subject db={db} id={id} /> : <Theme db={db} id={ALIAS[id] || id} word={word} onWord={openWord} />
+  }
   else if (route === 'fav') view = <Favs db={db} word={word} onWord={openWord} />
   else if (route === 'search') view = <Search db={db} q={query} setQ={setQuery} word={word} onWord={openWord} />
   else view = <Home db={db} onSearch={search} word={word} onWord={openWord} />
@@ -91,6 +96,7 @@ export default function App() {
     <main>{view}</main>
     <footer className="wrap">
       {db.collections.map(c => <p key={c.id}><b>{c.name}</b>: poetry of {c.poet} ({c.years}). {c.credit}</p>)}
+      {db.dict.some(e => e.r) && <p><b>Word meanings</b>: many are shortened from <a href="https://www.rekhtadictionary.com/" target="_blank" rel="noopener">Rekhta Dictionary</a> (Rekhta Foundation); each of those links to its full entry there.</p>}
       <p>Prototype for review: subjects, theme tags and word meanings are drafts awaiting scholarly checking.</p>
     </footer>
     {word && <WordSheet w={word} onClose={() => setWord(null)} onFind={(q) => { setWord(null); search(q) }} />}
@@ -109,9 +115,15 @@ function buildDb(data) {
     searchOptions: { prefix: (t) => t.length >= 4, fuzzy: (t) => (t.length > 5 ? 0.2 : 0) },
   })
   ms.addAll(shers.map((x, i) => ({ id: i, text: x.s.l.join(' ') })))
-  const themeCount = {}
-  shers.forEach(x => x.s.t.forEach(t => (themeCount[t] = (themeCount[t] || 0) + 1)))
-  const themes = data.themes.map(t => ({ ...t, n: themeCount[t.id] || 0 }))
+  // A theme holds the kalaam tagged with it by hand (poems) and the couplets its keywords matched (c);
+  // n counts every kalaam it touches either way.
+  const themes = data.themes.map(t => {
+    const poems = data.poems.filter(p => p.ht.includes(t.id))
+    const touched = new Set(poems.map(p => p.id))
+    let c = 0
+    shers.forEach(x => { if (x.s.t.includes(t.id)) { c++; touched.add(x.p.id) } })
+    return { ...t, poems, c, n: touched.size, keys: [t.name, ...t.k].map(phrase) }
+  }).filter(t => t.n)
   const theme = Object.fromEntries(themes.map(t => [t.id, t]))
   const sherById = Object.fromEntries(shers.map(x => [x.id, x]))
   const coll = Object.fromEntries(data.collections.map(c => [c.id, c]))
@@ -125,14 +137,20 @@ function buildDb(data) {
 // and the rest is compared with each subject's names in normalised Roman Urdu.
 const FILLER = new Set(['nat', 'nats', 'kalam', 'ala', 'hazrat', 'ahmed', 'ahmad', 'raza', 'khan', 'ki', 'ke', 'ka', 'par', 'pe', 'on', 'of', 'the', 'about', 'for', 'poem', 'poems', 'manqabat', 'sharif'])
 const phrase = (t) => words(t).map(norm).filter(w => w && w !== 'e').join(' ')
+// Themes win over subjects: "naat" or "salam" opens that subject, but "ghaus e azam manqabat" opens the
+// Ghaus-e-Azam theme. Subject words like naat and manqabat are fillers, so only the full query is checked for them.
 function matchSubjects(db, q) {
   const raw = q.trim().toLowerCase()
   if (raw.length < 3) return []
   const pw = POET_WORDS[poetIn(q)] || []
-  const qp = words(q).map(norm).filter(w => w && w !== 'e' && !FILLER.has(w) && !pw.includes(w)).join(' ')
-  return db.subjects.filter(su => su.poems.length && (
-    raw.includes(su.hi.replace(/ ?\(.*\)| ﷺ/g, '')) ||
-    (qp.length >= 3 && su.keys.some(k => (' ' + qp + ' ').includes(' ' + k + ' ') || (qp.length >= 4 && k.startsWith(qp))))))
+  const all = words(q).map(norm).filter(w => w && w !== 'e' && !pw.includes(w))
+  const qp = all.filter(w => !FILLER.has(w)).join(' ')
+  const hindi = (x) => x.hi && raw.includes(x.hi.replace(/ ?\(.*\)| ﷺ/g, ''))
+  const themes = db.themes.filter(t => t.poems.length && (hindi(t) ||
+    (qp.length >= 3 && t.keys.some(k => (' ' + qp + ' ').includes(' ' + k + ' ') || (qp.length >= 4 && k.startsWith(qp))))))
+  if (themes.length) return themes.map(t => ({ ...t, kind: 'theme' }))
+  const qa = ' ' + all.join(' ') + ' '
+  return db.subjects.filter(su => su.poems.length && (hindi(su) || su.keys.some(k => qa.includes(' ' + k + ' ')))).map(su => ({ ...su, kind: 'subject' }))
 }
 
 function SubjectRow({ su }) {
@@ -212,7 +230,7 @@ function Poem({ db, poem, target, word, onWord }) {
       <h1>{poem.title}</h1>
       <div className="meta"><span>{poem.poet}</span>{poem.c === 'hb' ? <span>Hadaiq-e-Bakhshish vol {poem.v}, kalaam {poem.n}</span> : <span>{db.coll[poem.c].name}, {poem.n}</span>}<span>{poem.s.length} {poem.s.length === 1 ? 'couplet' : 'couplets'}</span>{poem.page && <span>Book page {poem.page}</span>}{poem.url && <a href={poem.url} target="_blank" rel="noopener">Source</a>}</div>
       {(poem.sub || []).length > 0 && <div className="chips" style={{ marginTop: 10 }}>{poem.sub.map(t => <button key={t} className="chip subj" onClick={() => go('subject-' + t)}>{db.subject[t].name}</button>)}</div>}
-      {poem.th.length > 0 && <div className="chips">{poem.th.map(t => <button key={t} className="chip" onClick={() => go('theme-' + t)}>{db.theme[t].name}</button>)}</div>}
+      {poem.th.length > 0 && <div className="chips">{poem.th.filter(t => db.theme[t]).map(t => <button key={t} className="chip" onClick={() => go('theme-' + t)}>{db.theme[t].name}</button>)}</div>}
     </div>
     {poem.s.map((s, si) => <Sher key={si} db={db} x={{ s, p: poem, si }} n={si + 1} target={String(si + 1) === target} word={word} onWord={onWord} />)}
     <div className="chips" style={{ justifyContent: 'space-between', marginTop: 18 }}>
@@ -252,12 +270,15 @@ function Favs({ db, word, onWord }) {
 
 function Themes({ db }) {
   return <div className="wrap">
-    <div className="ph"><h1>Subjects</h1><div className="meta">What each naat as a whole is about. A naat can sit under more than one subject.</div></div>
+    <div className="ph"><h1>Subjects</h1><div className="meta">What kind of kalaam it is: Hamd, Naat, Manqabat, Munajaat, Salaam or Nasheed.</div></div>
     {db.subjects.filter(su => su.poems.length).map(su => <SubjectRow key={su.id} su={su} />)}
-    <p className="draft">Subjects were assigned by reading each kalaam and are drafts awaiting review. Not in this book yet: {db.subjects.filter(su => !su.poems.length).map(su => su.name).join(', ')}.</p>
-    <div className="ph"><h1>Themes</h1><div className="meta">Each couplet is tagged on its own, so a theme lists the exact sher, not just the poem.</div></div>
-    {db.themes.map(t => <button key={t.id} className="row" onClick={() => go('theme-' + t.id)}><span className="t">{t.name}<div className="lbl" style={{ fontFamily: 'Source Sans 3' }}>{t.desc}</div></span><span className="c">{t.n}</span></button>)}
-    <p className="draft">Tags are drafts made from keyword rules and still need review by a scholar.</p>
+    <p className="draft">Subjects follow how naat-hindi.com and Dawat-e-Islami label each kalaam. Where no source gives one, it was judged from the text; all are awaiting review.</p>
+    <div className="ph"><h1>Themes</h1><div className="meta">What a kalaam talks about. A theme lists whole kalaam tagged by hand and, for many themes, the exact couplets that mention it.</div></div>
+    {[...new Set(db.themes.map(t => t.g))].map(g => <Fragment key={g}>
+      <h2 className="sec">{g}</h2>
+      {db.themes.filter(t => t.g === g).map(t => <button key={t.id} className="row" onClick={() => go('theme-' + t.id)}><span className="t">{t.name}<div className="lbl" style={{ fontFamily: 'Source Sans 3' }}>{t.desc}</div></span><span className="c">{t.n}</span></button>)}
+    </Fragment>)}
+    <p className="draft">Theme tags are drafts, made by reading each kalaam and from keyword rules, and still need review by a scholar.</p>
   </div>
 }
 
@@ -269,7 +290,7 @@ function Subject({ db, id }) {
       <button className="back" onClick={() => go('themes')}>‹ All subjects</button>
       <h1>{su.name}</h1><div className="meta"><span className="hi">{su.hi}</span><span>{su.desc}</span><span>{su.poems.length} kalaam</span></div>
     </div>
-    {su.poems.map(p => <div className="frow" key={p.id}><button className="row" onClick={() => go('k-' + p.id)}><span className="t">{p.title}<div className="lbl">{p.sub.map(x => db.subject[x].name).join(' · ')}</div></span><span className="c">{p.short} · {p.s.length}</span></button><FavBtn kind="k" id={p.id} /></div>)}
+    {su.poems.map(p => <div className="frow" key={p.id}><button className="row" onClick={() => go('k-' + p.id)}><span className="t">{p.title}<div className="lbl">{[...p.sub.filter(x => x !== su.id).map(x => db.subject[x].name), ...p.ht.map(x => db.theme[x]?.name)].filter(Boolean).join(' · ')}</div></span><span className="c">{p.short} · {p.s.length}</span></button><FavBtn kind="k" id={p.id} /></div>)}
     <p className="draft">Draft tagging, awaiting review.</p>
   </div>
 }
@@ -287,9 +308,16 @@ function Theme({ db, id, word, onWord }) {
   return <div className="wrap">
     <div className="ph">
       <button className="back" onClick={() => go('themes')}>‹ All themes</button>
-      <h1>{t.name}</h1><div className="meta"><span>{t.desc}</span><span>{items.length} couplets</span></div>
+      <h1>{t.name}</h1><div className="meta">{t.hi && <span className="hi">{t.hi}</span>}<span>{t.desc}</span>{t.poems.length > 0 && <span>{t.poems.length} kalaam</span>}{items.length > 0 && <span>{items.length} couplets</span>}</div>
     </div>
-    <Paged items={items} render={x => <Sher key={x.id} db={db} x={x} n={x.si + 1} word={word} onWord={onWord} showFrom />} />
+    {t.poems.length > 0 && <>
+      <h2 className="sec">Kalaam</h2>
+      {t.poems.map(p => <div className="frow" key={p.id}><button className="row" onClick={() => go('k-' + p.id)}><span className="t">{p.title}<div className="lbl">{p.sub.map(x => db.subject[x].name).join(' · ')}</div></span><span className="c">{p.short} · {p.s.length}</span></button><FavBtn kind="k" id={p.id} /></div>)}
+    </>}
+    {items.length > 0 && <>
+      <h2 className="sec">Couplets</h2>
+      <Paged items={items} render={x => <Sher key={x.id} db={db} x={x} n={x.si + 1} word={word} onWord={onWord} showFrom />} />
+    </>}
   </div>
 }
 
@@ -334,7 +362,7 @@ function Search({ db, q, setQ, word, onWord }) {
     const text = [...core, ...ex].join(' ').trim()
     let r = text ? db.ms.search(text).map(h => db.shers[h.id]) : (th ? db.shers : [])
     if (!text && !th && poet) r = db.shers
-    if (th) r = r.filter(x => x.s.t.includes(th))
+    if (th) r = r.filter(x => x.s.t.includes(th) || x.p.ht.includes(th))
     if (poet) r = r.filter(x => x.p.c === poet)
     return r
   }, [db, q, ex, th, poet])
@@ -344,7 +372,7 @@ function Search({ db, q, setQ, word, onWord }) {
   }, [db, q])
   const subs = useMemo(() => matchSubjects(db, q).map(su => poet ? { ...su, poems: su.poems.filter(p => p.c === poet) } : su).filter(su => su.poems.length), [db, q, poet])
   const ql = q.toLowerCase()
-  const themeHits = db.themes.filter(t => ql.length > 3 && (t.name + ' ' + t.desc).toLowerCase().includes(ql))
+  const themeHits = db.themes.filter(t => ql.length > 3 && (t.name + ' ' + t.desc).toLowerCase().includes(ql) && !subs.some(su => su.id === t.id))
   return <div className="wrap res">
     <div className="ph">
       <form className="sbox" style={{ border: '1px solid var(--line)' }} onSubmit={e => { e.preventDefault(); inp.current.blur() }}>
@@ -364,9 +392,9 @@ function Search({ db, q, setQ, word, onWord }) {
     {!q && !th && !poet && <p className="hint">Spelling doesn’t need to be exact: <i>kabr</i> finds <i>qabr</i>, <i>Madeena</i> finds <i>Madina</i>. English works too: try <i>grave</i>, <i>intercession</i> or <i>moon</i>.</p>}
     {themeHits.length > 0 && <div className="chips wrapc" style={{ marginTop: 12 }}>{themeHits.map(t => <button key={t.id} className="chip" onClick={() => go('theme-' + t.id)}>Theme: {t.name}<b>{t.n}</b></button>)}</div>}
     {subs.map(su => <Fragment key={su.id}>
-      <h2 className="sec">Subject: {su.name} <span className="lbl">· {su.poems.length} kalaam</span></h2>
+      <h2 className="sec">{su.kind === 'theme' ? 'Theme' : 'Subject'}: {su.name} <span className="lbl">· {su.poems.length} kalaam</span></h2>
       {su.poems.slice(0, 6).map(p => <button key={p.id} className="row" onClick={() => go('k-' + p.id)}><span className="t">{p.title}</span><span className="c">{p.short}</span></button>)}
-      {su.poems.length > 6 && <button className="btn more" onClick={() => go('subject-' + su.id)}>See all {su.poems.length} kalaam on {su.name}</button>}
+      {su.poems.length > 6 && <button className="btn more" onClick={() => go((su.kind === 'theme' ? 'theme-' : 'subject-') + su.id)}>See all {su.poems.length} kalaam on {su.name}</button>}
     </Fragment>)}
     {titles.length > 0 && <><h2 className="sec">Kalaam</h2>{titles.map(p => <button key={p.id} className="row" onClick={() => go('k-' + p.id)}><span className="t">{p.title}</span><span className="c">{p.short}</span></button>)}</>}
     {(q || th || poet) && (results.length > 0 || subs.length === 0) && <h2 className="sec">Couplets <span className="lbl">· {results.length}</span></h2>}
@@ -391,7 +419,9 @@ function WordSheet({ w, onClose, onFind }) {
       </div>
       <ul>{e.m.map((m, i) => <li key={i}>{m}</li>)}</ul>
       <div className="acts"><button className="btn" onClick={() => onFind(e.w)}>Find in all kalaam</button></div>
-      <p className="draft">Draft meaning, awaiting review.</p>
+      {e.r
+        ? <p className="draft">Meaning from Rekhta Dictionary, shortened. <a href={'https://www.rekhtadictionary.com/' + e.r} target="_blank" rel="noopener">See the full entry</a></p>
+        : <p className="draft">Draft meaning, awaiting review.</p>}
     </div>
   </>
 }

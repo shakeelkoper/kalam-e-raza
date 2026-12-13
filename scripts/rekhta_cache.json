@@ -1,0 +1,4313 @@
+{
+"madine": {
+"w": "Madine",
+"n": 292,
+"r": [
+[
+"madiina",
+"a city, a state (so called, because held in possession, or under authority)",
+"meaning-of-madiina"
+],
+[
+"madiinaa",
+"Medina, the city of Prophet Muhammad",
+"meaning-of-madiinatunnabii"
+]
+],
+"b": "madina"
+},
+"lakhon": {
+"w": "Laakhoñ",
+"n": 219,
+"r": [
+[
+"laakho.n",
+"lacs, lakhs",
+"meaning-of-laakhon"
+]
+]
+},
+"raza": {
+"w": "RAZA",
+"n": 183,
+"r": [
+[
+"razaa",
+"the state of being pleased, content, pleasure, good pleasure",
+"meaning-of-razaa"
+]
+]
+},
+"sar": {
+"w": "Sar",
+"n": 165,
+"r": [
+[
+"sar",
+"secret, mystery",
+"meaning-of-sar-1"
+],
+[
+"sar'",
+"epilepsy",
+"meaning-of-sar"
+],
+[
+"saar",
+"requital of murder, seeking blood for blood",
+"meaning-of-saar"
+],
+[
+"saa'r",
+"Rate.",
+"meaning-of-saar-2"
+],
+[
+"saar",
+"gist, essence, best or choicest part of a thing, substance, pith, heart, camel, denoting magnitude, similitude or possession, juice, extract, manure, starling, mynah, top, summit, head, worth, value",
+"meaning-of-saar-1"
+]
+]
+},
+"ramzan": {
+"w": "Ramzaañ",
+"n": 153,
+"r": [
+[
+"ramzan",
+"month of Ramadan (the month of fasting)",
+"meaning-of-maah-e-ramzaan"
+]
+]
+},
+"gham": {
+"w": "Gham",
+"n": 145,
+"r": [
+[
+"Gam",
+"sorrow, grief, sadness",
+"meaning-of-gam"
+],
+[
+"ghaam",
+"sunshine",
+"meaning-of-ghaam"
+],
+[
+"gham",
+"شادی",
+"meaning-of-gam-1"
+]
+]
+},
+"durud": {
+"w": "Durood",
+"n": 136,
+"r": [
+[
+"duruud",
+"prayer, benediction, blessing, mercy, thanksgiving, congratulation, salutation",
+"meaning-of-duruud"
+]
+]
+},
+"dam": {
+"w": "Dam",
+"n": 127,
+"r": [
+[
+"dam",
+"ambition, blood, life spirit, breath or blast (of a furnace or oven), breath, vital air, cheerfulness, pleasure, coaxing, wheedling, courage, deception, trickery, draught of water, person, people, dum, stewing or simmering over a slow fire, edge (of a swo",
+"meaning-of-dam-3"
+],
+[
+"Dam",
+"sound of drum",
+"meaning-of-dam-1"
+],
+[
+"dam'",
+"tears (whether of sadness or happiness)",
+"meaning-of-dam-2"
+],
+[
+"daam",
+"price, cost",
+"meaning-of-daam"
+],
+[
+"dam",
+"band",
+"meaning-of-dam"
+]
+]
+},
+"din": {
+"w": "Din",
+"n": 119,
+"r": [
+[
+"dii.n",
+"faith, religion",
+"meaning-of-diin"
+],
+[
+"din",
+"a person's destiny, fate",
+"meaning-of-din-1"
+],
+[
+"din",
+"لگاتار شور",
+"meaning-of-din"
+]
+]
+},
+"marhaba": {
+"w": "Marhaba",
+"n": 118,
+"r": [
+[
+"marhabaa",
+"welcome to ampleness, or to a spacious or roomy place, welcome! hail! God bless you! bravo!",
+"meaning-of-marhabaa"
+]
+]
+},
+"alam": {
+"w": "’Aalam",
+"n": 114,
+"r": [
+[
+"'aalam",
+"the world, universe",
+"meaning-of-aalam"
+],
+[
+"aa'lam",
+"more or most knowing, most knowledgeable, highly educated",
+"meaning-of-aalam-1"
+],
+[
+"aalaam",
+"adversities, sufferings, sorrows, troubles, pains, grief, afflictions, misfortunes",
+"meaning-of-aalaam"
+],
+[
+"aa'laam",
+"flags, banners",
+"meaning-of-aalaam-1"
+],
+[
+"alam",
+"affliction, grief, torment",
+"meaning-of-alam-5"
+],
+[
+"'alam",
+"flag, banner, standard",
+"meaning-of-alam"
+],
+[
+"'allaam",
+"very knowing, very scientific, very learned, all-knowing",
+"meaning-of-allaam"
+]
+]
+},
+"azam": {
+"w": "Aa’zam",
+"n": 112,
+"r": [
+[
+"aa'zam",
+"the greatest",
+"meaning-of-aazam"
+]
+]
+},
+"karte": {
+"w": "Karte",
+"n": 101,
+"r": [
+[
+"kartaa",
+"doer, agent, author",
+"meaning-of-kartaa"
+]
+],
+"b": "karta"
+},
+"nazar": {
+"w": "Nazar",
+"n": 93,
+"r": [
+[
+"nazar",
+"looking at, sight, vision, view",
+"meaning-of-nazar"
+],
+[
+"nazaar",
+"thin, lean, slender, poor, slim",
+"meaning-of-nazaar"
+],
+[
+"nazaar",
+"carpenter",
+"meaning-of-najjaar"
+]
+]
+},
+"mustafa": {
+"w": "Mustafa",
+"n": 92,
+"r": [
+[
+"mustafaa",
+"chosen, select, a title of Prophet Mohammad",
+"meaning-of-mustafaa"
+],
+[
+"mustafaa",
+"",
+"meaning-of-mustafaa"
+]
+]
+},
+"jae": {
+"w": "Jaae",
+"n": 92,
+"r": [
+[
+"jaa.e",
+"",
+"meaning-of-jaa"
+],
+[
+"jaa.e'",
+"",
+"meaning-of-jaae-1"
+],
+[
+"jaa.e'",
+"lost, spoiled, wasted, fruitless, abortive",
+"meaning-of-zaae"
+]
+]
+},
+"aya": {
+"w": "Aaya",
+"n": 89,
+"r": [
+[
+"aaya",
+"ayah, a nurse who feeds or look after a child, lady's maid",
+"meaning-of-aaya"
+],
+[
+"aayaa",
+"whether, whether or not, if",
+"meaning-of-aayaa"
+],
+[
+"'ayaa",
+"two and a half pounds",
+"meaning-of-ayaa"
+]
+]
+},
+"nam": {
+"w": "Naam",
+"n": 84,
+"r": [
+[
+"naam",
+"fame, good name, reputation, honour, to call name, name, appellation, title",
+"meaning-of-naam"
+],
+[
+"nam",
+"humidity, dew",
+"meaning-of-nam"
+],
+[
+"na'aam",
+"affirmative answer, yes",
+"meaning-of-naam-1"
+]
+]
+},
+"karoron": {
+"w": "Karoroñ",
+"n": 84,
+"r": [
+[
+"karo.Do.n",
+"millions",
+"meaning-of-karodon"
+],
+[
+"ka.Do.Do.n",
+"to buy, purchase",
+"meaning-of-khariidnaa"
+]
+]
+},
+"ghar": {
+"w": "Ghar",
+"n": 81,
+"r": [
+[
+"ghar",
+"house, dwelling, mansion, habitation, abode, home",
+"meaning-of-ghar-6"
+],
+[
+"Gaar",
+"low or depressed land or ground (where water lies), hollow",
+"meaning-of-gaar-1"
+],
+[
+"ghaar",
+"",
+"meaning-of-gar"
+],
+[
+"ghaa.D",
+"castle, fort, citadel",
+"meaning-of-gadh"
+]
+]
+},
+"pa": {
+"w": "Paa",
+"n": 81,
+"r": [
+[
+"paa",
+"denoting an abstract quality",
+"meaning-of-paa"
+]
+]
+},
+"bana": {
+"w": "Bana",
+"n": 79,
+"r": [
+[
+"bannaa",
+"founder, builder",
+"meaning-of-bannaa-2"
+],
+[
+"bannaa",
+"bridegroom, groom",
+"meaning-of-bannaa"
+],
+[
+"banaa",
+"to become, make",
+"meaning-of-bannaa-1"
+],
+[
+"baana",
+"",
+"meaning-of-baanaa"
+],
+[
+"baanaa",
+"dress",
+"meaning-of-baanaa"
+]
+]
+},
+"khabar": {
+"w": "Khabar",
+"n": 77,
+"r": [
+[
+"KHabar",
+"knowledge, acquaintance",
+"meaning-of-khabar"
+],
+[
+"khabar",
+"मुलाइम और भुरभुरी मट्टी, अथवा भूमि ।।",
+"meaning-of-khabaar"
+],
+[
+"khaabar",
+"a city in Saudi Arabia, it has historic importance in Islam",
+"meaning-of-khaibar"
+],
+[
+"khaaba.D",
+"uneven, rough, full of holes or hollows (a road)",
+"meaning-of-khaabad"
+]
+]
+},
+"dekh": {
+"w": "Dekh",
+"n": 75,
+"r": [
+[
+"dekh",
+"look, see, watch",
+"meaning-of-dekh"
+]
+]
+},
+"bar": {
+"w": "Baar",
+"n": 75,
+"r": [
+[
+"baar",
+"time, turn",
+"meaning-of-baar-1"
+],
+[
+"baa'r",
+"",
+"meaning-of-baar"
+],
+[
+"bar",
+"'aariz",
+"meaning-of-bar"
+],
+[
+"ba'ar",
+"take up a responsibility",
+"meaning-of-baar-karnaa"
+]
+]
+},
+"ahl": {
+"w": "Ahl",
+"n": 75,
+"r": [
+[
+"ahl",
+"able, fit, apt, worthy, suitable for a task, deserving, capable, having",
+"meaning-of-ahl"
+]
+]
+},
+"dur": {
+"w": "Door",
+"n": 74,
+"r": [
+[
+"door",
+"baab",
+"meaning-of-door"
+],
+[
+"duur",
+"distance, remoteness",
+"meaning-of-duur"
+],
+[
+"dour",
+"durusht",
+"meaning-of-dour"
+]
+]
+},
+"alah": {
+"w": "Allah",
+"n": 74,
+"r": [
+[
+"allaah",
+"Allah, God, the Supreme Being, the Omnipotent, the Almighty",
+"meaning-of-allaah"
+]
+]
+},
+"hath": {
+"w": "Haath",
+"n": 74,
+"r": [
+[
+"haath",
+"hand, arm",
+"meaning-of-haath-1"
+],
+[
+"haaTh",
+"hand",
+"meaning-of-hath"
+]
+]
+},
+"muhamad": {
+"w": "Muhammad",
+"n": 74,
+"r": [
+[
+"muhammaad",
+"Greatly (or highly) praised, the praised one",
+"meaning-of-mohammad"
+]
+]
+},
+"pak": {
+"w": "Paak",
+"n": 73,
+"r": [
+[
+"paak",
+"a kind of sweetmeat, confection (e.g. میسوپاک)",
+"meaning-of-paak"
+],
+[
+"pak",
+"cook",
+"meaning-of-pak"
+]
+]
+},
+"kaun": {
+"w": "Kaun",
+"n": 71,
+"r": [
+[
+"kaun",
+"what? which? who? what kind of? no one (as negative interrogative), Being, Existence",
+"meaning-of-kaun"
+]
+]
+},
+"yad": {
+"w": "Yaad",
+"n": 70,
+"r": [
+[
+"yaad",
+"commemoration",
+"meaning-of-yaad"
+],
+[
+"yad",
+"the arm from the shoulder to the tips of the fingers, hand, palm",
+"meaning-of-yad"
+]
+]
+},
+"ro": {
+"w": "Ro",
+"n": 70,
+"r": [
+[
+"ro",
+"weep, cry",
+"meaning-of-ro"
+]
+]
+},
+"be": {
+"w": "Be",
+"n": 69,
+"r": [
+[
+"be",
+"Without, Void Of",
+"meaning-of-be"
+],
+[
+"be",
+"honaa",
+"meaning-of-be-1"
+]
+]
+},
+"kijiye": {
+"w": "Kijiye",
+"n": 68,
+"r": [
+[
+"kiijiye",
+"(often said in respect) do, work, please do",
+"meaning-of-kiijiye"
+]
+]
+},
+"pyare": {
+"w": "Pyaare",
+"n": 66,
+"r": [
+[
+"pyaare",
+"dear ones, friends",
+"meaning-of-pyaare-1"
+]
+]
+},
+"kash": {
+"w": "Kaash",
+"n": 64,
+"r": [
+[
+"kaash",
+"would to heaven, would that, i wish to heaven, God grant! would that!",
+"meaning-of-kaash"
+],
+[
+"qaash",
+"slice, piece, cut",
+"meaning-of-qaash"
+],
+[
+"kash",
+"puff, drag",
+"meaning-of-kash"
+],
+[
+"qash",
+"दुबलेपन के बाद मोटा होना,  भलाई पानी।।",
+"meaning-of-qash"
+]
+]
+},
+"kam": {
+"w": "Kaam",
+"n": 63,
+"r": [
+[
+"kaam",
+"affair, concern, busyness, desire, wish, intention, purpose, pursuit, feat, achievement, love, sex, passion, the palate, mouth, chewing well, uvula, use, work, task, occupation, service, duty, business, workmanship, embroidery, artistic carving or paint-works",
+"meaning-of-kaam"
+],
+[
+"kam",
+"little, few, less, deficient, seldom, rare, scanty",
+"meaning-of-kam"
+],
+[
+"qaam",
+"the act of striking, battering or suppressing, to break, to beat, to wound, to abase",
+"meaning-of-qam-1"
+]
+]
+},
+"hae": {
+"w": "Haae",
+"n": 63,
+"r": [
+[
+"haa",
+"a tall, sharp-tongued woman",
+"meaning-of-haa"
+],
+[
+"ha",
+"کیمیا: عنصر ہانیم ( hahnium) کی علامت -.",
+"meaning-of-ha"
+]
+],
+"b": "haaa"
+},
+"hoga": {
+"w": "Hoga",
+"n": 63,
+"r": [
+[
+"hogaa",
+"I don't care, may or might be, shall or will be perhaps, probably, most likely, will happen",
+"meaning-of-hogaa"
+]
+]
+},
+"bhar": {
+"w": "Bhar",
+"n": 63,
+"r": [
+[
+"bhar",
+"as far as, as much as, enough or sufficient for, at most",
+"meaning-of-bhar"
+],
+[
+"bhaar",
+"charge, trust, responsibility",
+"meaning-of-bhaar"
+],
+[
+"bhaa.D",
+"furnace, kiln, oast, large oven",
+"meaning-of-bhaad"
+],
+[
+"bha.D",
+"howling sound of the wind",
+"meaning-of-bhad-1"
+]
+]
+},
+"rasulalah": {
+"w": "Rasoolallah",
+"n": 63,
+"r": []
+},
+"kare": {
+"w": "Kare",
+"n": 62,
+"r": [
+[
+"kare",
+"do",
+"meaning-of-kare"
+],
+[
+"qaare'",
+"a soothsayer, a fortune teller",
+"meaning-of-qaare"
+]
+]
+},
+"husain": {
+"w": "Husain",
+"n": 62,
+"r": [
+[
+"husain",
+"Imam Hussain, the younger grandson of Prophet Muhammad who was martyred at Karbala",
+"meaning-of-husain"
+]
+]
+},
+"ali": {
+"w": "’Ali",
+"n": 60,
+"r": [
+[
+"'alii",
+"High (in rank), eminent, noble",
+"meaning-of-alii-1"
+],
+[
+"'aalii",
+"elevated, eminent, exalted, grand, noble, sublime, lofty, high, honorable, respected, venerable",
+"meaning-of-aalii"
+],
+[
+"aalii",
+"high, exalted",
+"meaning-of-aalii-1"
+],
+[
+"alii",
+"a large black bee, the bumble-bee",
+"meaning-of-alii"
+],
+[
+"allii",
+"noble or high-ranking or distinguished people",
+"meaning-of-aaalii"
+],
+[
+"alee",
+"(جَہاز رانی) جَہاز کی ہَوا سے مَحفُوظ سِمَّت",
+"meaning-of-alee"
+]
+]
+},
+"bagh": {
+"w": "Baagh",
+"n": 58,
+"r": [
+[
+"baagh",
+"tiger",
+"meaning-of-baagh"
+],
+[
+"baaG",
+"orchard, garden, grove, cluster of trees, plantation",
+"meaning-of-baag"
+],
+[
+"bagh",
+"हिन्दी ' बाघ ' का संक्षिप्त रूप जो उसे समस्त पदों के आरंभ में लगने पर प्राप्त होता है",
+"meaning-of-bagh"
+]
+]
+},
+"hona": {
+"w": "Hona",
+"n": 58,
+"r": [
+[
+"honaa",
+"attain (to)",
+"meaning-of-honaa"
+]
+]
+},
+"sada": {
+"w": "Sada",
+"n": 58,
+"r": [
+[
+"sadaa",
+"sound, voice, echo",
+"meaning-of-sadaa-10"
+],
+[
+"sadaa",
+"always, ever, perpetually",
+"meaning-of-sadaa"
+],
+[
+"sadaa",
+"to call or invite (to a marriage ceremony)",
+"meaning-of-sadaa-9"
+],
+[
+"sada",
+"simple, plain, artless, candid",
+"meaning-of-saada"
+],
+[
+"saadaa",
+"simple, plain, artless, candid",
+"meaning-of-saadaa"
+]
+]
+},
+"madani": {
+"w": "Madani",
+"n": 58,
+"r": [
+[
+"maa'danii",
+"mineral",
+"meaning-of-maadanii"
+]
+]
+},
+"chala": {
+"w": "Chala",
+"n": 57,
+"r": [
+[
+"chalaa",
+"Agriculture: paddy peel",
+"meaning-of-chalaa"
+],
+[
+"chhallaa",
+"ring which strengthens the end of a handle or stick, ferrule, a plain ring (without stone) worn on finger or toe",
+"meaning-of-chhallaa"
+],
+[
+"chhalla",
+"a blister, pimple, Vesicle",
+"meaning-of-chhaalaa"
+],
+[
+"chaalaa",
+"auspicious moment or day for setting out on a journey",
+"meaning-of-chaalaa"
+]
+]
+},
+"phul": {
+"w": "Phool",
+"n": 56,
+"r": [
+[
+"phuul",
+"Flowers of Sulphur",
+"meaning-of-phuul"
+]
+]
+},
+"arz": {
+"w": "’Arz",
+"n": 54,
+"r": [
+[
+"arz",
+"price, cost",
+"meaning-of-arz"
+],
+[
+"arz",
+"land, the earth",
+"meaning-of-arz-1"
+],
+[
+"'arz",
+"width, breadth, extent",
+"meaning-of-arz-2"
+]
+]
+},
+"pas": {
+"w": "Paas",
+"n": 54,
+"r": [
+[
+"pas",
+"رقص خصوصاً کلاسیکی بیلے کا یک انداز قدم ۔.",
+"meaning-of-pas"
+],
+[
+"pass",
+"chiTThii",
+"meaning-of-pass"
+]
+]
+},
+"davat": {
+"w": "Dawat",
+"n": 54,
+"r": [
+[
+"daa'vat",
+"invitation, invitation to a repast or feast",
+"meaning-of-daavat"
+],
+[
+"davaat",
+"inkpot, an ink-holder, inkstand, an inkhorn portable case with receptacles for ink and writing-reeds",
+"meaning-of-davaat"
+],
+[
+"daa'vaat",
+"prayers, benediction, invocations",
+"meaning-of-daavaat-1"
+],
+[
+"daavaat",
+"ink-pot",
+"meaning-of-daavaat"
+]
+]
+},
+"arab": {
+"w": "Arab",
+"n": 54,
+"r": [
+[
+"'arab",
+"Arabia, an Arabian national, the one who is haling from Arab Sub-continent, an Arab",
+"meaning-of-arab-1"
+],
+[
+"arab",
+"one hundred millions, one billion",
+"meaning-of-arab"
+],
+[
+"aa'raab",
+"Arabs, inhabitants of an Arab country",
+"meaning-of-aaraab"
+],
+[
+"Arab",
+"ملک عرب کا باشندہ ۔.",
+"meaning-of-arab-2"
+]
+]
+},
+"khvaja": {
+"w": "Khwaja",
+"n": 54,
+"r": [
+[
+"KHvaaja",
+"a man of distinction, master or lord, merchant, a governor, spiritual guru",
+"meaning-of-khvaaja"
+]
+]
+},
+"ankhon": {
+"w": "Aankhoñ",
+"n": 53,
+"r": [
+[
+"aa.nkho.n",
+"eyes, lens of a microscope, lens",
+"meaning-of-aankhon"
+]
+]
+},
+"ahmad": {
+"w": "Ahmad",
+"n": 53,
+"r": [
+[
+"ahmad",
+"one who praises the most",
+"meaning-of-ahmad"
+]
+]
+},
+"khud": {
+"w": "Khud",
+"n": 52,
+"r": [
+[
+"KHud",
+"oneself, self (my, thy)",
+"meaning-of-khud"
+],
+[
+"khuuD",
+"helmet, casque",
+"meaning-of-khod-3"
+]
+]
+},
+"karun": {
+"w": "Karuñ",
+"n": 52,
+"r": [
+[
+"qaaruun",
+"a person supposed to be the same as Korah (whom the Muhammadans describe as the cousin of Moses, on account of his riches and avarice, his name is proverbially applied to all misers)",
+"meaning-of-qaaruun"
+]
+]
+},
+"dekho": {
+"w": "Dekho",
+"n": 52,
+"r": [
+[
+"dekho",
+"see! behold! lo! observe! look here!, look out! be on your guard!, look, see, watch, perhaps!, you will see!",
+"meaning-of-dekho"
+]
+]
+},
+"ane": {
+"w": "Aane",
+"n": 52,
+"r": [
+[
+"aane",
+"come, arrive",
+"meaning-of-aane"
+]
+]
+},
+"bat": {
+"w": "Baat",
+"n": 52,
+"r": [
+[
+"baat",
+"advice, suggestion",
+"meaning-of-baat"
+],
+[
+"baaT",
+"a mass of metal used to measure or determine weight, measure of weight",
+"meaning-of-baat-1"
+],
+[
+"baT",
+"the banyan or Indian fig-tree, Ficus indica",
+"meaning-of-bat-5"
+],
+[
+"bat",
+"duck",
+"meaning-of-bat"
+],
+[
+"bat",
+"balla",
+"meaning-of-bat-6"
+]
+]
+},
+"alvada": {
+"w": "Al-Wadaa’",
+"n": 52,
+"r": []
+},
+"chand": {
+"w": "Chaand",
+"n": 51,
+"r": [
+[
+"chaa.nd",
+"a gold ornament shaped like a half-moon (worn on the forehead)",
+"meaning-of-chaand-1"
+],
+[
+"chaa.nD",
+"pole, column",
+"meaning-of-chaand"
+],
+[
+"chand",
+"a few, some, several, sundry, a little, for sometime",
+"meaning-of-chand"
+],
+[
+"chand",
+"",
+"meaning-of-chand"
+],
+[
+"chanD",
+"fierce, violent, impetuous, hot",
+"meaning-of-chand-1"
+],
+[
+"chhand",
+"delicacy, beauty",
+"meaning-of-chhand"
+],
+[
+"chhaa.nd",
+"a knot rope of cow by which the legs are tied while milking, tide rope of animals",
+"meaning-of-chhaand"
+],
+[
+"chhaa.nD",
+"sickness, vomiting",
+"meaning-of-chhaand-1"
+]
+]
+},
+"den": {
+"w": "Deñ",
+"n": 51,
+"r": [
+[
+"den",
+"gaa.Dhaa",
+"meaning-of-den-1"
+]
+]
+},
+"jata": {
+"w": "Jaata",
+"n": 49,
+"r": [
+[
+"jaataa",
+"going, gone",
+"meaning-of-jaataa"
+],
+[
+"jataa",
+"inform, emphasize",
+"meaning-of-jataa"
+],
+[
+"jaTTaa",
+"a string made of fibre, rope",
+"meaning-of-jattaa"
+]
+]
+},
+"munh": {
+"w": "Munh",
+"n": 48,
+"r": [
+[
+"mu.nh",
+"mouth, face",
+"meaning-of-munh"
+],
+[
+"mu.nh",
+"",
+"meaning-of-munh"
+],
+[
+"muu.nh",
+"face",
+"meaning-of-muunh-2"
+],
+[
+"muu.nh",
+"me",
+"meaning-of-muun"
+]
+]
+},
+"jane": {
+"w": "Jaane",
+"n": 48,
+"r": [
+[
+"jaane",
+"past tense of 'jaanaa', go",
+"meaning-of-jaane"
+],
+[
+"jane",
+"gave birth",
+"meaning-of-jane"
+],
+[
+"jan.ne",
+"born",
+"meaning-of-janne"
+]
+]
+},
+"kab": {
+"w": "Kab",
+"n": 48,
+"r": [
+[
+"qaab",
+"dish, vessel, case",
+"meaning-of-qaab"
+],
+[
+"qaa'b",
+"large dish, big bowl, a large wooden bowl holding as much as a person can drink possibly at a single drought",
+"meaning-of-qaab-1"
+],
+[
+"kaa'b",
+"(Mathematics) a geometrical cube, cube (in Arith and Alg)",
+"meaning-of-kaab"
+],
+[
+"qab",
+"sound of sword falling upon any object",
+"meaning-of-qab"
+],
+[
+"ka'aab",
+"bagghii",
+"meaning-of-cab"
+]
+]
+},
+"dikha": {
+"w": "Dikha",
+"n": 47,
+"r": [
+[
+"dikhnaa",
+"be seen, be sighted, appear, seem",
+"meaning-of-dikhnaa"
+]
+],
+"b": "dikhna"
+},
+"hasan": {
+"w": "Hasan",
+"n": 46,
+"r": [
+[
+"hasan",
+"Imam Hasan, the grandson of Prophet Muhammad, name of a son of ʻAli, elder brother of Imam Husain",
+"meaning-of-hasan"
+],
+[
+"hasan",
+"very wise",
+"meaning-of-hassaan"
+],
+[
+"hasaan",
+"virtuous woman",
+"meaning-of-hasaan"
+]
+]
+},
+"jaun": {
+"w": "Jaauñ",
+"n": 46,
+"r": [
+[
+"jaun",
+"June",
+"meaning-of-jaun"
+]
+]
+},
+"ubaid": {
+"w": "’Ubaid",
+"n": 45,
+"r": [
+[
+"'ubaid",
+"worshipper, inferior",
+"meaning-of-ubaid"
+]
+]
+},
+"karen": {
+"w": "Kareñ",
+"n": 44,
+"r": [
+[
+"kaar",
+"business, work, function, profession, duty",
+"meaning-of-kaar"
+],
+[
+"qaar",
+"bottom or depth of a well or river",
+"meaning-of-qaar-1"
+]
+],
+"b": "kar"
+},
+"huva": {
+"w": "Huwa",
+"n": 43,
+"r": []
+},
+"gaye": {
+"w": "Gaye",
+"n": 43,
+"r": [
+[
+"gayaa",
+"went, gone",
+"meaning-of-gayaa"
+],
+[
+"gayyaa",
+"cow, small cow",
+"meaning-of-gayyaa"
+]
+],
+"b": "gaya"
+},
+"jaenge": {
+"w": "Jaa-enge",
+"n": 43,
+"r": [
+[
+"jaanaa",
+"be deprived of (a thing or person), be stolen, be lost, be wasted, be ruined, go, pass, reach, set out, depart, pass away, know, understand, trust, believe",
+"meaning-of-jaanaa"
+],
+[
+"jan.naa",
+"to give birth (to), to bring forth, produce; to give birth to; to cast young; to generate, beget, breed",
+"meaning-of-jannaa-1"
+]
+],
+"b": "jaa-na"
+},
+"taraf": {
+"w": "Taraf",
+"n": 43,
+"r": [
+[
+"taraf",
+"side, direction, quarter, towards",
+"meaning-of-taraf"
+]
+]
+},
+"darbar": {
+"w": "Darbaar",
+"n": 43,
+"r": [
+[
+"darbaar",
+"shrine or tomb of saint",
+"meaning-of-darbaar"
+],
+[
+"dar-bar",
+"door at, at, on",
+"meaning-of-dar-bar"
+]
+]
+},
+"ulfat": {
+"w": "Ulfat",
+"n": 43,
+"r": [
+[
+"ulfat",
+"love, affection, friendship, intimacy, familiarity, attachment, kindness",
+"meaning-of-ulfat"
+]
+]
+},
+"islami": {
+"w": "Islami",
+"n": 43,
+"r": [
+[
+"islaamii",
+"Islamic, pertaining to Islam and the Muslim history and civilization",
+"meaning-of-islaamii"
+]
+]
+},
+"chor": {
+"w": "Chhor",
+"n": 42,
+"r": [
+[
+"chhor",
+"end, limit, extremity",
+"meaning-of-chhor"
+],
+[
+"chor",
+"thief, pilferer",
+"meaning-of-chor"
+],
+[
+"chho.D",
+"leave",
+"meaning-of-chhod"
+],
+[
+"cho.D",
+"bodice, jacket",
+"meaning-of-chod-1"
+]
+]
+},
+"bala": {
+"w": "Bala",
+"n": 42,
+"r": [
+[
+"balaa",
+"evil genius, devil, fiend, evil spirit, witch",
+"meaning-of-balaa"
+],
+[
+"balaa",
+"yes, why not? yes",
+"meaning-of-balaa-1"
+],
+[
+"bala",
+"silliness, folly",
+"meaning-of-bala"
+],
+[
+"ballaa'",
+"enormous eater, glutton",
+"meaning-of-ballaa-1"
+],
+[
+"balla",
+"(exercise) heavy club like exercise tool",
+"meaning-of-balla"
+],
+[
+"ballaa",
+"bat",
+"meaning-of-ballaa"
+],
+[
+"baalaa",
+"a custom after marriage in which bride's family send presents (confectionary, fruits) to bridegroom's family",
+"meaning-of-baalaa"
+]
+]
+},
+"laga": {
+"w": "Laga",
+"n": 42,
+"r": [
+[
+"laagaa",
+"to be attached, adhere, apply, belong, tend",
+"meaning-of-laagaa"
+]
+]
+},
+"rakh": {
+"w": "Rakh",
+"n": 42,
+"r": [
+[
+"rakh",
+"(transitive verb) verbal noun of 'rakhnaa' to put, place, keep, lay by, possess, own, hold, have, save, preserve, reserve, put aside, employ",
+"meaning-of-rakh"
+],
+[
+"raakh",
+"ash",
+"meaning-of-raakh-1"
+],
+[
+"raaKH",
+"an enchanter, sorcerer, practitioner of white or black magic, witch doctor, one who treats the sick with incantations",
+"meaning-of-raaq"
+]
+]
+},
+"tar": {
+"w": "Tar",
+"n": 42,
+"r": [
+[
+"taar",
+"(in weaving) warp",
+"meaning-of-taar"
+],
+[
+"tar",
+"forming adjectives, greasy, wet, moist, damp, soggy, watery, juicy, refreshed, fresh, rich, saturated",
+"meaning-of-tar-1"
+],
+[
+"Tar",
+"shout, yell, scream, cry, chatter, clatter, clack",
+"meaning-of-tar-2"
+],
+[
+"tar",
+"mallaah",
+"meaning-of-tar"
+]
+]
+},
+"eid": {
+"w": "’Eid",
+"n": 42,
+"r": []
+},
+"banaya": {
+"w": "Banaaya",
+"n": 42,
+"r": [
+[
+"banaayaa",
+"made, created",
+"meaning-of-banaayaa"
+]
+]
+},
+"zamin": {
+"w": "Zameeñ",
+"n": 41,
+"r": [
+[
+"zamiin",
+"earth, land, ground, soil, country, region,",
+"meaning-of-zamiin"
+],
+[
+"zamii.n",
+"",
+"meaning-of-zamiin"
+],
+[
+"zaamin",
+"guarantor, bondsman",
+"meaning-of-zaamin"
+]
+]
+},
+"ankhen": {
+"w": "Aankheñ",
+"n": 41,
+"r": [
+[
+"aa.nkhe.n",
+"eyes",
+"meaning-of-aankhen"
+]
+]
+},
+"bad": {
+"w": "Bad",
+"n": 41,
+"r": [
+[
+"baa'd",
+"after, since, subsequent, latter",
+"meaning-of-baad-2"
+],
+[
+"baad",
+"breeze, air, wind, gale",
+"meaning-of-baad"
+],
+[
+"bad",
+"bad, evil, wicked, vicious, corrupt, mischievous",
+"meaning-of-bad-2"
+],
+[
+"bad",
+"bad",
+"meaning-of-bad-1"
+]
+]
+},
+"vohi": {
+"w": "Wohi",
+"n": 41,
+"r": [
+[
+"vohii",
+"there, instantly, at the same or place",
+"meaning-of-vohiin"
+]
+]
+},
+"chale": {
+"w": "Chale",
+"n": 41,
+"r": [
+[
+"chale",
+"go, proceed, conduct, walk, move",
+"meaning-of-chale"
+],
+[
+"chaale",
+"rings",
+"meaning-of-chhalle"
+]
+]
+},
+"roz": {
+"w": "Roz",
+"n": 41,
+"r": [
+[
+"roz",
+"a day of twenty-four hours",
+"meaning-of-roz"
+]
+]
+},
+"zindagi": {
+"w": "Zindagi",
+"n": 41,
+"r": [
+[
+"zindagii",
+"life, living, existence",
+"meaning-of-zindagii"
+]
+]
+},
+"kadmon": {
+"w": "Qadmoñ",
+"n": 40,
+"r": [
+[
+"qadmo.n",
+"foot steps",
+"meaning-of-qadmon"
+]
+]
+},
+"gunahon": {
+"w": "Gunaahoñ",
+"n": 40,
+"r": [
+[
+"gunaaho.n",
+"faults, crimes, sins",
+"meaning-of-gunaahon"
+]
+]
+},
+"hal": {
+"w": "Haal",
+"n": 40,
+"r": [
+[
+"haal",
+"condition, state, situation, circumstance, case, history, narration, account, story, state of ecstasy and fervour, the present time or age, uncontrolled bodily movements resembling dance in such a state of ecstasy,  spiritual ecstasy",
+"meaning-of-haal"
+],
+[
+"hal",
+"fulfilment (of a purpose) solution, the way out (of difficulties), unravelling (of a knotty problem), resolution (of a difficulty), untying, loosing",
+"meaning-of-hal"
+],
+[
+"hal",
+"plough",
+"meaning-of-hal-1"
+],
+[
+"hall",
+"",
+"meaning-of-hal"
+],
+[
+"hall",
+"بڑا کمرہ",
+"meaning-of-hall"
+]
+]
+},
+"va": {
+"w": "Wa",
+"n": 40,
+"r": [
+[
+"vaa",
+"denoting diminution or contempt",
+"meaning-of-vaa"
+]
+]
+},
+"zahra": {
+"w": "Zahra",
+"n": 39,
+"r": [
+[
+"zahra",
+"appellation of Hazrat Fatima, the daughter of Prophet Muhammad",
+"meaning-of-zahra"
+],
+[
+"zahraa",
+"",
+"meaning-of-zahra"
+]
+]
+},
+"khub": {
+"w": "Khoob",
+"n": 38,
+"r": [
+[
+"KHuub",
+"fine, good, lovely, excellent, pleasant, beautiful, pretty, well",
+"meaning-of-khuub"
+]
+]
+},
+"jaen": {
+"w": "Jaaeñ",
+"n": 38,
+"r": [
+[
+"jaa.e.n",
+"go, be, pass",
+"meaning-of-jaaen"
+]
+]
+},
+"utha": {
+"w": "Utha",
+"n": 38,
+"r": [
+[
+"uThaa",
+"pick, lift",
+"meaning-of-uthaa"
+],
+[
+"uuThaa",
+"awake",
+"meaning-of-uthaa-denaa"
+]
+]
+},
+"ala": {
+"w": "Aa’la",
+"n": 37,
+"r": [
+[
+"aala",
+"tool,  implement, instrument",
+"meaning-of-aala"
+],
+[
+"aalaa",
+"the name of a certain Hindu hero and poet (from whom a species of poetry takes its name",
+"meaning-of-aalaa"
+],
+[
+"aalaa",
+"countless blessings and favours, benefits, kindness",
+"meaning-of-aalaa-1"
+],
+[
+"aa'laa",
+"highest, greatest, uppermost, high, great, superior",
+"meaning-of-aalaa-2"
+],
+[
+"aa'laa",
+"",
+"meaning-of-aalaa-2"
+],
+[
+"'alaa",
+"on, upon, above, at",
+"meaning-of-alaa-1"
+],
+[
+"'alaa",
+"",
+"meaning-of-alaa-1"
+],
+[
+"'alaa",
+"संन्यास, फ़क़ीरी।।",
+"meaning-of-aila"
+],
+[
+"allaa",
+"family",
+"meaning-of-aaila"
+]
+]
+},
+"kaha": {
+"w": "Kaha",
+"n": 37,
+"r": [
+[
+"kahaa",
+"say, speak, tell",
+"meaning-of-kahaa"
+]
+]
+},
+"mar": {
+"w": "Mar",
+"n": 37,
+"r": [
+[
+"mar",
+"died",
+"meaning-of-mar"
+],
+[
+"ma'ar",
+"KHaraab karnaa",
+"meaning-of-mar-1"
+]
+]
+},
+"aye": {
+"w": "Aaye",
+"n": 37,
+"r": [
+[
+"aye",
+"hamesha",
+"meaning-of-aye"
+]
+]
+},
+"aik": {
+"w": "Aik",
+"n": 36,
+"r": [
+[
+"'aa.iq",
+"obstacle, barrier, barricade, hindrance, hurdle",
+"meaning-of-aaiq"
+],
+[
+"'aiq",
+"रोके रखना, बाज़ रखना।।",
+"meaning-of-aiq"
+]
+]
+},
+"man": {
+"w": "Man",
+"n": 36,
+"r": [
+[
+"maa.n",
+"mother, mummy",
+"meaning-of-maan"
+],
+[
+"maan",
+"accept, admit, agree, mind, value",
+"meaning-of-maan-7"
+],
+[
+"ma'an",
+"along with, together, at the same time",
+"meaning-of-maan-6"
+],
+[
+"maa'n",
+"an Arabian's name who was a generous person",
+"meaning-of-maan-8"
+],
+[
+"man",
+"mind, heart, soul, will",
+"meaning-of-man"
+],
+[
+"man",
+"aadmii",
+"meaning-of-man-1"
+]
+]
+},
+"kahun": {
+"w": "Kahuñ",
+"n": 36,
+"r": [
+[
+"kahuu.n",
+"say, speak, tell",
+"meaning-of-kahuun"
+]
+]
+},
+"mila": {
+"w": "Mila",
+"n": 36,
+"r": [
+[
+"milaa",
+"past tense of 'milna', obtained, met with, found, united, mixed",
+"meaning-of-milaa"
+],
+[
+"milla",
+"",
+"meaning-of-malla"
+]
+]
+},
+"karna": {
+"w": "Karna",
+"n": 36,
+"r": [
+[
+"karnaa",
+"be shy, feel ashamed, become notched or jagged (of edge), decay, crumble, wear out",
+"meaning-of-karnaa"
+],
+[
+"qarnaa",
+"a musical horn,the large brass trumpet which sounds the bass, horn, bugle",
+"meaning-of-qarnaa"
+]
+]
+},
+"mile": {
+"w": "Mile",
+"n": 36,
+"r": [
+[
+"mile",
+"associated, attached, gained, met, meet",
+"meaning-of-mile"
+],
+[
+"mile",
+"miil",
+"meaning-of-mile-1"
+]
+]
+},
+"chal": {
+"w": "Chal",
+"n": 35,
+"r": [
+[
+"chaal",
+"a kind of very small fish",
+"meaning-of-chaal"
+],
+[
+"chhal",
+"a line of descending fluid, stream of water",
+"meaning-of-chhal"
+],
+[
+"chhaal",
+"Bark",
+"meaning-of-chhaal"
+]
+]
+},
+"mil": {
+"w": "Mil",
+"n": 35,
+"r": [
+[
+"mil",
+"past. conj. part. of milnā",
+"meaning-of-mil-1"
+],
+[
+"miil",
+"mile",
+"meaning-of-miil"
+],
+[
+"mill",
+"chakkii",
+"meaning-of-mill"
+],
+[
+"mil",
+"انچ کا ہزارواں حصّہ ، تاروں وغیرہ کے دَل یا قطر کی پیمائش کے لیے مستعمل اکائی۔.",
+"meaning-of-mil"
+]
+]
+},
+"viladat": {
+"w": "Wilaadat",
+"n": 35,
+"r": [
+[
+"vilaadat",
+"birth, nativity",
+"meaning-of-vilaadat"
+],
+[
+"vilaadat",
+"",
+"meaning-of-vilaadat"
+]
+]
+},
+"bara": {
+"w": "Bara",
+"n": 34,
+"r": [
+[
+"baraa",
+"a kind of bird",
+"meaning-of-barraa"
+],
+[
+"barra",
+"lamb, kid, fawn",
+"meaning-of-barra"
+],
+[
+"baaraa",
+"big leech, wind, storm, bucket used for this purpose, lifting with a lever of irrigation water in buckets from a well, lever-lift irrigation, process of wire-drawing using a perforated plate of steel",
+"meaning-of-baaraa"
+],
+[
+"ba.Daa",
+"a small spicy cake made of ground pulse, fried in oil and soaked in yoghurt",
+"meaning-of-badaa-5"
+],
+[
+"bar.Daa",
+"by way of, via",
+"meaning-of-ba-raah"
+]
+]
+},
+"sun": {
+"w": "Sun",
+"n": 34,
+"r": [
+[
+"suu.n",
+"like",
+"meaning-of-suun"
+],
+[
+"sun",
+"devoid of, lacking, empty, blank, dull, without brightness, shocked, astonished, still, quiet, silent, without sensation or feeling, numb",
+"meaning-of-sun-2"
+],
+[
+"sun'",
+"making, creation, work, action, preparation",
+"meaning-of-sun-1"
+],
+[
+"suun",
+"silence, stillness, quiet, reticence, numbness",
+"meaning-of-suun-1"
+],
+[
+"sun",
+"aaftaab",
+"meaning-of-sun"
+],
+[
+"sunn",
+"جنوبی ایشیا کا پودا، سن۔.",
+"meaning-of-sunn"
+],
+[
+"soon",
+"'an-qariib",
+"meaning-of-soon"
+]
+]
+},
+"jana": {
+"w": "Jaana",
+"n": 34,
+"r": [
+[
+"jaanaa",
+"be deprived of (a thing or person), be stolen, be lost, be wasted, be ruined, go, pass, reach, set out, depart, pass away, know, understand, trust, believe",
+"meaning-of-jaanaa"
+],
+[
+"jaan.naa",
+"know, be aware of, be conscious of",
+"meaning-of-jaannaa"
+],
+[
+"jannaa",
+"to give birth (to), to bring forth, produce; to give birth to; to cast young; to generate, beget, breed",
+"meaning-of-jannaa-1"
+]
+]
+},
+"sath": {
+"w": "Saath",
+"n": 34,
+"r": [
+[
+"saath",
+"accompanying,along with, inclusive, society, company, with",
+"meaning-of-saath-1"
+],
+[
+"saaTh",
+"sixty",
+"meaning-of-saath"
+],
+[
+"sat.h",
+"expanse, platform, surface layer, surface",
+"meaning-of-sath-1"
+],
+[
+"saTh",
+"immediately, along with, without any delay",
+"meaning-of-saath-hii"
+]
+]
+},
+"milad": {
+"w": "Meelaad",
+"n": 34,
+"r": [
+[
+"miilaad",
+"birthday, birth, nativity",
+"meaning-of-miilaad"
+]
+]
+},
+"jaye": {
+"w": "Jaaye",
+"n": 33,
+"r": [
+[
+"jaaya",
+"born of, progeny of",
+"meaning-of-jaayaa"
+],
+[
+"jayaa",
+"birth-place, native land",
+"meaning-of-jaayaa-jagah"
+]
+],
+"b": "jaaya"
+},
+"ada": {
+"w": "Ada",
+"n": 33,
+"r": [
+[
+"adaa",
+"(of a task) completion, perfection",
+"meaning-of-adaa"
+],
+[
+"aa'daa",
+"enemies",
+"meaning-of-aadaa-2"
+],
+[
+"aadaa",
+"ginger in the undried state",
+"meaning-of-aadaa-1"
+],
+[
+"'aada",
+"fence, support, cover, pillar, prop, beam, column,",
+"meaning-of-adaa-1"
+],
+[
+"aDDaa",
+"adda, station or place where persons of the same profession congregate for business or pleasure, rendezvous",
+"meaning-of-addaa"
+],
+[
+"aDDa",
+"den, meeting place",
+"meaning-of-adda"
+]
+]
+},
+"keh": {
+"w": "Keh",
+"n": 33,
+"r": []
+},
+"farma": {
+"w": "Farma",
+"n": 33,
+"r": [
+[
+"farmaa",
+"commanding, performing, issuing (imperative of farmoodan, used as last member of compounds, farman-farma, issuing or issuer of orders)",
+"meaning-of-farmaa"
+]
+]
+},
+"mustafai": {
+"w": "Mustafa-ee",
+"n": 33,
+"r": [
+[
+"mustafaa.ii",
+"related to Mustafa-Prophet, the one who follow the path of Prophet Mohammed, Muslim",
+"meaning-of-mustafaaii"
+]
+]
+},
+"amad": {
+"w": "Aamad",
+"n": 32,
+"r": [
+[
+"aamad",
+"arrival, coming in, entry, incoming, advent",
+"meaning-of-aamad"
+],
+[
+"aamaad",
+"coming and going, arrival and departure, continued movement of people",
+"meaning-of-aamad-o-raft"
+]
+]
+},
+"hazrat": {
+"w": "Hazrat",
+"n": 32,
+"r": [
+[
+"hazrat",
+"word of respect, title prefixed to the name of a prophet, saint or any respected person",
+"meaning-of-hazrat"
+],
+[
+"hazraat",
+"gentlemen, nearness, a term of respect, the people",
+"meaning-of-hazraat"
+]
+]
+},
+"rang": {
+"w": "Rang",
+"n": 32,
+"r": [
+[
+"rang",
+"colour, paint, pigment hue, dye",
+"meaning-of-rang"
+],
+[
+"raa.ng",
+"a kind of metal, pewter, grey alloy of tin and lead",
+"meaning-of-raang"
+]
+]
+},
+"jante": {
+"w": "Jaante",
+"n": 32,
+"r": [
+[
+"jaa.ntaa",
+"public at large, people, community, public, masses, mankind",
+"meaning-of-jantaa"
+]
+],
+"b": "jaanta"
+},
+"achchi": {
+"w": "Achchhi",
+"n": 32,
+"r": [
+[
+"achchhii",
+"(a way of addressing a woman intimately) dear, darling",
+"meaning-of-achchhii"
+],
+[
+"achchii",
+"बड़ा भाई, अग्रज",
+"meaning-of-achchii"
+]
+]
+},
+"fatima": {
+"w": "Faatima",
+"n": 32,
+"r": [
+[
+"faatima",
+"a woman who does not breastfeed her kid, a woman who avoid breastfeed after to year to her kid",
+"meaning-of-faatima"
+]
+]
+},
+"sabzgumbad": {
+"w": "Sabz-Gumbad",
+"n": 32,
+"r": [
+[
+"sabz-gumbad",
+"green dome, metaphorically: the green dome on the top of Prophet Mohammed's grave",
+"meaning-of-sabz-gumbad"
+]
+]
+},
+"abhi": {
+"w": "Abhi",
+"n": 31,
+"r": [
+[
+"abhii",
+"just now, instantly, immediately, in a short while, present moment, without any delay",
+"meaning-of-abhii"
+],
+[
+"ab-hii",
+"just now, this very moment",
+"meaning-of-ab-hii"
+]
+]
+},
+"jate": {
+"w": "Jaate",
+"n": 31,
+"r": [
+[
+"jaate",
+"go, move",
+"meaning-of-jaate"
+]
+]
+},
+"zaban": {
+"w": "Zabaañ",
+"n": 31,
+"r": [
+[
+"zabaan",
+"tongue, language, dialect, speech",
+"meaning-of-zabaan-3"
+],
+[
+"zabaa.n",
+"dialect, speech, language, tongue",
+"meaning-of-zabaan"
+]
+]
+},
+"inayat": {
+"w": "’Inaayat",
+"n": 31,
+"r": [
+[
+"'inaayat",
+"kindness, courtesy",
+"meaning-of-inaayat"
+],
+[
+"'inaayaat",
+"favours, kindness",
+"meaning-of-inaayaat"
+]
+]
+},
+"akbar": {
+"w": "Akbar",
+"n": 31,
+"r": [
+[
+"akbar",
+"great, greater, greatest, very great",
+"meaning-of-akbar"
+],
+[
+"'akbar",
+"at once",
+"meaning-of-ek-baar"
+]
+]
+},
+"surat": {
+"w": "Soorat",
+"n": 31,
+"r": [
+[
+"suurat",
+"face, countenance, form, figure, appearance",
+"meaning-of-suurat-1"
+],
+[
+"suurat",
+"chapters of the Holy Qur'an, each consisting of verses or ayaat (آیات)",
+"meaning-of-suurat"
+],
+[
+"sur'at",
+"speed, haste, rapidity",
+"meaning-of-surat-1"
+],
+[
+"surat",
+"sexual intercourse, intercourse, coition, enjoyment",
+"meaning-of-surat"
+],
+[
+"suraat",
+"a long sword",
+"meaning-of-suraat"
+]
+]
+},
+"piya": {
+"w": "Piya",
+"n": 31,
+"r": [
+[
+"piyaa",
+"drink",
+"meaning-of-piyaa"
+]
+]
+},
+"mohabat": {
+"w": "Mohabbat",
+"n": 31,
+"r": [
+[
+"mohabbat",
+"love, dearness",
+"meaning-of-mohabbat"
+]
+]
+},
+"dekha": {
+"w": "Dekha",
+"n": 30,
+"r": [
+[
+"dekhaa",
+"saw",
+"meaning-of-dekhaa"
+]
+]
+},
+"sare": {
+"w": "Saare",
+"n": 30,
+"r": [
+[
+"saare",
+"all, entire, total, whole",
+"meaning-of-saare"
+]
+]
+},
+"jati": {
+"w": "Jaati",
+"n": 30,
+"r": [
+[
+"jaati",
+"caste, race, community",
+"meaning-of-jaatii"
+],
+[
+"jatii",
+"= यति",
+"meaning-of-jatii-1"
+],
+[
+"jaTii",
+"the wavy-leafed fig tree, Ficus venosa",
+"meaning-of-jatii"
+],
+[
+"jaTTii",
+"female of Jat tribe, Jat's wife",
+"meaning-of-jattii"
+]
+]
+},
+"siva": {
+"w": "Siwa",
+"n": 30,
+"r": [
+[
+"sivaa",
+"besides, except, save",
+"meaning-of-sivaa"
+],
+[
+"siva",
+"ہندوانی دیوتا، شوشنکر، تولید و تناسل اور فنا سے متعلق، بعض کے نزدیک مہادیو، بعض عقیدے میں ہندوانی تثلیت میں شامل۔ [س: لفظاً با بر کت].",
+"meaning-of-siva"
+]
+]
+},
+"bakhsh": {
+"w": "Bakhsh",
+"n": 30,
+"r": [
+[
+"baKHsh",
+"share, lot, allotment, part, portion",
+"meaning-of-bakhsh"
+]
+]
+},
+"bait": {
+"w": "Bait",
+"n": 30,
+"r": [
+[
+"bait",
+"a couplet or verse in poetry, distich",
+"meaning-of-bait-1"
+],
+[
+"bait",
+"chaara",
+"meaning-of-bait"
+]
+]
+},
+"rahun": {
+"w": "Rahuñ",
+"n": 29,
+"r": [
+[
+"rahnaa",
+"dwell, inhabit, be left, last, exist,",
+"meaning-of-rahnaa"
+],
+[
+"raahnaa",
+"to chip and roughen a millstone with small pick or chisel",
+"meaning-of-raahnaa"
+]
+],
+"b": "rahna"
+},
+"saman": {
+"w": "Samaañ",
+"n": 29,
+"r": [
+[
+"samaan",
+"equal, identical, alike",
+"meaning-of-samaan"
+],
+[
+"samaan",
+"time, occasion",
+"meaning-of-samaan-1"
+],
+[
+"saamaan",
+"requisites, necessaries, materials, appliances",
+"meaning-of-saamaan"
+],
+[
+"saman",
+"price, importance, value, estimated worth, cost",
+"meaning-of-saman"
+],
+[
+"saman",
+"Jasmine",
+"meaning-of-saman-1"
+],
+[
+"sammaan",
+"quality, resemblance, equal, honorable",
+"meaning-of-sammaan"
+]
+]
+},
+"zar": {
+"w": "Zaar",
+"n": 29,
+"r": [
+[
+"zaar",
+"afflicted, aggrieved, wounded",
+"meaning-of-zaar"
+],
+[
+"zar",
+"gold",
+"meaning-of-zar-1"
+],
+[
+"zar'",
+"udder of a goat, cow etc",
+"meaning-of-zar"
+],
+[
+"zar'",
+"sown field, sowing, tilling",
+"meaning-of-zar-2"
+],
+[
+"zaarr",
+"damaging, injurious, noxious, harmful",
+"meaning-of-zaarr"
+],
+[
+"zarr",
+"injuring, hurting, harming",
+"meaning-of-zarr"
+]
+]
+},
+"hava": {
+"w": "Hawa",
+"n": 29,
+"r": [
+[
+"havaa",
+"atmosphere",
+"meaning-of-havaa"
+],
+[
+"havvaa",
+"bugaboo, hobgoblin, bugbear, ogre",
+"meaning-of-havvaa"
+],
+[
+"havvaa",
+"(Literal) reddish black, dark lipped",
+"meaning-of-havvaa-1"
+],
+[
+"haavaa",
+"maalik",
+"meaning-of-have"
+]
+]
+},
+"akhtar": {
+"w": "Akhtar",
+"n": 29,
+"r": [
+[
+"aKHtar",
+"star",
+"meaning-of-akhtar"
+]
+]
+},
+"hogi": {
+"w": "Hogi",
+"n": 29,
+"r": []
+},
+"ghari": {
+"w": "Ghari",
+"n": 29,
+"r": [
+[
+"Gaarii",
+"",
+"meaning-of-gharri"
+],
+[
+"gha.Dii",
+"an interval of twenty-four minutes, time, hour, moment",
+"meaning-of-ghadii"
+]
+]
+},
+"dastgir": {
+"w": "Dast-Geer",
+"n": 29,
+"r": [
+[
+"dast-giir",
+"helper, one who helps, prisoner, prison arresting",
+"meaning-of-dast-giir"
+]
+]
+},
+"vasita": {
+"w": "Waasita",
+"n": 29,
+"r": []
+},
+"baghdad": {
+"w": "Baghdaad",
+"n": 28,
+"r": [
+[
+"baGdaad",
+"capital of Iraq, a famous old city in Iraq, Bagdad",
+"meaning-of-bagdaad"
+]
+]
+},
+"age": {
+"w": "Aage",
+"n": 28,
+"r": [
+[
+"aage",
+"ahead, before, onward, infront",
+"meaning-of-aage"
+],
+[
+"age",
+"front",
+"meaning-of-age-1"
+],
+[
+"age",
+"za'iif",
+"meaning-of-age"
+]
+]
+},
+"barh": {
+"w": "Barh",
+"n": 28,
+"r": [
+[
+"ba.Dh",
+"increase",
+"meaning-of-badh-1"
+],
+[
+"baa.Dh",
+"edge of a weapon",
+"meaning-of-baadh-1"
+]
+]
+},
+"kehna": {
+"w": "Kehna",
+"n": 28,
+"r": []
+},
+"karta": {
+"w": "Karta",
+"n": 27,
+"r": [
+[
+"kartaa",
+"doer, agent, author",
+"meaning-of-kartaa"
+]
+]
+},
+"bhala": {
+"w": "Bhala",
+"n": 27,
+"r": [
+[
+"bhalaa",
+"Good",
+"meaning-of-bhalaa"
+],
+[
+"bhallaa",
+"lance, spear, Well",
+"meaning-of-bhaalaa"
+]
+]
+},
+"ul": {
+"w": "ul",
+"n": 27,
+"r": [
+[
+"ulna",
+"zand",
+"meaning-of-ulna"
+]
+],
+"b": "ulna"
+},
+"suna": {
+"w": "Suna",
+"n": 27,
+"r": [
+[
+"sunnaa",
+"hear, listen",
+"meaning-of-sunaa"
+],
+[
+"suunaa",
+"deserted",
+"meaning-of-suunaa"
+],
+[
+"sun.naa",
+"(of God) hear and grant (a prayer)",
+"meaning-of-sunnaa"
+],
+[
+"sunna",
+"سُنۃ، سُنّتِ رسول اللہؐ قرآن کے ساتھ اسلامی شریعت کا ماخذ [ع].",
+"meaning-of-sunna"
+]
+]
+},
+"kuran": {
+"w": "Quraañ",
+"n": 27,
+"r": [
+[
+"qur.aan",
+"the sacred book of Islam, the great, the noble book",
+"meaning-of-quraan-1"
+],
+[
+"quran",
+"کا ایک انگریزی املا۔.",
+"meaning-of-quran"
+],
+[
+"kuraan",
+"Holy Quran",
+"meaning-of-kuraan"
+]
+]
+},
+"achcha": {
+"w": "Achchha",
+"n": 27,
+"r": [
+[
+"achchhaa",
+"good, all right, ok",
+"meaning-of-achchhaa"
+]
+]
+},
+"ao": {
+"w": "Aao",
+"n": 27,
+"r": [
+[
+"aa.o",
+"come",
+"meaning-of-aao"
+]
+]
+},
+"la": {
+"w": "Laa",
+"n": 26,
+"r": [
+[
+"la",
+"کیمیا: علامت : عنصر lanthanum۔.",
+"meaning-of-la"
+]
+]
+},
+"bahut": {
+"w": "Bahut",
+"n": 26,
+"r": [
+[
+"bahut",
+"enough, much, many, excessive, abundant, plentiful, too much, in or to a great degree, copious, very, very much, excessively, exceedingly",
+"meaning-of-bahut"
+],
+[
+"baahuut",
+"it is enough or more than needed",
+"meaning-of-bahut-hai"
+]
+]
+},
+"chamak": {
+"w": "Chamak",
+"n": 26,
+"r": [
+[
+"chamak",
+"Bright, Glitter, Flash, Shine",
+"meaning-of-chamak"
+],
+[
+"chhammak",
+"a deep well",
+"meaning-of-chaamaq"
+]
+]
+},
+"kehte": {
+"w": "Kehte",
+"n": 26,
+"r": []
+},
+"khushi": {
+"w": "Khushi",
+"n": 26,
+"r": [
+[
+"KHushii",
+"happiness, delight, pleasure, mirth, joy, rejoicings, cheerfulness, gladness, gaiety",
+"meaning-of-khushii"
+]
+]
+},
+"char": {
+"w": "Chaar",
+"n": 26,
+"r": [
+[
+"chaar",
+"four, a few, a small number",
+"meaning-of-chaar"
+],
+[
+"char",
+"creak of bedstead or door",
+"meaning-of-char"
+],
+[
+"chhar",
+"acid",
+"meaning-of-chhaar"
+],
+[
+"charr",
+"کا متبادل.",
+"meaning-of-charr"
+],
+[
+"char",
+"",
+"meaning-of-char-1"
+]
+]
+},
+"paya": {
+"w": "Paaya",
+"n": 26,
+"r": [
+[
+"paaya",
+"foot, rank, the stand of a table, foundation, rounds of ladder, ladder poles",
+"meaning-of-paaya"
+],
+[
+"paayaa",
+"a bedpost",
+"meaning-of-paayaa"
+],
+[
+"payya",
+"end, conclusion",
+"meaning-of-paayaan-1"
+]
+]
+},
+"ashab": {
+"w": "Ashaab",
+"n": 26,
+"r": [
+[
+"ash.hab",
+"ash-coloured horse, grey, ash-coloured, of a black and white colour",
+"meaning-of-ashhab"
+],
+[
+"as.haab",
+"gentlemen, men",
+"meaning-of-ashaab"
+],
+[
+"as.hab",
+"whitish-red",
+"meaning-of-ashab"
+],
+[
+"aa'shaab",
+"green grasses",
+"meaning-of-aashaab"
+],
+[
+"ash'ab",
+"बहुत बोलना,  जंगल में फिरना।",
+"meaning-of-ishaab"
+]
+]
+},
+"jaega": {
+"w": "Jaaega",
+"n": 26,
+"r": [
+[
+"jaanaa",
+"be deprived of (a thing or person), be stolen, be lost, be wasted, be ruined, go, pass, reach, set out, depart, pass away, know, understand, trust, believe",
+"meaning-of-jaanaa"
+],
+[
+"jaan.naa",
+"know, be aware of, be conscious of",
+"meaning-of-jaannaa"
+],
+[
+"jannaa",
+"to give birth (to), to bring forth, produce; to give birth to; to cast young; to generate, beget, breed",
+"meaning-of-jannaa-1"
+]
+],
+"b": "jaana"
+},
+"bigri": {
+"w": "Bigri",
+"n": 26,
+"r": []
+},
+"mili": {
+"w": "Mili",
+"n": 26,
+"r": [
+[
+"milii",
+"met",
+"meaning-of-milii"
+],
+[
+"millii",
+"national, of or pertaining to a community, related to community",
+"meaning-of-millii"
+]
+]
+},
+"nasir": {
+"w": "Naseer",
+"n": 26,
+"r": [
+[
+"nasiir",
+"defender, assistant, ally, helper",
+"meaning-of-nasiir"
+],
+[
+"naasir",
+"helper, ally, defender, supporter, assistant",
+"meaning-of-naasir"
+],
+[
+"naasir",
+"prose writer",
+"meaning-of-naasir-1"
+]
+]
+},
+"bimar": {
+"w": "Beemaar",
+"n": 25,
+"r": [
+[
+"biimaar",
+"sick, ill, unwell, indisposed, ailing, patient",
+"meaning-of-biimaar"
+],
+[
+"bimaar",
+"प्राणभय, जान को ख़तरा",
+"meaning-of-biimaar-e-jaan"
+]
+]
+},
+"ana": {
+"w": "Aana",
+"n": 25,
+"r": [
+[
+"aana",
+"anna, the sixteenth part of an old rupee, a former coin equivalent to one-sixteeenth of a rupee one-sixteenth share (in something)",
+"meaning-of-aana-1"
+],
+[
+"aanaa",
+"(of a mental or physical state) occur, (of a natural phenomenon, time, etc.) happen",
+"meaning-of-aanaa"
+],
+[
+"'aana",
+"pubes, groin",
+"meaning-of-aana"
+],
+[
+"aa.nnaa",
+"to come",
+"meaning-of-aannaa"
+],
+[
+"anaa",
+"I, me",
+"meaning-of-anaa-1"
+],
+[
+"'anaa",
+"affliction, grief, fatigue, distress, trouble",
+"meaning-of-anaa"
+],
+[
+"annaa",
+"wet nurse, a woman employed to suckle another's child",
+"meaning-of-annaa"
+],
+[
+"ana",
+"(بطور جمع )کسی شخص کی بابت ادبی روایات، مُطائبات۔.",
+"meaning-of-ana"
+]
+]
+},
+"usman": {
+"w": "’Usmaan",
+"n": 25,
+"r": [
+[
+"'usmaan",
+"the third Caliph of Islam",
+"meaning-of-usmaan"
+]
+]
+},
+"mangta": {
+"w": "Mangta",
+"n": 25,
+"r": [
+[
+"ma.ngtaa",
+"beggar, borrower",
+"meaning-of-mangtaa"
+],
+[
+"maa.ngtaa",
+"beggar",
+"meaning-of-maangtaa"
+]
+]
+},
+"sham": {
+"w": "Shaam",
+"n": 25,
+"r": [
+[
+"shaam",
+"an appellation of Hindu god Krishna, evening, iron head or ring of wooden pestle, metallic tip of a walking stick or umbrella, etc. Syria",
+"meaning-of-shaam"
+],
+[
+"sham'",
+"wax candle, candle, lamp",
+"meaning-of-sham-1"
+],
+[
+"sham",
+"bannaa",
+"meaning-of-sham"
+]
+]
+},
+"abul": {
+"w": "Abul",
+"n": 25,
+"r": []
+},
+"nuri": {
+"w": "Noori",
+"n": 25,
+"r": [
+[
+"nuurii",
+"composed of light",
+"meaning-of-nuurii"
+]
+]
+},
+"sunat": {
+"w": "Sunnat",
+"n": 25,
+"r": [
+[
+"sunnat",
+"circumcision",
+"meaning-of-sunnat"
+],
+[
+"sunnat",
+"",
+"meaning-of-sunnat"
+]
+]
+},
+"baithe": {
+"w": "Baithe",
+"n": 25,
+"r": [
+[
+"baiThe",
+"sat",
+"meaning-of-baithe"
+]
+]
+},
+"sidik": {
+"w": "Siddiq",
+"n": 25,
+"r": [
+[
+"siddiiq",
+"ever truthful, true, sincere",
+"meaning-of-siddiiq"
+]
+]
+},
+"sahi": {
+"w": "Sahi",
+"n": 24,
+"r": [
+[
+"sahii",
+"let it be, very well, often added to participle",
+"meaning-of-sahii"
+],
+[
+"sahii",
+"correct, right, sound, perfect, accurate, exact, true, pure",
+"meaning-of-sahii-1"
+],
+[
+"saahii",
+"the one who converted to other religion",
+"meaning-of-saahii-1"
+],
+[
+"saahii",
+"correct, right, sound, perfect, accurate, exact, true, pure",
+"meaning-of-sahiih"
+]
+]
+},
+"ajab": {
+"w": "Ajab",
+"n": 24,
+"r": [
+[
+"'ajab",
+"surprise, amazement",
+"meaning-of-ajab"
+],
+[
+"aa'jab",
+"more or most queer, most odd  most unusual, most wondrous",
+"meaning-of-aajab"
+],
+[
+"aa'jaab",
+"To be proud, to be surprised, wonderful",
+"meaning-of-aajaab"
+]
+]
+},
+"shor": {
+"w": "Shor",
+"n": 24,
+"r": [
+[
+"shor",
+"noise, clamor, outcry, tumult, cry, uproar,",
+"meaning-of-shor"
+]
+]
+},
+"akhir": {
+"w": "Aakhir",
+"n": 24,
+"r": [
+[
+"aaKHir",
+"in the end, at last, after all, ultimately, eventually, once for all, finally",
+"meaning-of-aakhir"
+],
+[
+"aaKHiir",
+"end, completion, conclusion",
+"meaning-of-aakhiir"
+],
+[
+"aKHiir",
+"at last, lastly, consequently",
+"meaning-of-akhiir"
+]
+]
+},
+"khun": {
+"w": "Khoon",
+"n": 24,
+"r": [
+[
+"KHuu.n",
+"blood",
+"meaning-of-khuun"
+],
+[
+"KHuun",
+"killing, slaughter, murder",
+"meaning-of-khuun-1"
+],
+[
+"KHun",
+"dish, strangulation",
+"meaning-of-khun"
+]
+]
+},
+"baten": {
+"w": "Baateñ",
+"n": 24,
+"r": [
+[
+"baate.n",
+"Affair, Gossip, Matter, News",
+"meaning-of-baaten"
+],
+[
+"batten",
+"خوش حال ہونا",
+"meaning-of-batten"
+]
+]
+},
+"javab": {
+"w": "Jawaab",
+"n": 24,
+"r": [
+[
+"javaab",
+"answer, reply, response",
+"meaning-of-javaab"
+]
+]
+},
+"donon": {
+"w": "Donoñ",
+"n": 24,
+"r": [
+[
+"donon",
+"both, both of, the two, both of them, the two of, the twain",
+"meaning-of-donon"
+]
+]
+},
+"karti": {
+"w": "Karti",
+"n": 24,
+"r": [
+[
+"kartii",
+"do",
+"meaning-of-kartii"
+],
+[
+"qartii",
+"एक प्रकार का कपड़ा जो काले और हरे रंग का होता है।",
+"meaning-of-qartii"
+],
+[
+"kaartii",
+"a Hindu calendar month that typically overlaps October and November",
+"meaning-of-kaartik"
+]
+]
+},
+"bacha": {
+"w": "Bacha",
+"n": 24,
+"r": [
+[
+"bachaa",
+"escape, security, protection, rescue, avoid, remain",
+"meaning-of-bachaa"
+],
+[
+"bachhaa",
+"calf, young of any animal",
+"meaning-of-baachhaa"
+],
+[
+"baachaa",
+"speech",
+"meaning-of-baachaa"
+]
+]
+},
+"kadir": {
+"w": "Qaadir",
+"n": 23,
+"r": [
+[
+"qaadir",
+"Potent, powerful, mighty, able, competent, having legal power, capable, skilful",
+"meaning-of-qaadir"
+],
+[
+"kadir",
+"powerful, almighty",
+"meaning-of-qadiir"
+]
+]
+},
+"deta": {
+"w": "Deta",
+"n": 23,
+"r": [
+[
+"detaa",
+"giving, to give",
+"meaning-of-detaa"
+]
+]
+},
+"sari": {
+"w": "Saari",
+"n": 23,
+"r": [
+[
+"sarii'",
+"quick, fast, making haste, swift",
+"meaning-of-sarii"
+],
+[
+"sarii'",
+"جسم کے گرد لپیٹا جانے والا سوتی یا ریشمی زنانہ ہند وستانی لباس ، ساڑی ۔ [ہند].",
+"meaning-of-sari"
+],
+[
+"saa.Dii",
+"sareeh, a garment consisting of a length of cotton or silk elaborately draped around the body, traditionally worn by women from South Asia",
+"meaning-of-saadii-2"
+],
+[
+"sa.Dii",
+"rotten",
+"meaning-of-sadii-1"
+]
+]
+},
+"did": {
+"w": "Deed",
+"n": 23,
+"r": [
+[
+"deed",
+"hiba-naama",
+"meaning-of-deed"
+],
+[
+"diid",
+"sight, seeing,",
+"meaning-of-diid"
+],
+[
+"did",
+"کا ماضی.",
+"meaning-of-did"
+]
+]
+},
+"tarah": {
+"w": "Tarah",
+"n": 23,
+"r": [
+[
+"tarah",
+"antonym of 'farah', sorrow, anguish, trouble, pain, sadness",
+"meaning-of-tarah"
+],
+[
+"tarah",
+"",
+"meaning-of-tarh"
+],
+[
+"tarraah",
+"architect, painter",
+"meaning-of-tarraah"
+]
+]
+},
+"mithe": {
+"w": "Meethe",
+"n": 23,
+"r": [
+[
+"miiThe",
+"sweet and sweets, sweet dish, very kind, tolerant",
+"meaning-of-miithe"
+]
+]
+},
+"uthe": {
+"w": "Uthe",
+"n": 23,
+"r": [
+[
+"uThaa",
+"pick, lift",
+"meaning-of-uthaa"
+],
+[
+"uuThaa",
+"awake",
+"meaning-of-uthaa-denaa"
+]
+],
+"b": "utha"
+},
+"karo": {
+"w": "Karo",
+"n": 23,
+"r": [
+[
+"karnaa",
+"be shy, feel ashamed, become notched or jagged (of edge), decay, crumble, wear out",
+"meaning-of-karnaa"
+],
+[
+"qarnaa",
+"a musical horn,the large brass trumpet which sounds the bass, horn, bugle",
+"meaning-of-qarnaa"
+]
+],
+"b": "karna"
+},
+"kalb": {
+"w": "Qalb",
+"n": 23,
+"r": [
+[
+"qalb",
+"the heart",
+"meaning-of-qalb"
+],
+[
+"kalb",
+"dog, hound",
+"meaning-of-kalb"
+]
+]
+},
+"asman": {
+"w": "Aasmaañ",
+"n": 22,
+"r": [
+[
+"aasmaan",
+"sky, mass of clouds,  celestial order, firmament",
+"meaning-of-aasmaan"
+],
+[
+"aasmaa.n",
+"",
+"meaning-of-aasmaan"
+],
+[
+"asmaan",
+"",
+"meaning-of-aasmaan"
+],
+[
+"asmaan",
+"prices",
+"meaning-of-asmaan"
+],
+[
+"asman",
+"बहुत मोटा, बहुत चर्बीला।",
+"meaning-of-asman"
+]
+]
+},
+"adat": {
+"w": "’Aadat",
+"n": 22,
+"r": [
+[
+"'aadat",
+"habit, treatment, disposition",
+"meaning-of-aadat"
+],
+[
+"'aadaat",
+"habits",
+"meaning-of-aadaat"
+],
+[
+"aadaat",
+"‘आदत’ का बहु. हथियार",
+"meaning-of-aadaat-1"
+],
+[
+"adaat",
+"articles, letters, alphabet",
+"meaning-of-adaat"
+]
+]
+},
+"nigah": {
+"w": "Nigaah",
+"n": 22,
+"r": [
+[
+"nigaah",
+"sight, glance, look, view, observation, attention, custody, favour, aspect, care, custody, surveillance, vigilance, watching, observation, attention",
+"meaning-of-nigaah"
+],
+[
+"nigah",
+"look, glance, seeing, sight, watch",
+"meaning-of-nigah"
+],
+[
+"niigaah",
+"look at, view, inspect, observe",
+"meaning-of-nigaah-karnaa"
+]
+]
+},
+"sara": {
+"w": "Saara",
+"n": 22,
+"r": [
+[
+"saara",
+"a kind of sheet, cover, bribery",
+"meaning-of-saara"
+],
+[
+"saaraa",
+"all, entire, total, whole",
+"meaning-of-saaraa"
+],
+[
+"sara",
+"pure, real",
+"meaning-of-sara"
+],
+[
+"saraa",
+"an inn, temporary lodging for traveller, earth",
+"meaning-of-saraa"
+],
+[
+"saa.Da",
+"beginning, end, extremity, point",
+"meaning-of-sire"
+],
+[
+"sa.Daa",
+"low, base, worthless",
+"meaning-of-sadaa-8"
+]
+]
+},
+"sabhi": {
+"w": "Sabhi",
+"n": 22,
+"r": [
+[
+"sabhii",
+"all, all and sundry",
+"meaning-of-sabhii"
+]
+]
+},
+"baki": {
+"w": "Baaqi",
+"n": 22,
+"r": [
+[
+"baaqii",
+"leftover, remnants, remains, scraps, remaining, stayed, remained",
+"meaning-of-baaqii"
+],
+[
+"baakii",
+"weeping",
+"meaning-of-baakii"
+],
+[
+"baqii'",
+"place with many trees",
+"meaning-of-baqii"
+],
+[
+"bakkii",
+"a babbler",
+"meaning-of-bakkii"
+]
+]
+},
+"khali": {
+"w": "Khaali",
+"n": 22,
+"r": [
+[
+"KHaalii",
+"desolate, deserted, uninhabited, unoccupied, clear (sky, etc.), destitute of, poor, deprived of, empty,  unfilled, vacant, void, blank, devoid of, hollow, inoperative, idle, mere, only",
+"meaning-of-khaalii"
+],
+[
+"khalii'",
+"debauched, an immoral person, dissipated",
+"meaning-of-khalii-1"
+],
+[
+"KHalii",
+"the area who have many drains, lower place",
+"meaning-of-khaala-1"
+]
+]
+},
+"didar": {
+"w": "Deedaar",
+"n": 22,
+"r": [
+[
+"diidaar",
+"sight, view, meeting with beloved, interview or meeting (with beloved)",
+"meaning-of-diidaar"
+]
+]
+},
+"gali": {
+"w": "Gali",
+"n": 22,
+"r": [
+[
+"galii",
+"narrow street, lane, alley, alleyway,",
+"meaning-of-galii"
+],
+[
+"gaalii",
+"abuse, swear word, abusive word or expression",
+"meaning-of-gaalii"
+]
+]
+},
+"ate": {
+"w": "Aate",
+"n": 22,
+"r": [
+[
+"aate",
+"coming",
+"meaning-of-aate"
+],
+[
+"aaTe",
+"ground wheat, flour",
+"meaning-of-aate-1"
+]
+]
+},
+"badal": {
+"w": "Badal",
+"n": 22,
+"r": [
+[
+"badal",
+"change, alteration, transformation,barter, exchange, repayment, quid pro quo, substitute, stand-in, value, price, alter",
+"meaning-of-badal"
+],
+[
+"baadal",
+"cloud",
+"meaning-of-baadal"
+],
+[
+"baDaal",
+"दोहे के बीसवें भेद का नाम जिसमें ३ अक्षर गुरु और ४२ अक्षर लघु होते हैं।",
+"meaning-of-bidaal"
+]
+]
+},
+"su": {
+"w": "Soo",
+"n": 22,
+"r": [
+[
+"suu",
+"evilness, badness evil, wickedness, mischief, faultiness",
+"meaning-of-suu-1"
+],
+[
+"suu",
+"side, direction",
+"meaning-of-suu"
+],
+[
+"su",
+"used as a prefix to show good qualities of a noun",
+"meaning-of-su"
+]
+]
+},
+"chalen": {
+"w": "Chaleñ",
+"n": 22,
+"r": [
+[
+"chaale.n",
+"accelerate, activities, walks, tricks",
+"meaning-of-chaalen"
+]
+]
+},
+"bhikari": {
+"w": "Bhikaari",
+"n": 22,
+"r": [
+[
+"bhikaarii",
+"a beggar, a mendicant, bhishti, a water carrier",
+"meaning-of-bhikaarii"
+],
+[
+"bhiikaarii",
+"beggar",
+"meaning-of-bhiikaarii"
+]
+]
+},
+"hota": {
+"w": "Hota",
+"n": 22,
+"r": [
+[
+"hotaa",
+"being, becoming, happening (used as conditional, e.g. اگر ایسا ہوتا had it happened)",
+"meaning-of-hotaa-1"
+],
+[
+"hoTaa",
+"be, become, occur, happen",
+"meaning-of-hote"
+]
+]
+},
+"hamesha": {
+"w": "Hamesha",
+"n": 21,
+"r": [
+[
+"hameshaa",
+"ever, at all times, all the time, perpetually, in perpetuity",
+"meaning-of-hamesha"
+]
+]
+},
+"huve": {
+"w": "Huwe",
+"n": 21,
+"r": []
+},
+"unke": {
+"w": "Unke",
+"n": 21,
+"r": []
+},
+"bu": {
+"w": "Boo",
+"n": 21,
+"r": [
+[
+"boo",
+"uff",
+"meaning-of-boo"
+],
+[
+"buu",
+"smell, odour, scent, stink, scented",
+"meaning-of-buu"
+]
+]
+},
+"gir": {
+"w": "Gir",
+"n": 21,
+"r": [
+[
+"giir",
+"fell off",
+"meaning-of-gir-jaanaa"
+]
+]
+},
+"dava": {
+"w": "Dawa",
+"n": 21,
+"r": [
+[
+"davaa",
+"medicine, drug",
+"meaning-of-davaa"
+],
+[
+"daava",
+"flat ladle",
+"meaning-of-davvaa"
+],
+[
+"davaa.",
+"",
+"meaning-of-daavaa-2"
+],
+[
+"daa'vaa",
+"",
+"meaning-of-daavaa-2"
+],
+[
+"daa'vaa",
+"suit, claim, assertion, lawsuit, plaint, demand, enunciation, contention, charge, accusation, a right or claim to the ownership of something or to a rank or throne, challenge",
+"meaning-of-daavaa-2"
+],
+[
+"Daavaa",
+"left (hand or side)",
+"meaning-of-daavaa-1"
+],
+[
+"daavaa",
+"husband of one's wet nurse",
+"meaning-of-daavaa"
+]
+]
+},
+"phirte": {
+"w": "Phirte",
+"n": 21,
+"r": [
+[
+"phirte",
+"return, wander",
+"meaning-of-phirte"
+]
+]
+},
+"nikal": {
+"w": "Nikal",
+"n": 21,
+"r": [
+[
+"nikal",
+"appear, emerge, rise (Sun)",
+"meaning-of-nikal"
+],
+[
+"nikaal",
+"contrivance",
+"meaning-of-nikaal"
+]
+]
+},
+"bashar": {
+"w": "Bashar",
+"n": 21,
+"r": [
+[
+"bashar",
+"man, human race, humankind, mortal, human being, Homo sapiens",
+"meaning-of-bashar"
+]
+]
+},
+"rasululah": {
+"w": "Rasoolullah",
+"n": 21,
+"r": [
+[
+"rasuulullaah",
+"the prophet of Allah, the messenger, the person sent by God for the improvement of the all people, Allah's Messenger",
+"meaning-of-rasuulullaah"
+]
+]
+},
+"miladunabi": {
+"w": "Meeladunnabi",
+"n": 21,
+"r": [
+[
+"miilaadunnabii",
+"celebration of the birth anniversary of Prophet Muhammad",
+"meaning-of-miilaadunnabii"
+]
+]
+},
+"chahe": {
+"w": "Chaahe",
+"n": 20,
+"r": [
+[
+"chaahe",
+"either, or",
+"meaning-of-chaahe"
+]
+]
+},
+"tan": {
+"w": "Tan",
+"n": 20,
+"r": [
+[
+"tan",
+"body, person",
+"meaning-of-tan"
+],
+[
+"taan",
+"Aria, tune, note",
+"meaning-of-taan"
+],
+[
+"taa'n",
+"blame, reproach, taunt, gibe, reproach, scoff, sneer",
+"meaning-of-taan-1"
+],
+[
+"ta'aan",
+"Striking with a spear.",
+"meaning-of-taaan"
+]
+]
+},
+"zer": {
+"w": "Zer",
+"n": 20,
+"r": [
+[
+"zer",
+"under, below, inferior, diacritical mark",
+"meaning-of-zer"
+]
+]
+},
+"chain": {
+"w": "Chain",
+"n": 20,
+"r": [
+[
+"chain",
+"comfort, ease, relief, rest, repose, quiet, calm, peace, tranquillity",
+"meaning-of-chain"
+],
+[
+"chain",
+"baa.ndhnaa",
+"meaning-of-chain-1"
+]
+]
+},
+"mita": {
+"w": "Mita",
+"n": 20,
+"r": [
+[
+"miitaa",
+"friend, companion, mate, compeer, comrade, two persons with the same name",
+"meaning-of-miitaa"
+]
+]
+},
+"ru": {
+"w": "Roo",
+"n": 20,
+"r": [
+[
+"roo",
+"بول چال: آسٹر کانگرو (اختصار) ۔.",
+"meaning-of-roo"
+],
+[
+"ruu",
+"cause, basis, reason",
+"meaning-of-ruu"
+],
+[
+"ru",
+"کیمیا: قدرتی عنصر روتھینیم ruthenium کی علامت۔.",
+"meaning-of-ru"
+]
+]
+},
+"idhar": {
+"w": "Idhar",
+"n": 20,
+"r": [
+[
+"idhar",
+"here, near by, near by, in first row, near, close",
+"meaning-of-idhar"
+]
+]
+},
+"unki": {
+"w": "Unki",
+"n": 20,
+"r": []
+},
+"rahen": {
+"w": "Raheñ",
+"n": 20,
+"r": [
+[
+"raahe.n",
+"roads, paths, ways",
+"meaning-of-raahen"
+]
+]
+},
+"para": {
+"w": "Para",
+"n": 20,
+"r": [
+[
+"paraa",
+"herd, rank, file, company, body of troops",
+"meaning-of-paraa"
+],
+[
+"paara",
+"portion, bit, piece, slip, scrap",
+"meaning-of-paara"
+],
+[
+"parra",
+"line of infantry or cavalry",
+"meaning-of-parra"
+],
+[
+"parraa",
+"wall made with neatly piled up stones",
+"meaning-of-paaraa"
+],
+[
+"para",
+"کیمیا: (عموماً ترچھے حروف میں) بینزین حلقے میں کاربن کے متضاد ایٹموں سے متعلق۔:",
+"meaning-of-para"
+],
+[
+"pa.Daa",
+"rested, stayed, had",
+"meaning-of-padaa-1"
+],
+[
+"paa.Da",
+"= पीला",
+"meaning-of-piaraa"
+],
+[
+"paa.Daa",
+"a male buffalo calf",
+"meaning-of-paadaa-1"
+],
+[
+"par.Daa",
+"chhilkaa",
+"meaning-of-pare-1"
+]
+]
+},
+"mang": {
+"w": "Maang",
+"n": 20,
+"r": [
+[
+"maa.ngnaa",
+"to ask for, request, demand, beg, solicit, entreat, pray, crave",
+"meaning-of-maangnaa"
+]
+],
+"b": "maangna"
+},
+"ranj": {
+"w": "Ranj",
+"n": 20,
+"r": [
+[
+"ranj",
+"sorrow, grief, sadness, distress, pain, suffering, anguish",
+"meaning-of-ranj"
+]
+]
+},
+"rat": {
+"w": "Raat",
+"n": 20,
+"r": [
+[
+"raat",
+"darkness",
+"meaning-of-raat"
+],
+[
+"rat",
+"irksome repetition, iteration, harping, persistent demand or solicitation, importunity",
+"meaning-of-rat-2"
+]
+]
+},
+"zat": {
+"w": "Zaat",
+"n": 20,
+"r": [
+[
+"zaat",
+"(Hinduism) a hereditary social class among Hindus, stratified according to ritual purity, any group of things that have generic characteristics in common, any one of the four Hindu castes",
+"meaning-of-zaat"
+]
+]
+}
+}

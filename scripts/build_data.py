@@ -1,5 +1,5 @@
 import json,re
-from subjects import subjects, A, A_HASAN, A_MUSTAFA, A_ILYAS, A_OWAIS, A_NASEER, A_AKHTAR
+from subjects import subjects, themes, classify, A, A_HASAN, A_MUSTAFA, A_ILYAS, A_OWAIS, A_NASEER, A_AKHTAR
 def norm(w):
     w=w.lower()
     w=re.sub(r"[’'‘`\-]","",w).replace('ñ','n')
@@ -17,35 +17,22 @@ for c, src, sig, subs in (('hr', 'hasan_poems.json', 'hasan', A_HASAN), ('mr', '
                       title=h['first'].rstrip('!?, '), stanzas=h['stanzas'], sub=subs[h['src_i']]))
 # dictionary
 D=[];idx={}
-for line in open('dict.txt',encoding='utf-8'):
+# dict.txt is written by hand and wins; rekhta_dict.txt (made by rekhta_dict.py) adds a fifth field, the Rekhta page slug
+import os
+for line in [l for f in ('dict.txt','rekhta_dict.txt') if os.path.exists(f) for l in open(f,encoding='utf-8')]:
     line=line.strip()
     if not line: continue
-    h,v,o,m=line.split('|')
+    h,v,o,m,*r=line.split('|')
     e=dict(id=len(D),w=h.replace("'","’"),o=o,m=[x.strip() for x in m.split(';')])
+    if r and r[0]: e['r']=r[0]
     keys={norm(h)}|{norm(x) for x in v.split(',') if x}
     new=[k for k in keys if k not in idx]
     if not new: continue
     for k in new: idx[k]=e['id']
     D.append(e)
-# themes
-TH=[
- ('death-grave','Death & the grave','Maut, qabr, lahad: the poet on dying and the grave','maut mar mare marna marke mare qabr lahad gor turbat kafan ajal janaaza mayyat'),
- ('judgement-day','Day of Judgement','Hashr, mahshar, mizaan and the bridge of siraat','hashr mahshar qiyaamat mizaan siraat pul hisaab'),
- ('intercession','Intercession (shafa’at)','The Prophet ﷺ as intercessor for sinners','shafa’at shafaat shaafe shafee shaafa shaafa’'),
- ('madina','Madina and the Rauza','Taiba, the Rauza, the lanes and dust of Madina','madina madinah taiba taibah rauza raudha koocha'),
- ('longing','Longing and separation','Hijr, firaaq, distance from the beloved Prophet ﷺ','hijr firaaq hasrat tarap tarapte faryaad judaa door dooree yaad watan betaab'),
- ('beauty','Beauty of the Prophet ﷺ','His face, tresses, eyes, lips and blessed feet','rukh chehra gaisoo zulf aariz husn jamaal abru chashm dahan ay’riyaañ talwa talwe talwoñ mizhgaañ'),
- ('light','Light (noor)','Noor, the sun, the moon and radiance','noor anwaar nur ujaala chamak roshan sooraj qamar mahr khursheed hilaal tajal’li'),
- ('generosity','Generosity and mercy','Jood, karam, ataa: the giving court of the Prophet ﷺ','jood karam sakha ataa ’ataa rahmat bheek gada saa-il faiz sadqa sadqe kareem'),
- ('sins','Sins and forgiveness','The sinner, his faults, and hope for pardon','gunah gunaah gunahgaar isyaañ jurm mujrim khata khataa aasi aasiyo afw'),
- ('meraj','The Me’raj (Ascension)','The night journey, the Arsh, Sidra and La-makaañ','me’raj meraj sidra la-makaañ buraaq lamakaañ'),
- ('ghaus','Ghaus e Azam','Praise of Shaykh Abdul Qadir Jilani','ghaus jeelaan jeelaani baghdaad muhyiddeen'),
- ('hajj','Hajj and the Ka’ba','Pilgrims, the Ka’ba and the sacred sanctuary','hajj haaji haajiyo kaa’ba kaa’be zamzam ehraam tawaaf haram'),
- ('love','Love (ishq)','Ishq and devotion to the beloved Prophet ﷺ','ishq aashiq ’ishq mahboob habeeb mohabbat qurbaan nisaar fida'),
- ('paradise','Paradise','Khuld, jannat, firdaus, Kausar and Tooba','khuld jannat firdaus jinaañ kausar tooba'),
- ('maqta','The poet’s signature','Couplets where the poet names himself: Raza, Hasan, Noori, Attar, Ubaid, Naseer or Akhtar','raza'),
-]
-tw={t[0]:{norm(x) for x in t[3].split()} for t in TH}
+# themes: the ones with couplet keywords are also matched on each couplet
+TH,KW=themes()
+tw={k:{norm(x) for x in v} for k,v in KW.items()}
 shers=[];
 poems=[]
 for i,p in enumerate(P):
@@ -60,7 +47,9 @@ for i,p in enumerate(P):
         for t in tags: th_poem[t]=th_poem.get(t,0)+1
         sts.append(dict(l=s,t=tags))
     top=sorted(th_poem,key=lambda k:-th_poem[k])[:3]
-    poems.append(dict(id=pid,c=p['c'],v=p['vol'],n=p['n'],title=p['title'],page=p['page'],url=p.get('url'),th=[t for t in top if t!='maqta'],sub=p['sub'].split(),s=sts))
+    sub,ht=classify(pid,p['sub'])
+    # ht = themes tagged by hand on the whole kalaam; th = those plus the leading couplet themes, for the kalaam page
+    poems.append(dict(id=pid,c=p['c'],v=p['vol'],n=p['n'],title=p['title'],page=p['page'],url=p.get('url'),ht=ht,th=ht+[t for t in top if t!='maqta' and t not in ht],sub=sub,s=sts))
 NH='Text gathered from naat-hindi.com and set in this site’s Roman spelling. Reciters’ medleys and repeated refrains left out.'
 COLL=[dict(id='hb',name='Hadaiq-e-Bakhshish',short='Ala Hazrat',poet='Ala Hazrat Imam Ahmed Raza Khan',years='1856–1921',
   credit='Transliteration from Hadaa’iq e Bakhshish, transliterated and translated by Muhammad Afthab Cassim Qaadiri Razvi Noori, Imam Mustafa Raza Research Centre, Durban.'),
@@ -70,7 +59,7 @@ COLL=[dict(id='hb',name='Hadaiq-e-Bakhshish',short='Ala Hazrat',poet='Ala Hazrat
  dict(id='or',name='Kalaam-e-Ubaid',short='Owais Qadri',poet='Alhaj Muhammad Owais Raza Qadri (Ubaid Raza)',years='born 1970',credit=NH),
  dict(id='nn',name='Kalaam-e-Naseer',short='Pir Naseer',poet='Pir Syed Naseeruddin Naseer Gilani of Golra Sharif',years='1949–2009',credit=NH),
  dict(id='ak',name='Kalaam-e-Akhtar',short='Akhtar Raza',poet='Tajush Shariah Mufti Akhtar Raza Khan Azhari',years='1943–2018',credit=NH)]
-out=dict(collections=COLL,poems=poems,themes=[dict(id=a,name=b,desc=c) for a,b,c,_ in TH],dict=D,idx=idx,subjects=subjects())
+out=dict(collections=COLL,poems=poems,themes=TH,dict=D,idx=idx,subjects=subjects())
 json.dump(out,open('../public/data.json','w'),ensure_ascii=False,separators=(',',':'))
 from collections import Counter
 c=Counter(t for p in poems for s in p['s'] for t in s['t'])

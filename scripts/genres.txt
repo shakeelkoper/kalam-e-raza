@@ -1,0 +1,311 @@
+# The subject (genre) of each kalaam, as published sources label it. Read by subjects.py; a kalaam missing here
+# falls back to its hand tags. One line each: kalaam id | subjects | source page | what the source says.
+# Lines marked "inferred" had no source naming a genre and were judged from the text; check these first.
+# naat-hindi.com labels were read from its Blogger feeds (Other -> Nasheed, Dua -> Munajat).
+1-1|naat|https://www.naat-hindi.com/2020/12/waah-kya-jood-o-karam-hai-shah-e-bathaa.html|site labels: Naat
+1-2|manqabat|https://www.naat-hindi.com/2017/07/waah-kya-martaba-ae-gaus-hai-bala-tera.html|site labels: Manqabat
+1-3|manqabat|https://www.naat-hindi.com/2023/10/tu-hai-wo-ghaus-ki-har-ghaus-hai-shaida.html|site labels: Manqabat
+1-5|naat|https://www.naat-hindi.com/2019/05/ham-khaak-hain-aur-khaak-hi-maawa-hai.html|site labels: Naat
+1-6|naat|https://www.naat-hindi.com/2017/07/gam-ho-gae-beshumar-aaqa.html|site labels: Naat
+1-7|naat|https://www.naat-hindi.com/2017/07/muhammad-mazhare-kamil-hai-haq-ki-shan.html|site labels: Naat
+1-8|naat|https://www.naat-hindi.com/2017/09/lutf-unka-aam-ho-hi-jaega.html|site labels: Naat
+1-11|naat|https://www.naat-hindi.com/2019/05/shore-mahe-nau-sun-kar-tujh-tak-main.html|site labels: Naat
+1-12|naat|https://www.naat-hindi.com/2017/08/kharab-haal-kiya-dil-ko-pur-malal-kiya.html|site labels: Naat
+1-14|naat|https://www.naat-hindi.com/2017/10/nemate-bant-ta-jis-samt-woh-zeeshaan.html|site labels: Naat
+1-16|naat|https://www.naat-hindi.com/2017/08/fir-utha-walwalae-yaade-mughilane-arab.html|site labels: Naat
+1-19|naat|https://www.naat-hindi.com/2025/08/zahe-izzat-o-etila-e-muhammad.html|site labels: Naat
+1-26|naat|https://www.naat-hindi.com/2017/08/sar-ta-ba-qadam-hai-tane-sultane-zaman.html|site labels: Naat
+1-27|naat|https://www.naat-hindi.com/2017/08/hai-kalame-ilahi-me-shamso-duha-tere.html|site labels: Naat
+1-29|naat|https://www.naat-hindi.com/2021/05/aariz-e-shams-o-qamar-se-bhi-hain-anwar.html|site labels: Naat
+1-35|naat|https://www.naat-hindi.com/2023/11/ahl-e-sirat-rooh-e-ameen-ko-khabar-karen.html|site labels: Naat
+1-36|naat|https://www.naat-hindi.com/2017/08/wo-sue-lalazar-firte-hain.html|site labels: Naat
+1-37|naat|https://www.naat-hindi.com/2022/12/un-ki-mahak-ne-dil-ke-gunche-khila-diye.html|site labels: Naat
+1-38|naat|https://www.naat-hindi.com/2019/05/hai-labe-isa-se-jaan-bakhshi-nirali.html|site labels: Naat
+1-40|naat|https://www.naat-hindi.com/2019/01/wo-kamal-e-husne-huzoor-hai-ki-ghuman-e.html|site labels: Naat
+1-41|naat|https://www.naat-hindi.com/2018/10/rukh-din-hai-ya-mehre-sama-ye-bhi-nahin.html|site labels: Naat
+1-44|naat|https://www.naat-hindi.com/2019/02/zairo-paase-adab-rakhkho-hawas-jaane-do.html|site labels: Naat
+1-47|naat|https://www.naat-hindi.com/2020/08/yaad-mein-jis-ki-nahin-hosh-e-tan-o.html|site labels: Naat
+1-48|naat|https://www.naat-hindi.com/2023/05/hajiyo-aao-shahanshah-ka-rauza-dekho.html|site labels: Naat
+1-49|naat|https://www.naat-hindi.com/2017/09/pul-se-utaro-rah-guzar-ko-khabar-na-ho.html|site labels: Naat
+1-50|hamd munajat|https://www.naat-hindi.com/2020/01/ya-ilahi-har-jagah-teri-ata-ka-saath-ho.html|site labels: Dua, Hamd
+1-53|naat|https://www.naat-hindi.com/2019/02/sab-se-aula-wa-aala-hamara-nabi.html|site labels: Naat
+1-54|naat|https://www.naat-hindi.com/2025/11/dil-ko-un-se-khuda-juda-na-kare.html|site labels: Naat
+1-57|munajat|https://www.naat-hindi.com/2024/04/ya-ilahi-rahm-farma-mustafa-ke-waste.html|site labels: Dua
+1-58|naat|https://www.naat-hindi.com/2021/01/arsh-e-haq-hai-masnad-e-rifat.html|site labels: Naat
+1-60|naat|https://www.naat-hindi.com/2025/05/pesh-e-haq-muzda-shafaat-ka-sunate.html|site labels: Naat
+1-61|naat|https://www.naat-hindi.com/2018/09/chamak-tujh-se-pate-hain-sab-pane-wale.html|site labels: Naat
+1-62|naat|https://www.naat-hindi.com/2018/09/aankhen-ro-ro-ke-sujane-wale.html|site labels: Naat
+1-65|naat|https://www.naat-hindi.com/2024/08/kis-ke-jalwe-ki-jhalak-hai-ye-ujala-kya.html|site labels: Naat
+1-66|naat|https://www.naat-hindi.com/2018/08/sarvar-khun-ke-maliko-maula-kahun-tujhe.html|site labels: Naat
+1-67|naat|https://www.naat-hindi.com/2024/02/muzda-bad-aye-aasiyon-shafe-shah-e.html|site labels: Naat
+1-68|naat|https://www.naat-hindi.com/2026/06/arsh-ki-aql-dang-hai-charkh-mein-aasman.html|site labels: Naat
+1-69|naat|https://www.naat-hindi.com/2019/02/utha-do-parda-dikha-do-chehra-ki-noor-e.html|site labels: Naat
+1-75|naat|https://www.naat-hindi.com/2021/09/sunte-hain-ki-mahshar-mein-sirf-un-ki.html|site labels: Naat
+1-78|naat|https://www.naat-hindi.com/2017/08/shukre-khuda-ki-aaj-ghadi-us-safar-ki.html|site labels: Naat
+1-79|naat|https://www.naat-hindi.com/2017/08/bheeni-suhani-subh-mein-thandak-jigar.html|site labels: Naat
+1-80|naat|https://www.naat-hindi.com/2022/02/wo-sarwar-e-kishwar-e-risaalat-jo-arsh.html|site labels: Naat
+2-1|naat|https://www.naat-hindi.com/2018/11/subh-tayba-mein-hui-batta-hai-baada.html|site labels: Naat
+2-5|manqabat|https://www.naat-hindi.com/2018/12/talab-ka-munh-to-kis-qabil-hai-ya-ghaus.html|site labels: Manqabat
+2-6|naat salam|https://www.naat-hindi.com/2023/10/kabe-ke-badrudduja-tum-pe-karoron-durood.html|site labels: Naat, Salam
+2-7|salam|https://www.naat-hindi.com/2026/07/mustafa-jaan-e-rehmat-pe-lakhon-salam.html|site labels: Salam
+2-8|naat|https://www.naat-hindi.com/2026/10/mustafa-khair-ul-wara-ho.html|site labels: Naat
+2-9|naat|https://www.naat-hindi.com/2026/10/milk-e-khas-e-kibriya-ho.html|site labels: Naat
+2-10|naat|https://www.naat-hindi.com/2019/01/zameeno-zamaan-tumhare-liye.html|site labels: Naat
+2-13|naat|https://www.naat-hindi.com/2019/05/zarre-jhad-kar-teri-paizaron-ke.html|site labels: Naat
+2-15|hamd naat|https://www.naat-hindi.com/2019/01/wohi-rab-hai-jis-ne-tujh-ko-hama-tan.html|site labels: Hamd, Naat
+2-16|naat|https://www.naat-hindi.com/2020/09/lahad-mein-ishq-e-rukh-e-shah-ka-daag.html|site labels: Naat
+hr-1|naat|https://www.naat-hindi.com/2026/11/wah-kya-martaba-hua-tera.html|site labels: Naat
+hr-2|naat|https://www.naat-hindi.com/2026/10/tum-zaat-e-khuda-se-na-juda-ho-na-khuda.html|site labels: Naat
+hr-3|manqabat|https://www.naat-hindi.com/2017/12/pade-mujh-par-na-kuchh-uftaad-ya-ghaus.html|site labels: Manqabat
+hr-4|manqabat|https://www.naat-hindi.com/2026/06/allah-se-kya-pyar-hai-usman-e-ghani-ka.html|site labels: Manqabat
+hr-5|naat|https://www.naat-hindi.com/2017/09/saire-gulshan-kaun-dekhe-dashte-tayba.html|site labels: Naat
+hr-6|naat|https://www.naat-hindi.com/2026/03/dil-mein-ho-yaad-teri-gosha-e-tanhai-ho.html|site labels: Naat
+hr-7|manqabat|https://www.naat-hindi.com/2021/02/khwaja-e-hind-wo-darbaar-hai-aala-tera.html|site labels: Manqabat
+hr-8|manqabat|https://www.naat-hindi.com/2021/02/bayaan-ho-kis-zabaan-se-martaba-siddiq.html|site labels: Manqabat
+hr-9|naat|https://www.naat-hindi.com/2025/05/aye-rahat-e-jaan-jo-tere-qadmon-se-laga.html|site labels: Naat
+hr-10|naat|https://www.naat-hindi.com/2025/05/ajab-karam-shahe-wala-tabar-karte-hain.html|site labels: Naat
+hr-11|naat|https://www.naat-hindi.com/2025/02/nigah-e-lutf-ke-ummeedwar-hum-bhi-hain.html|site labels: Naat
+hr-12|naat|https://www.naat-hindi.com/2024/10/muradein-mil-rahi-hain-shaad-shaad-un.html|site labels: Naat
+hr-13|naat|https://www.naat-hindi.com/2024/10/aisa-tujhe-khaliq-ne-tarahdaar-banaya.html|site labels: Naat
+hr-14|manqabat|https://www.naat-hindi.com/2024/07/nahin-khush-bakht-mohatajan-e-aalam.html|site labels: Manqabat
+hr-15|salam|https://www.naat-hindi.com/2023/11/aye-deen-e-haq-ke-rehbar-tum-par-salam.html|site labels: Salam
+hr-16|naat|https://www.naat-hindi.com/2024/02/na-ho-aaram-jis-bimar-ko-sare-zamane-se.html|site labels: Naat
+hr-17|hamd munajat|https://www.naat-hindi.com/2024/02/dard-e-dil-kar-mujhe-ata-ya-rab.html|site labels: Dua, Hamd, Munajat
+hr-18|manqabat|https://www.naat-hindi.com/2023/10/aseeron-ke-mushkil-kusha-ghaus-e-azam.html|site labels: Manqabat
+hr-19|naat|https://www.naat-hindi.com/2023/03/sar-se-paa-tak-har-ada-hai-lajawab.html|site labels: Naat
+hr-20|naat|https://www.naat-hindi.com/2022/09/pur-noor-hai-zamana-subh-e-shab-e.html|site labels: Naat
+hr-21|naat|https://www.naat-hindi.com/2017/09/ajab-rang-par-hai-bahare-madina.html|site labels: Naat
+hr-22|naat|https://www.naat-hindi.com/2021/10/dil-dard-se-bismil-ki-tarah-lot-raha-ho.html|site labels: Naat
+hr-23|naat|https://www.naat-hindi.com/2020/12/sun-lo-khuda-ke-waste-apne-gada-ki-arz.html|site labels: Naat
+hr-24|manqabat|https://www.naat-hindi.com/2018/09/bagh-e-jannat-ke-hain-behre-madha.html|site labels: Manqabat
+hr-25|naat|https://www.naat-hindi.com/2019/11/aamde-sarkaar-kya-muzdae-jaan-bakhsh.html|site labels: Naat
+hr-26|naat|https://www.naat-hindi.com/2019/02/baag-e-jannat-mein-nirali-chaman-aaraai.html|site labels: Naat
+hr-27|naat|https://www.naat-hindi.com/2019/02/tumhara-naam-museebat-mein-jab-liya-hoga.html|site labels: Naat
+mr-1|naat|https://www.naat-hindi.com/2017/11/ye-kis-shahanshahe-wala-ki-aamad-aamad.html|site labels: Naat
+mr-2|naat|https://www.naat-hindi.com/2025/07/payam-le-ke-jo-aai-saba-madine-se.html|site labels: Naat
+mr-3|naat|https://www.naat-hindi.com/2025/04/mah-e-taiba-nayyar-e-batha-sallallahu.html|site labels: Naat
+mr-4|naat|https://www.naat-hindi.com/2021/01/kuchh-aisa-kar-de-mere-kirdgaar-aankhon.html|site labels: Naat
+mr-5|naat|https://www.naat-hindi.com/2017/10/karam-jo-aapka-ae-saiyade-abrar-ho-jae.html|site labels: Naat
+mr-6|naat|https://www.naat-hindi.com/2023/05/bahar-e-jaan-fiza-tum-ho-naseem-e.html|site labels: Naat
+mr-7|naat|https://www.naat-hindi.com/2020/12/habeeb-e-khuda-ka-nazaara-karun-main.html|site labels: Naat
+mr-8|manqabat|https://www.naat-hindi.com/2017/12/khila-mere-dil-ki-kali-ghaus-e-azam.html|site labels: Manqabat
+mr-9|naat|https://www.naat-hindi.com/2018/07/tu-shamm-e-risalat-hai-aalam-tera.html|site labels: Naat
+mr-10|salam|https://www.naat-hindi.com/2018/10/tum-par-lakhon-salam-aaqa-tum-par.html|site labels: Salam
+mr-11|naat|https://www.naat-hindi.com/2020/11/bakht-e-khufta-ne-mujhe-roze-pe-jaane.html|site labels: Naat
+ia-1|manqabat|https://www.naat-hindi.com/2020/11/main-sadqe-jaaun-ghaus-e-paak.html|site labels: Manqabat
+ia-2|manqabat|https://www.naat-hindi.com/2025/09/nazara-ho-darbar-ka-ghaus-e-azam.html|site labels: Manqabat
+ia-3|naat|https://www.naat-hindi.com/2017/08/noor-wala-aaya-hai.html|site labels: Naat
+ia-4|manqabat|https://www.naat-hindi.com/2017/10/raza-raza-mere-raza-tu-ne-batil-ko.html|site labels: Manqabat
+ia-5|naat|https://www.naat-hindi.com/2026/07/jaah-o-jalal-do-na-hi-maal-o-manal-do.html|site labels: Naat
+ia-6|salam|https://www.naat-hindi.com/2017/09/karbala-ke-jaan-nisaron-ko-salam.html|site labels: Salam
+ia-7|manqabat|https://www.naat-hindi.com/2025/07/taqdeer-se-mili-hai-mohabbat-hussain-ki.html|site labels: Manqabat
+ia-8|naat|https://www.naat-hindi.com/2026/05/mujhe-madine-ki-do-ijazat-nabi-e-rahmat.html|site labels: Naat
+ia-9|munajat|https://www.naat-hindi.com/2021/07/ya-rabb-e-mustafa-tu-mujhe-haj-pe-bula.html|site labels: Dua
+ia-10|naat|https://www.naat-hindi.com/2026/04/hajiyon-ke-ban-rahe-hain-qafile-phir-ya.html|site labels: Naat
+ia-11|nasheed|https://www.naat-hindi.com/2019/05/huwa-jaata-hai-rukhsat-maahe-ramzan-ya.html|site labels: Other
+ia-12|nasheed|https://www.naat-hindi.com/2026/03/ghamzada-hai-dil-mera-aye-rab-ke-mehman.html|site labels: Other
+ia-13|nasheed|https://www.naat-hindi.com/2019/05/aakhiri-roze-hain-dil-ghamnaak-muztar.html|site labels: Other
+ia-14|nasheed|https://www.naat-hindi.com/2019/05/qalb-e-aashiq-hai-ab-paara-paara-al.html|site labels: Other
+ia-15|naat|https://www.naat-hindi.com/2026/02/ye-arz-gunahgar-ki-hai-shah-e-zamana.html|site labels: Naat
+ia-16|naat|https://www.naat-hindi.com/2024/03/gunahon-ki-nahin-jati-hai-aadat-ya.html|site labels: Naat
+ia-17|nasheed|https://www.naat-hindi.com/2019/04/madani-sehra-aaj-maula-bakhsh-fazle-rab.html|site labels: Other
+ia-18|salam|https://www.naat-hindi.com/2022/08/ai-madine-ke-taajdaar-tujhe-ahl-e-imaan.html|site labels: Salam
+ia-19|naat|https://www.naat-hindi.com/2025/09/manana-jashn-e-miladunnabi-hargiz-na.html|site labels: Naat
+ia-20|naat|https://www.naat-hindi.com/2025/08/pandra-sauwan-ye-milad-e-shah-e-abrar.html|site labels: Naat
+ia-21|naat|https://www.naat-hindi.com/2017/07/mere-aaqa-aaye-jhoomo.html|site labels: Naat
+ia-22|naat|https://www.naat-hindi.com/2025/02/ya-rasoolallah-tere-chahne-walon-ki.html|site labels: Naat
+ia-23|naat|https://www.naat-hindi.com/2025/01/izn-e-tayba-mujhe-sarkar-e-madina-de-do.html|site labels: Naat
+ia-24|naat|https://www.naat-hindi.com/2024/11/bahut-ranjeeda-o-ghamgeen-hai-dil-ya.html|site labels: Naat
+ia-25|manqabat|https://www.naat-hindi.com/2024/10/shukriya-aap-ka-baghdad-bulaya-ya-ghaus.html|site labels: Manqabat
+ia-26|naat salam|https://www.naat-hindi.com/2024/09/assalamu-alaika-ya-noor-al-huda.html|site labels: Naat, Salam
+ia-27|naat|https://www.naat-hindi.com/2024/08/mitte-hain-jahan-bhar-ke-aalam-madine.html|site labels: Naat
+ia-28|naat|https://www.naat-hindi.com/2024/05/aaya-hai-bulawa-phir-ik-baar-madine-ka.html|site labels: Naat
+ia-29|munajat|https://www.naat-hindi.com/2024/03/mohabbat-mein-apni-guma-ya-ilahi.html|site labels: Dua, Munajat
+ia-30|munajat|https://www.naat-hindi.com/2022/04/sar-hai-kham-haath-mera-utha-hai-ya.html|site labels: Dua, Munajat
+ia-31|manqabat|https://www.naat-hindi.com/2024/03/aap-par-allah-ki-rahmat-ho-hazrat.html|site labels: Manqabat
+ia-32|nasheed|https://www.naat-hindi.com/2024/03/marhaba-marhaba-mah-e-ramzan-wah-kya.html|site says Manqabat, but it is a Ramzan marhaba like the other Ramzan kalaam it labels Other
+ia-33|nasheed|https://www.naat-hindi.com/2024/03/khuda-ki-hai-inayat-mah-e-ramzan-aane.html|site labels: Other
+ia-34|naat|https://www.naat-hindi.com/2021/03/hain-saf-aara-sab-hoor-o-malak-aur.html|site labels: Naat
+ia-35|manqabat|https://www.naat-hindi.com/2024/01/ajmer-bulaya-mujhe-ajmer-bulaya.html|site labels: Manqabat
+ia-36|manqabat|https://www.naat-hindi.com/2024/01/ya-khwaja-meri-jholi-bhar-do.html|site labels: Manqabat
+ia-37|naat|https://www.naat-hindi.com/2021/01/hai-shahd-se-bhi-meetha-sarkaar-ka.html|site labels: Naat
+ia-38|nasheed|https://www.naat-hindi.com/2023/12/fazl-e-rab-se-aaj-meri-behna-hai-dulhan.html|site labels: Other
+ia-39|naat|https://www.naat-hindi.com/2021/07/har-waqt-tasawwur-mein-madine-ki-gali.html|site labels: Naat
+ia-40|naat|https://www.naat-hindi.com/2018/12/mujhe-dar-pe-fir-bulana-madni-madine.html|site labels: Naat
+ia-41|manqabat|https://www.naat-hindi.com/2023/10/ya-ghaus-bulao-mujhe-baghdad-bulao.html|site labels: Manqabat
+ia-42|nasheed|https://www.naat-hindi.com/2023/10/fajr-ka-waqt-ho-gaya-utho-sada-e-madina.html|site labels: Other
+ia-43|naat|https://www.naat-hindi.com/2023/09/nabi-ka-jashn-aaya-hai-fida-hain.html|site labels: Naat
+ia-44|nasheed|https://www.naat-hindi.com/2023/08/khushiyan-manaen-ahl-e-sunnat-yaum-e.html|site labels: Other
+ia-45|naat|https://www.naat-hindi.com/2023/08/likh-raha-hoon-naat-e-sarwar-sabz.html|site labels: Naat
+ia-46|naat|https://www.naat-hindi.com/2023/08/marham-e-rooh-o-jaan-madina-hai.html|site labels: Naat
+ia-47|naat|https://www.naat-hindi.com/2018/02/bulalo-fir-mujhe-ae-shah-e-bahrobar.html|site labels: Naat
+ia-48|naat|https://www.naat-hindi.com/2023/05/arsh-e-ula-se-aala-meethe-nabi-ka-roza.html|site labels: Naat
+ia-49|munajat|https://www.naat-hindi.com/2023/05/gunahon-ki-nahoosat-barh-rahi-hai-dam.html|site labels: Dua, Munajat
+ia-50|nasheed|https://www.naat-hindi.com/2021/05/baad-e-ramzaan-eid-hoti-hai.html|site labels: Other
+ia-51|nasheed|https://www.naat-hindi.com/2019/05/aah-ramzan-ab-ja-raha-hai-hae-tadpa-ke.html|site labels: Other
+ia-52|naat|https://www.naat-hindi.com/2023/04/ya-mustafa-ata-ho-phir-izn-hazri-ka.html|site labels: Naat
+ia-53|munajat|https://www.naat-hindi.com/2023/04/muaf-fazl-o-karam-se-ho-har-khata-ya-rab.html|site labels: Dua
+ia-54|nasheed|https://www.naat-hindi.com/2023/03/waqt-sehri-ka-ho-gaya-jago.html|site labels: Other
+ia-55|nasheed|https://www.naat-hindi.com/2023/03/mujh-ko-ramzan-se-mohabbat-hai.html|site labels: Other
+ia-56|nasheed|https://www.naat-hindi.com/2022/03/marhaba-sad-marhaba-phir-aamad-e.html|site labels: Other
+ia-57|nasheed|https://www.naat-hindi.com/2023/03/ajjil-ajjil-ya-ramadan-ajjil-ajjil-ya.html|site labels: Other
+ia-58|naat|https://www.naat-hindi.com/2023/03/nazdeek-aa-raha-hai-ramzan-ka-mahina.html|site labels: Naat
+ia-59|hamd munajat|https://www.naat-hindi.com/2023/03/mujhe-bakhsh-de-be-sabab-ya-ilahi.html|site labels: Dua, Hamd
+ia-60|naat|https://www.naat-hindi.com/2023/03/marhaba-aaj-chalenge-shah-e-abrar-ke.html|site labels: Naat
+ia-61|naat|https://www.naat-hindi.com/2023/02/thandi-thandi-hawa-madine-ki-mehki.html|site labels: Naat
+ia-62|manqabat|https://www.naat-hindi.com/2023/01/apne-qadmon-mein-bula-khwaja-piya.html|site labels: Manqabat
+ia-63|naat|https://www.naat-hindi.com/2022/11/jo-madine-ke-tasawwur-mein-jiya-karte.html|site labels: Naat
+ia-64|salam|https://www.naat-hindi.com/2018/01/tajdar-e-haram-ae-shahanshahe-deen-tum.html|site labels: Salam
+ia-65|manqabat|https://www.naat-hindi.com/2020/11/raunaq-e-kul-auliya-ya-ghaus-e-aazam.html|site labels: Manqabat
+ia-66|manqabat|https://www.naat-hindi.com/2022/11/mijha-peer-ne-peshwa-ghaus-e-azam-mija.html|site labels: Manqabat
+ia-67|manqabat|https://www.naat-hindi.com/2022/09/ilahi-fazl-hai-tera-gada-e-ala-hazrat.html|site labels: Manqabat
+ia-68|nasheed|https://www.naat-hindi.com/2021/08/dawat-e-islami-hai-ye-dawat-e-islami.html|Dawat-e-Islami kalaam: Nasheed by the editor's decision (site says Manqabat)
+ia-69|naat|https://www.naat-hindi.com/2022/08/afsos-bahut-door-hun-gulzar-e-nabi-se.html|site labels: Naat
+ia-70|salam|https://www.naat-hindi.com/2022/08/zaair-e-tayba-rauze-pe-ja-kar-tu-salam.html|site labels: Salam
+ia-71|manqabat|https://www.naat-hindi.com/2022/01/kyun-na-ho-rutba-bada-ashaab-o-ahl-e.html|site labels: Manqabat
+ia-72|naat|https://www.naat-hindi.com/2022/07/jidhar-dekhoon-madine-ka-haram-ho.html|site labels: Naat
+ia-73|naat|https://www.naat-hindi.com/2022/07/mere-tum-khwaab-mein-aao-mere-ghar.html|site labels: Naat
+ia-74|naat|https://www.naat-hindi.com/2022/07/aaj-tayba-ka-hai-safar-aaqa.html|site labels: Naat
+ia-75|naat|https://www.naat-hindi.com/2022/06/aisa-lagta-hai-madine-jald-wo-bulwaaenge.html|site labels: Naat
+ia-76|hamd munajat|https://www.naat-hindi.com/2022/04/mita-de-saari-khataaein-meri-mita-ya-rab.html|site labels: Dua, Hamd, Munajat
+ia-77|nasheed|https://www.naat-hindi.com/2022/04/samaan-aaj-har-samt-khushiyon-bhara-hai.html|site labels: Other
+ia-78|hamd munajat|https://www.naat-hindi.com/2022/03/amal-ka-ho-jazba-ata-ya-ilaahi.html|site labels: Dua, Hamd, Munajat
+ia-79|naat|https://www.naat-hindi.com/2022/01/roo-siyaahon-par-karam-ai-do-jahaan-ke.html|site labels: Naat
+ia-80|naat|https://www.naat-hindi.com/2021/10/mubaarak-mubaarak-huzoor-aa-rahe-hain.html|site labels: Naat
+ia-81|naat|https://www.naat-hindi.com/2021/03/ata-kar-do-madine-ki-ijaazat-ya.html|site labels: Naat
+ia-82|naat|https://www.naat-hindi.com/2019/05/mujh-ko-darpesh-hai-fir-mubarak-safar.html|site labels: Naat
+ia-83|manqabat|https://www.naat-hindi.com/2020/08/ya-shaheed-e-karbala-fariyaad-hai.html|site labels: Manqabat
+ia-84|hamd|https://www.naat-hindi.com/2019/05/kab-gunahon-se-kanaara-main-karunga-ya.html|site labels: Hamd
+ia-85|manqabat|https://www.naat-hindi.com/2017/09/mila-hai-faize-usmani.html|site labels: Manqabat
+or-1|naat|https://www.naat-hindi.com/2020/10/ai-shah-e-abraar-ahlan-wa-sahlan-marhaba.html|site labels: Naat
+or-2|naat|https://www.naat-hindi.com/2026/01/ahlan-wa-sahlan-marahaba-aa-gaye-aa.html|site labels: Naat
+or-3|naat|https://www.naat-hindi.com/2026/08/shor-barpa-hai-jahan-mein-amad-e-sarkar.html|site labels: Naat
+or-4|naat|https://www.naat-hindi.com/2018/11/marhaba-ae-jaan-e-jaanan-jaan-e-imaan.html|site labels: Naat
+or-5|naat|https://www.naat-hindi.com/2025/08/jaan-e-jinan-o-raunaq-e-gulzar-aa-gaye.html|site labels: Naat
+or-6|nasheed|https://www.naat-hindi.com/2026/02/qismat-ko-jagmagane-mah-e-siyam-aaya.html|site labels: Other
+or-7|naat|https://www.naat-hindi.com/2025/11/firaq-e-madina-mein-dil-ghamzada-hai.html|site labels: Naat
+or-8|naat|https://www.naat-hindi.com/2025/11/mahboob-ke-dar-par-jaun-wo-waqt-e.html|site labels: Naat
+or-9|naat|https://www.naat-hindi.com/2025/08/daman-mein-yun-chhupa-lo-digar-ko.html|site labels: Naat
+or-10|hamd munajat|https://www.naat-hindi.com/2022/03/gunaahon-ki-aadat-chhuda-mere-maula.html|site labels: Hamd, Munajat
+or-11|naat|https://www.naat-hindi.com/2025/07/ab-asbab-pa-jaen-hum-jaan-e-aalam.html|site labels: Naat
+or-12|naat|https://www.naat-hindi.com/2022/11/kyun-kar-na-mere-dil-mein-ho-ulfat.html|site labels: Naat
+or-13|hamd munajat|https://www.naat-hindi.com/2025/03/ho-ke-taaib-jhukae-sar-maula-banda.html|site labels: Dua, Hamd
+or-14|naat|https://www.naat-hindi.com/2025/03/teri-chokhat-pe-mangta-tera-aa-gaya.html|site labels: Naat
+or-15|hamd munajat|https://www.naat-hindi.com/2022/03/be-had-zaleel-o-khwaar-hoon-maula-tu.html|site labels: Dua, Hamd, Munajat
+or-16|naat|https://www.naat-hindi.com/2024/11/kyun-bhala-bekar-ki-baatein-karein-har.html|site labels: Naat
+or-17|naat|https://www.naat-hindi.com/2024/11/auj-pana-mere-huzoor-ka-hai.html|site labels: Naat
+or-18|naat|https://www.naat-hindi.com/2021/06/ho-karam-sarkaar-ab-to-ho-gae-gam-be.html|site labels: Naat
+or-19|hamd munajat|https://www.naat-hindi.com/2024/03/kar-ke-barbad-umr-bhar-ya-rab-aaj-aaya.html|site labels: Dua, Hamd
+or-20|manqabat|https://www.naat-hindi.com/2023/12/kya-shaan-hai-tumhari-ahmed-kabir-rifai.html|site labels: Manqabat
+or-21|naat|https://www.naat-hindi.com/2023/10/wah-wah-subhanallah-wah-wah-subhan.html|site labels: Naat
+or-22|naat|https://www.naat-hindi.com/2023/09/sangiyo-aj-jashn-manao-gajj-wajj-ke.html|site labels: Naat
+or-23|naat|https://www.naat-hindi.com/2023/09/ek-nazar-aasman-pe-dal-marhaba-chamka.html|site labels: Naat
+or-24|munajat|https://www.naat-hindi.com/2023/06/ilahi-madad-kar-madad-ki-ghadi-hai.html|site labels: Dua
+or-25|naat|https://www.naat-hindi.com/2023/05/jab-gumbad-e-khazra-pe-wo-pehli-nazar.html|site labels: Naat
+or-26|naat|https://www.naat-hindi.com/2018/02/main-madine-chala-main-madine-chala.html|site labels: Naat
+or-27|manqabat|https://www.naat-hindi.com/2018/03/khairaat-lene-aa-gae-mangate-tumhare.html|site labels: Manqabat
+or-28|naat salam|https://www.naat-hindi.com/2023/01/durood-tum-par-salam-tum-par.html|site labels: Naat, Salam
+or-29|naat|https://www.naat-hindi.com/2018/01/rahun-jab-talak-main-zinda-koi-gham-na.html|site labels: Naat
+or-30|manqabat|https://www.naat-hindi.com/2022/10/tum-ne-shah-e-jilan-mujhe-baghdad-bulaya.html|site labels: Manqabat
+or-31|naat|https://www.naat-hindi.com/2022/10/jo-ho-chuka-hai-jo-hoga-huzoor-jante.html|site labels: Naat
+or-32|naat|https://www.naat-hindi.com/2022/09/bhini-bhini-hain-hawaen-jashn-hai-milad.html|site gives no genre label; Milad kalaam, Naat like the site's other Milad posts
+or-33|naat|https://www.naat-hindi.com/2022/09/chaaron-taraf-noor-chhaya-aaqa-ka-milad.html|site labels: Naat
+or-34|nasheed|https://www.naat-hindi.com/2022/06/naseeb-par-hain-wo-aaj-naazaan-jinhein.html|site says Hamd, but it describes the Hajj; Nasheed like the site's other occasion kalaam
+or-35|naat|https://www.naat-hindi.com/2022/04/bheek-ata-ai-nabi-mohtasham-ho-mere.html|site labels: Naat
+or-36|naat|https://www.naat-hindi.com/2022/04/naseem-e-faiz-chala-dijiye-mere-aaqa.html|site labels: Naat
+or-37|manqabat|https://www.naat-hindi.com/2021/09/aala-hazrat-hamaari-jaan-hai-owais-raza.html|site labels: Manqabat
+or-38|naat|https://www.naat-hindi.com/2021/09/jaam-ulfat-ka-pila-do-ya-rasool.html|site labels: Naat
+or-39|naat|https://www.naat-hindi.com/2021/05/roz-o-shab-josh-pe-rahmat-ka-hai-dariya.html|site labels: Naat
+or-40|naat|https://www.naat-hindi.com/2021/01/mile-hain-khaak-se-lekin-badan-maila.html|site labels: Naat
+or-41|hamd munajat|https://www.naat-hindi.com/2020/09/chhindan-inj-chhadinda-yaar-apni-lagan.html|site labels: Dua, Hamd
+nn-1|manqabat|https://www.naat-hindi.com/2023/01/musallam-hai-muhammad-se-wafa-siddiq-e.html|site labels: Manqabat
+nn-2|naat|https://www.naat-hindi.com/2026/11/aye-khusraw-e-khooban-shaan-e-man.html|site labels: Naat
+nn-3|manqabat|https://www.naat-hindi.com/2024/01/manzar-fiza-e-dahar-mein-sara-ali-ka.html|site labels: Manqabat
+nn-4|manqabat|https://www.naat-hindi.com/2025/06/tadap-uthta-hai-dil-lafzon-mein-dohrai.html|site labels: Manqabat
+nn-5|naat|https://www.naat-hindi.com/2025/04/jo-aastan-se-tere-lau-lagaye-baithe-hain.html|site labels: Naat
+nn-6|naat|https://www.naat-hindi.com/2024/10/teergi-mein-ujala-hamara-nabi-sab-se.html|site labels: Naat
+nn-7|manqabat|https://www.naat-hindi.com/2020/11/aastaan-hai-ye-kis-shah-e-zeeshaan-ka.html|site labels: Manqabat
+nn-8|manqabat|https://www.naat-hindi.com/2024/09/allah-re-kya-bargah-e-ghaus-e-jali-hai.html|site labels: Manqabat
+nn-9|nasheed|https://www.naat-hindi.com/2024/08/sune-kaun-qissa-e-dard-e-dil-mera-gham.html|site labels: Other
+nn-10|manqabat|https://www.naat-hindi.com/2024/07/pada-hun-dar-pe-tere-misl-e-kah-ya-zahra.html|site labels: Manqabat
+nn-11|naat|https://www.naat-hindi.com/2024/05/lahad-mein-wo-soorat-dikhai-gai-hai.html|site labels: Naat
+nn-12|naat|https://www.naat-hindi.com/2023/12/ab-tangi-e-daman-pe-na-ja-aur-bhi-kuchh.html|site labels: Naat
+nn-13|naat|https://www.naat-hindi.com/2017/09/ek-main-hi-nahin-un-par-quraban-zamana.html|site labels: Naat
+nn-14|naat|https://www.naat-hindi.com/2023/11/ye-wo-sach-hai-ke-jise-ek-jahan-maan.html|site labels: Naat
+nn-15|naat|https://www.naat-hindi.com/2018/04/kabhi-un-ka-naam-lena-kabhi-un-ki-baat.html|site labels: Naat
+nn-16|manqabat|https://www.naat-hindi.com/2023/01/kyun-kar-na-hon-meyar-e-sakha-fatima.html|site labels: Manqabat
+nn-17|naat|https://www.naat-hindi.com/2021/01/koi-duniya-e-ataa-mein-nahin-hamta-tera.html|site labels: Naat
+nn-18|manqabat|https://www.naat-hindi.com/2020/10/fakhr-e-millat-laaiq-e-sad-ehtiraam.html|site labels: Manqabat
+nn-19|naat|https://www.naat-hindi.com/2021/03/chaand-taare-hi-kya-dekhte-rah-gae.html|site labels: Naat
+nn-20|naat|https://www.naat-hindi.com/2017/10/mujh-pe-bhi-chashme-karam-ae-mere-aaqa.html|site labels: Naat
+nn-21|naat|https://www.naat-hindi.com/2018/09/dil-mein-kisi-ko-or-basaya-na-jaega.html|site labels: Naat
+nn-22|hamd naat|https://www.naat-hindi.com/2020/06/sab-ka-daata-hai-tu-sab-ko-deta-hai-tu.html|site labels: Hamd, Naat
+nn-23|manqabat|https://www.naat-hindi.com/2018/09/lajpal-husain-pushton-se-main-naseer.html|site labels: Manqabat
+ak-1|manqabat|https://www.naat-hindi.com/2017/09/shujaat-naaz-karti-hai.html|site labels: Manqabat
+ak-2|naat|https://www.naat-hindi.com/2025/03/tum-se-jo-gurezan-hai-farzana-wo-deewana.html|site labels: Naat
+ak-3|naat|https://www.naat-hindi.com/2024/05/teri-chaukhat-pe-jo-sar-apna-jhuka.html|site labels: Naat
+ak-4|naat|https://www.naat-hindi.com/2024/04/har-nazar-kanp-uthegi-mehshar-ke-din.html|site labels: Naat
+ak-5|naat|https://www.naat-hindi.com/2024/03/apne-dar-pe-jo-bulao-to-bahut-achchha-ho.html|site labels: Naat
+ak-6|naat|https://www.naat-hindi.com/2024/02/abr-e-karam-gesoo-e-muhammad.html|site labels: Naat
+ak-7|naat|https://www.naat-hindi.com/2023/11/ghair-apne-ho-gaye-jo-hamare-badal-gaye.html|site labels: Naat
+ak-8|naat|https://www.naat-hindi.com/2023/10/bul-hawas-sun-seem-o-zar-ki-bandagi.html|site labels: Naat
+ak-9|manqabat|https://www.naat-hindi.com/2023/10/peeron-ke-aap-peer-hain-ya-ghaus-al.html|site labels: Manqabat
+ak-10|naat|https://www.naat-hindi.com/2023/08/tum-chalo-hum-chalein-sab-madine-chalein.html|site labels: Naat
+ak-11|naat|https://www.naat-hindi.com/2023/05/sambhal-ja-aye-dil-e-muztar-madina-aane.html|site labels: Naat
+ak-12|naat|https://www.naat-hindi.com/2023/05/wajh-e-nishat-e-zindagi-rahat-e-jaan.html|site labels: Naat
+ak-13|naat|https://www.naat-hindi.com/2023/01/zindagi-ye-nahin-hai-kisi-ke-liye.html|site labels: Naat
+ak-14|naat|https://www.naat-hindi.com/2017/09/munawwar-meri-aankhon-ko-mere.html|site labels: Naat
+ak-15|naat|https://www.naat-hindi.com/2022/12/tere-daman-e-karam-mein-jise-neend-aa.html|site labels: Naat
+ak-16|naat|https://www.naat-hindi.com/2022/11/mast-e-mai-e-alast-hai-wo-badshah-e.html|site labels: Naat
+ak-17|naat|https://www.naat-hindi.com/2021/01/door-ai-dil-rahen-madine-se-maut-behtar.html|site labels: Naat
+ak-18|naat|https://www.naat-hindi.com/2018/09/farishte-jis-ke-zair-hain-madine-mein.html|site labels: Naat
+ak-19|naat|https://www.naat-hindi.com/2022/04/kuchh-karein-apne-yaar-ki-baatein.html|site labels: Naat
+ak-20|naat|https://www.naat-hindi.com/2022/03/furqat-e-tayba-ki-wahshat-dil-se-jaae.html|site labels: Naat
+ak-21|naat|https://www.naat-hindi.com/2018/10/mustafa-e-jaat-e-yakta-aap-hain.html|site labels: Naat
+ak-22|naat|https://www.naat-hindi.com/2021/07/daagh-e-furqat-e-tayba-qalb-e-muzmahil.html|site labels: Naat
+1-4|manqabat|https://musjidulhaq.com/2016/01/31/third-manqabat-of-alahazrat-in-praise-of-ghaus-pak/|titled "Third Manqabat of Alahazrat in Praise of Ghaus Pak", tag Manqabat
+1-9|naat|https://www.dawateislami.net/medialibrary/9981|Category: Naat
+1-10|naat|https://www.dawateislami.net/medialibrary/38238|Category: Naat
+1-17|naat|https://www.dawateislami.net/medialibrary/34885|Category: Naat
+1-20|naat|https://www.dawateislami.net/medialibrary/13236|Category: Naat
+1-21|manqabat|https://www.dawateislami.net/medialibrary/37834|Category: Manqabat
+1-28|naat|https://www.dawateislami.net/medialibrary/183451|Category: Naat
+1-39|naat|https://www.dawateislami.net/medialibrary/179351|Category: Naat
+1-42|naat|https://www.dawateislami.net/medialibrary/157560|Category: Naat
+1-51|naat|https://www.dawateislami.net/medialibrary/22553|Category: Naat
+1-71|naat|https://www.dawateislami.net/medialibrary/164175|Category: Naat
+1-72|naat|https://www.dawateislami.net/medialibrary/11109|Category: Naat
+2-11|naat|https://www.dawateislami.net/medialibrary/68387|Category: Naat
+2-12|naat|https://www.dawateislami.net/medialibrary/829|Category: Naat
+1-13|naat|-|inferred, no source states a genre: the Me’raj of the Prophet ﷺ
+1-15|naat|-|inferred, no source states a genre: praise of Arabia and Madina
+1-18|naat|-|inferred, no source states a genre: calls itself a naat ("Na’at e Nabi likhne ko")
+1-22|naat|-|inferred, no source states a genre: praise of the Prophet ﷺ
+1-23|naat|-|inferred, no source states a genre: the Prophet’s ﷺ face
+1-24|naat|-|inferred, no source states a genre: addressed to the Prophet ﷺ
+1-25|naat|-|inferred, no source states a genre: the Prophet’s ﷺ face
+1-30|naat|-|inferred, no source states a genre: love and longing for the Prophet ﷺ
+1-31|naat|-|inferred, no source states a genre: addressed to the Prophet ﷺ
+1-32|naat|-|inferred, no source states a genre: the Me’raj
+1-33|naat|-|inferred, no source states a genre: companion to 1-32
+1-34|naat|-|inferred, no source states a genre: longing for the Haram and Madina
+1-43|manqabat|-|inferred, no source states a genre: names Shah Abul Husain Ahmad Noori
+1-45|naat|-|inferred, no source states a genre: the Prophet’s ﷺ tresses, Taiba
+1-46|naat|-|inferred, no source states a genre: Hajj season and longing for Madina (one unconfirmed Dawat-e-Islami page says Manqabat)
+1-52|naat|-|inferred, no source states a genre: the Prophet’s ﷺ lovers
+1-55|naat|-|inferred, no source states a genre: honour of the Prophet ﷺ
+1-56|munajat|-|inferred, no source states a genre: a faryaad to Allah through the Prophet ﷺ against the nafs
+1-59|naat|-|inferred, no source states a genre: the caravan to Taiba
+1-63|naat|-|inferred, no source states a genre: the fragrance of the Prophet ﷺ and Madina
+1-64|naat|-|inferred, no source states a genre: a plea on the thorny road; Dawat-e-Islami files it as Others
+1-70|naat|-|inferred, no source states a genre: istighasa to the Prophet ﷺ
+1-73|naat|-|inferred, no source states a genre: the Prophet ﷺ above all messengers
+1-74|naat|-|inferred, no source states a genre: the Me’raj
+1-76|naat|-|inferred, no source states a genre: intercession; Dawat-e-Islami files it as Kalam
+1-77|naat|-|inferred, no source states a genre: defends the Prophet’s ﷺ honour
+1-81|naat|-|inferred, no source states a genre: rubaiyaat on the Prophet ﷺ
+2-2|manqabat|-|inferred, no source states a genre: radif "Ya Ghaus"
+2-3|manqabat|-|inferred, no source states a genre: radif "Ya Ghaus"
+2-4|manqabat|-|inferred, no source states a genre: radif "Ya Ghaus"
+2-14|naat|-|inferred, no source states a genre: bowing toward the Rauza
+2-17|naat|-|inferred, no source states a genre: life of the prophets; Dawat-e-Islami files it as Kalam

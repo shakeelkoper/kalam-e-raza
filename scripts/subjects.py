@@ -1,41 +1,83 @@
-# Subjects are tagged on the whole naat (unlike themes, which are tagged per couplet).
-# Each line: id | Roman name | Hindi name | what it covers | search aliases
+# Two ways of browsing the kalaam:
+#  - Subjects are the six kinds (genres) of kalaam: Hamd, Naat, Manqabat, Munajat, Salam and Nasheed.
+#  - Themes are everything a kalaam talks about. A theme can be tagged by hand on a whole kalaam (the A_* lists
+#    below), matched by keyword on single couplets (the last field), or both.
+# Subject line: id | Roman name | Hindi name | what it covers | search aliases
 SUBJECTS = """
-awsaf|Awsaf-e-Mustafa ﷺ|अवसाफ-ए-मुस्तफ़ा ﷺ|Praise of the Prophet’s ﷺ qualities, beauty and rank|awsaf, ausaf, shaan e mustafa, praise, tareef
-ishq|Ishq|इश्क़|Love of the Prophet ﷺ and devotion to him|ishq, ishq e rasool, love, mohabbat
-husain|Imam-e-Husain|इमाम-ए-हुसैन|Imam Husain and the Ahl-e-Bait|imam husain, hussain, ahle bait, ahl e bait
-milad|Eid-e-Miladunnabi|ईद-ए-मीलादुन्नबी|The blessed birth of the Prophet ﷺ|milad, eid e milad, eid milad un nabi, miladunnabi, mawlid, wiladat, baarhween, 12 rabi ul awwal
-meraj|Eid-e-Me’rajunnabi|ईद-ए-मे'अराजुन्नबी|The night journey and Ascension|meraj, me'raj, miraj, shab e meraj, ascension
-urs-ala-hazrat|Urs-e-Aala Hazrat|उर्से-आला हज़रत|Kalaam for the Urs of Ala Hazrat|urs e ala hazrat, urs e razvi
-karbala|Karbala|कर्बला (करबला)|The martyrs of Karbala|karbala
-kaaba|Kaaba|क़ाबा|The Ka’ba and the Haram of Makkah|kaaba, kaba, ka'ba, makkah, mecca
-khwaja|Khwaja Moinuddin Chishti|ख़्वाजा मुइनुद्दीन चिस्ती|Manqabat of Khwaja Ghareeb Nawaz|khwaja, ghareeb nawaz, garib nawaz, ajmer
-gham-e-madina|Gham-e-Madina|ग़म-ए-मदीना|Longing for Madina and the pain of being far from it|gham e madina, hijr, yaad e madina, longing, separation, distance
-ghaus|Ghaus-e-Azam|ग़ौस-ए-आज़म (र. अ.)|Manqabat of Shaykh Abdul Qadir Jilani|ghaus e azam, ghous, gaus, abdul qadir jilani, gyarvi, baghdad
-pir|Pir (Murshid)|पीर (मुर्शिद)|The spiritual guide and the Qadiri Barakati chain|pir, peer, murshid, shajra, shajrah, silsila
-namaz|Namaz|नमाज़|Prayer|namaz, namaaz, salah
-madina|Madina|मदीना|Madina, Taiba and the blessed Rauza|madina, madeena, medina, taiba, rauza
-akhtar-raza|Manqabat-e-Akhtar Raza|मन्क़बते-अख़्तर रज़ा (र.अ.)|Manqabat of Tajush Shariah|akhtar raza, tajush shariah, azhari miya
-attar|Manqabat-e-Attar|मन्क़बते-अत्तार|Manqabat of Ameer-e-Ahle-Sunnat|attar, ilyas qadri
-masjid|Masjid|मस्जिद|The mosque|masjid, mosque
-maa|Maa|माँ|Mother|maa, mother
-maa-baap|Maa-Baap|माँ-बाप|Parents|maa baap, parents, walidain
-muharram|Muharram|मुहर्रम|Muharram and Ashura|muharram, ashura
-maut|Maut|मौत|Death, the grave and the hereafter|maut, death, qabr, grave, akhirat, hereafter
-yawm-e-raza|Yawm-e-Raza|यौमे-रज़ा|Kalaam for Yawm-e-Raza|yaum e raza, youm e raza
-ramzan|Ramzan|रमज़ान|The month of Ramadan|ramzan, ramadan, ramazan, roza
-safar-e-madina|Safar-e-Madina|सफर-ए-मदीना|The journey to Madina and presence at the Rauza|safar e madina, haaziri, hazri, journey, ziyarat
-abu-bakr|Hazrat Abu Bakr Siddiq|हज़रत अबू बकर सिद्दीक़ (रदी.)|Praise of Sayyiduna Abu Bakr Siddiq|abu bakr, abu bakar, siddiq, siddique e akbar
-ali|Hazrat Ali|हज़रत अली (रदी.)|Praise of Maula Ali|ali, hazrat ali, maula ali, mola ali, haidar, murtaza
-fatima|Hazrat Fatima Zahra|हज़रत फ़ातिमा ज़हरा (रदी.)|Praise of Sayyida Fatima Zahra|fatima, fatimah, zahra, batool, khatoon e jannat
-usman|Hazrat Usman-e-Ghani|हज़रत उस्मान-ए-ग़नी (रदी.)|Praise of Sayyiduna Usman|usman, uthman, usman e ghani, zunnoorain
-umar|Hazrat Umar|हज़रत उमर (रदी.)|Praise of Sayyiduna Umar Farooq|umar, omar, farooq e azam
-hajj|Hajj|हज|The pilgrimage and the pilgrims|hajj, haj, haji, pilgrimage
-shafaat|Shafa’at|शफ़ाअत|The Prophet’s ﷺ intercession for sinners|shafaat, shafa'at, intercession, shafi
-durood|Durood-o-Salaam|दुरूद-ओ-सलाम|Salutations upon the Prophet ﷺ|durood, darood, salaam, salam, salat o salam, mustafa jaan e rahmat
-munajat|Munajaat (Dua)|मुनाजात (दुआ)|Pleas and prayers for help and mercy|munajat, munajaat, dua, istighasa, faryad
+hamd|Hamd|हम्द|Praise of Allah|hamd, hamd e bari, hamd e bari tala, hamd sharif
+naat|Naat|नात|Praise of the Prophet ﷺ|naat, na'at, nat, naat sharif, naat e paak
+manqabat|Manqabat|मन्क़बत|Praise of the Ahl-e-Bait, the Sahaba and the Awliya|manqabat, manqbat, manqabat sharif
+munajat|Munajaat|मुनाजात|Dua, pleas for help and mercy, and istighasa|munajat, munajaat, dua, istighasa, istigasa, faryad, iltija
+salam|Salaam|सलाम|Durood-o-Salaam upon the Prophet ﷺ|salam, salaam, durood, darood, durood o salam, salat o salam
+nasheed|Nasheed|नशीद|Other kalaam: sehra, Ramzan, Dawat-e-Islami and the like|nasheed, nashid, tarana, sehra, sehra sharif
 """
-# Which subjects each naat belongs to, most central first. Key = "volume-kalaam".
+# Theme line: id | group | Roman name | Hindi name | what it covers | search aliases | couplet keywords
+THEMES = """
+awsaf|The Prophet ﷺ|Awsaf-e-Mustafa ﷺ|अवसाफ-ए-मुस्तफ़ा ﷺ|Praise of the Prophet’s ﷺ qualities and rank|awsaf, ausaf, shaan e mustafa, tareef|
+beauty|The Prophet ﷺ|Beauty of the Prophet ﷺ||His face, tresses, eyes, lips and blessed feet|husn, jamal|rukh chehra gaisoo zulf aariz husn jamaal abru chashm dahan ay’riyaañ talwa talwe talwoñ mizhgaañ
+light|The Prophet ﷺ|Noor (light)||Noor, the sun, the moon and radiance|noor, nur|noor anwaar nur ujaala chamak roshan sooraj qamar mahr khursheed hilaal tajal’li
+ishq|The Prophet ﷺ|Ishq (love)|इश्क़|Love of the Prophet ﷺ and devotion to him|ishq, ishq e rasool, love, mohabbat|ishq aashiq ’ishq mahboob habeeb mohabbat qurbaan nisaar fida
+shafaat|The Prophet ﷺ|Shafa’at (intercession)|शफ़ाअत|The Prophet ﷺ as intercessor for sinners|shafaat, shafa'at, intercession, shafi|shafa’at shafaat shaafe shafee shaafa shaafa’
+generosity|The Prophet ﷺ|Generosity and mercy||Jood, karam, ataa: the giving court of the Prophet ﷺ|karam, ata, jood, rahmat|jood karam sakha ataa ’ataa rahmat bheek gada saa-il faiz sadqa sadqe kareem
+gham-e-madina|The Prophet ﷺ|Gham-e-Madina (longing)|ग़म-ए-मदीना|Longing for Madina and the pain of being far from it|gham e madina, hijr, yaad e madina, longing, separation|hijr firaaq hasrat tarap tarapte faryaad judaa door dooree yaad watan betaab
+fatima|Ahl-e-Bait and Sahaba|Hazrat Fatima Zahra|हज़रत फ़ातिमा ज़हरा (रदी.)|Praise of Sayyida Fatima Zahra|fatima, fatimah, zahra, batool, khatoon e jannat|
+ali|Ahl-e-Bait and Sahaba|Hazrat Ali|हज़रत अली (रदी.)|Praise of Maula Ali|ali, hazrat ali, maula ali, mola ali, haidar, murtaza|
+husain|Ahl-e-Bait and Sahaba|Imam-e-Husain|इमाम-ए-हुसैन|Imam Husain and the Ahl-e-Bait|imam husain, hussain, ahle bait, ahl e bait|
+karbala|Ahl-e-Bait and Sahaba|Karbala|कर्बला (करबला)|The martyrs of Karbala|karbala|
+abu-bakr|Ahl-e-Bait and Sahaba|Hazrat Abu Bakr Siddiq|हज़रत अबू बकर सिद्दीक़ (रदी.)|Praise of Sayyiduna Abu Bakr Siddiq|abu bakr, abu bakar, siddiq, siddique e akbar|
+umar|Ahl-e-Bait and Sahaba|Hazrat Umar|हज़रत उमर (रदी.)|Praise of Sayyiduna Umar Farooq|umar, omar, farooq e azam|
+usman|Ahl-e-Bait and Sahaba|Hazrat Usman-e-Ghani|हज़रत उस्मान-ए-ग़नी (रदी.)|Praise of Sayyiduna Usman|usman, uthman, usman e ghani, zunnoorain|
+ghaus|Awliya and Mashaikh|Ghaus-e-Azam|ग़ौस-ए-आज़म (र. अ.)|Shaykh Abdul Qadir Jilani|ghaus e azam, ghous, gaus, abdul qadir jilani, gyarvi, baghdad|ghaus jeelaan jeelaani baghdaad muhyiddeen
+khwaja|Awliya and Mashaikh|Khwaja Moinuddin Chishti|ख़्वाजा मुइनुद्दीन चिस्ती|Khwaja Ghareeb Nawaz of Ajmer|khwaja, ghareeb nawaz, garib nawaz, ajmer|
+ala-hazrat|Awliya and Mashaikh|Ala Hazrat|आला हज़रत|Ala Hazrat, his Urs and Yawm-e-Raza|urs e ala hazrat, urs e razvi, yaum e raza, youm e raza, yawm e raza, urs|
+akhtar-raza|Awliya and Mashaikh|Tajush Shariah Akhtar Raza|मन्क़बते-अख़्तर रज़ा (र.अ.)|Tajush Shariah Mufti Akhtar Raza Khan|akhtar raza, tajush shariah, azhari miya|
+attar|Awliya and Mashaikh|Ameer-e-Ahle-Sunnat|मन्क़बते-अत्तार|Maulana Ilyas Attar Qadri|attar, ilyas qadri|
+pir|Awliya and Mashaikh|Pir (Murshid)|पीर (मुर्शिद)|The spiritual guide and the Qadiri Barakati chain|pir, peer, murshid, shajra, shajrah, silsila|
+milad|Occasions|Eid-e-Miladunnabi|ईद-ए-मीलादुन्नबी|The blessed birth of the Prophet ﷺ|milad, eid e milad, eid milad un nabi, miladunnabi, mawlid, wiladat, baarhween, 12 rabi ul awwal|
+meraj|Occasions|Me’raj (Ascension)|ईद-ए-मे'अराजुन्नबी|The night journey, the Arsh, Sidra and La-makaañ|meraj, me'raj, miraj, shab e meraj, ascension|me’raj meraj sidra la-makaañ buraaq lamakaañ
+muharram|Occasions|Muharram|मुहर्रम|Muharram and Ashura|muharram, ashura|
+ramzan|Occasions|Ramzan|रमज़ान|The month of Ramadan|ramzan, ramadan, ramazan, roza, alvida|
+hajj|Occasions|Hajj|हज|The pilgrimage and the pilgrims|hajj, haj, haji, pilgrimage|hajj haaji haajiyo ehraam
+madina|Places|Madina and the Rauza|मदीना|Taiba, the Rauza, the lanes and dust of Madina|madina, madeena, medina, taiba, rauza|madina madinah taiba taibah rauza raudha koocha
+safar-e-madina|Places|Safar-e-Madina|सफर-ए-मदीना|The journey to Madina and presence at the Rauza|safar e madina, haaziri, hazri, journey, ziyarat|
+kaaba|Places|Kaaba and Makkah|क़ाबा|The Ka’ba and the Haram of Makkah|kaaba, kaba, ka'ba, makkah, mecca|kaa’ba kaa’be zamzam tawaaf haram
+masjid|Places|Masjid|मस्जिद|The mosque|masjid, mosque|
+maut|The hereafter|Maut and the grave|मौत|Death, the grave and the hereafter|maut, death, qabr, grave|maut mar mare marna marke mare qabr lahad gor turbat kafan ajal janaaza mayyat
+judgement-day|The hereafter|Day of Judgement||Hashr, mahshar, mizaan and the bridge of siraat|hashr, qayamat, qiyamat|hashr mahshar qiyaamat mizaan siraat pul hisaab
+paradise|The hereafter|Jannat||Khuld, jannat, firdaus, Kausar and Tooba|jannat, paradise, kausar|khuld jannat firdaus jinaañ kausar tooba
+sins|The hereafter|Sins and forgiveness||The sinner, his faults, and hope for pardon|gunah, tauba, maghfirat|gunah gunaah gunahgaar isyaañ jurm mujrim khata khataa aasi aasiyo afw
+namaz|Deen and life|Namaz|नमाज़|Prayer|namaz, namaaz, salah|
+maa-baap|Deen and life|Maa-Baap|माँ-बाप|Mother, father and parents|maa, mother, maa baap, parents, walidain|
+maqta|Poetic form|The poet’s signature||Couplets where the poet names himself: Raza, Hasan, Noori, Attar, Ubaid, Naseer or Akhtar|maqta|raza
+"""
+# Tags in the A_* lists below that are older names for a theme, or that name a subject rather than a theme.
+OLD_TAG = {'urs-ala-hazrat': 'ala-hazrat', 'yawm-e-raza': 'ala-hazrat', 'maa': 'maa-baap'}
+GENRE_OF_TAG = {'munajat': 'munajat', 'durood': 'salam'}
+for t in 'awsaf ishq shafaat gham-e-madina madina safar-e-madina kaaba hajj milad meraj'.split(): GENRE_OF_TAG[t] = 'naat'
+for t in 'ghaus khwaja ali fatima husain karbala muharram abu-bakr umar usman pir akhtar-raza attar urs-ala-hazrat yawm-e-raza'.split(): GENRE_OF_TAG[t] = 'manqabat'
+# Subjects as published sources label each kalaam (genres.txt); these win over the hand tags.
+import os
+SOURCED = {}
+for line in open(os.path.join(os.path.dirname(__file__), 'genres.txt'), encoding='utf-8'):
+    if line.strip() and not line.startswith('#'):
+        pid, g, *_ = line.split('|'); SOURCED[pid] = g.split()
+
+def classify(pid, tags):
+    """(subjects, hand-tagged themes) for one kalaam from its A_* tags, most central first."""
+    tags = tags.split()
+    themes = []
+    for t in tags:
+        t = OLD_TAG.get(t, t)
+        if t not in ('munajat', 'durood') and t not in themes: themes.append(t)  # those two are subjects only
+    genres = []
+    for t in tags:
+        g = GENRE_OF_TAG.get(t)
+        if g and g not in genres: genres.append(g)
+    if 'salam' in genres and 'naat' in genres: genres.remove('naat')  # a salaam is already addressed to the Prophet ﷺ
+    if pid in SOURCED: genres = SOURCED[pid]
+    return genres or ['nasheed'], themes
+
+# Hand tags for each kalaam, most central first; classify() turns them into subjects and themes. Key = "volume-kalaam".
 A = {
  '1-1':'awsaf shafaat','1-2':'ghaus','1-3':'ghaus','1-4':'ghaus','1-5':'madina','1-6':'munajat','1-7':'awsaf',
  '1-8':'shafaat awsaf','1-9':'awsaf gham-e-madina ishq','1-10':'madina','1-11':'ramzan','1-12':'gham-e-madina',
@@ -101,12 +143,14 @@ A_AKHTAR = {
  16:'ishq maut', 17:'ishq', 18:'gham-e-madina madina ishq', 19:'madina', 20:'ishq', 21:'gham-e-madina madina',
  22:'awsaf', 23:'gham-e-madina madina',
 }
+def _rows(text):
+    return [[x.strip() for x in line.split('|')] for line in text.strip().split('\n')]
 def subjects():
-    out=[]
-    for line in SUBJECTS.strip().split('\n'):
-        i,name,hi,desc,k=[x.strip() for x in line.split('|')]
-        out.append(dict(id=i,name=name,hi=hi,desc=desc,k=[x.strip() for x in k.split(',')]))
-    return out
+    return [dict(id=i, name=name, hi=hi, desc=desc, k=[x.strip() for x in k.split(',')]) for i, name, hi, desc, k in _rows(SUBJECTS)]
+def themes():
+    """Theme dicts, plus {id: couplet keywords} for the ones matched on single couplets."""
+    out = [dict(id=i, g=g, name=name, hi=hi, desc=desc, k=[x.strip() for x in k.split(',') if x.strip()]) for i, g, name, hi, desc, k, _ in _rows(THEMES)]
+    return out, {r[0]: r[6].split() for r in _rows(THEMES) if r[6]}
 
 # Maulana Hasan Raza Khan, keyed by the naat-hindi.com list position (src_i in hasan_poems.json)
 A_HASAN = {
