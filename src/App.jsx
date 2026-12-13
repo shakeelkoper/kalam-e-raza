@@ -64,6 +64,22 @@ function FavBtn({ kind, id, label }) {
     onClick={() => { setPop(!on); toggle(kind, id) }}><Heart on={on} />{label && <span>{on ? 'In Fav' : label}</span>}</button>
 }
 
+// Dev only: ?data=worst adds a collection, kalaam and dictionary entry built from the realistic worst case of
+// every rendered value (.ui-workflow/components.md). Never active in a production build.
+function worstCase(d) {
+  if (!import.meta.env.DEV || new URLSearchParams(location.search).get('data') !== 'worst') return d
+  const long = 'Shabbar-Faatima-Haidar-o-Hasnain-e-Kareemain'
+  const w = { id: d.dict.length, w: long, o: 'Persian and Arabic compound', m: ['Hazrat Imam Hasan (Shabbar), Hazrat Fatima Zahra and Hazrat Ali (Haidar), the noble household of the Prophet ﷺ', 'a name invoking the Ahl-e-Bait together', 'the two grandsons, Imam Hasan and Imam Husain', 'used in manqabat as a single honorific chain'] }
+  const idx = { ...d.idx, [norm(long)]: w.id }
+  const coll = { id: 'zz', name: 'Kalaam-e-Ameer-e-Ahle-Sunnat-o-Jamaat', short: 'Worst case', poet: 'Ameer-e-Ahle-Sunnat Hazrat Allama Maulana Abu Bilal Muhammad Ilyas Attar Qadri Razavi Ziyai', years: 'born 1950', credit: 'Dev fixture: worst-case values for every field the kalaam components render.' }
+  const one = { id: 'zz-1', c: 'zz', v: null, n: 1, page: null, url: 'https://www.naat-hindi.com/2026/12/shajrah-shareef-ya-ilaahi-rahm-farma-mustafa-ke-waaste-ya-rasoolallah-karam-kijiye-khuda-ke-waaste.html',
+    title: "Shajrah Shareef – Ya Ilaahi Rahm Farma Mustafa Ke Waaste Ya Rasool'Allah Karam Kijiye Khuda Ke Waaste",
+    sub: ['hamd', 'naat', 'manqabat', 'munajat', 'salam', 'nasheed'], ht: ['awsaf', 'ishq', 'shafaat', 'gham-e-madina', 'ghaus', 'karbala', 'milad', 'madina'], th: ['awsaf', 'ishq', 'shafaat', 'gham-e-madina', 'ghaus', 'karbala', 'milad', 'madina'],
+    s: [{ l: ['Lab Par Aa Jaata Hai Jab Naame Janaab Munh Me Ghul Jaata He Shahd e Nayaab, ' + long + ' Ke Sadqe', 'Wajd Me Hoke Ham Ay Jaan Bekaraar Jaan Kahne Lage Pari, ' + long], t: ['generosity', 'beauty', 'light', 'sins', 'love', 'longing', 'madina', 'maqta'] }] }
+  const empty = { id: 'zz-2', c: 'zz', v: null, n: 2, page: null, url: null, title: 'Ya', sub: [], ht: [], th: [], s: [] }
+  return { ...d, dict: [...d.dict, w], idx, collections: [...d.collections, coll], poems: [...d.poems, one, empty] }
+}
+
 export default function App() {
   const favStore = useFavStore()
   const size = useVerseSize()
@@ -74,7 +90,7 @@ export default function App() {
   const [query, setQuery] = useState('')
 
   useEffect(() => {
-    fetch('./data.json').then(r => r.json()).then(setData).catch(e => setErr(String(e)))
+    fetch('./data.json').then(r => r.json()).then(d => setData(worstCase(d))).catch(e => setErr(String(e)))
     const on = () => { setRoute(ROUTE()); setWord(null) }
     addEventListener('hashchange', on)
     return () => removeEventListener('hashchange', on)
@@ -242,26 +258,93 @@ function Home({ db, onSearch, word, onWord }) {
   </>
 }
 
+// Recite ("Mehfil lamp", DESIGN.md): verse at lectern size, one couplet lit, screen kept awake.
+function Recite({ db, poem, start, size, word, onWord, onClose }) {
+  const n = poem.s.length
+  const [i, setI] = useState(Math.min(start, Math.max(n - 1, 0)))
+  const [awake, setAwake] = useState(null) // true: held awake; false: the browser can't
+  const doneRef = useRef(), listRef = useRef()
+  const step = useCallback((d) => setI(x => Math.min(n - 1, Math.max(0, x + d))), [n])
+  useEffect(() => {
+    let lock = null, alive = true
+    const hold = async () => {
+      if (!('wakeLock' in navigator)) { setAwake(false); return }
+      try { if (document.visibilityState === 'visible') { lock = await navigator.wakeLock.request('screen'); if (alive) setAwake(true) } } catch { if (alive) setAwake(false) }
+    }
+    hold()
+    const onVis = () => { if (document.visibilityState === 'visible') hold() } // the lock is dropped whenever the page is hidden
+    document.addEventListener('visibilitychange', onVis)
+    return () => { alive = false; document.removeEventListener('visibilitychange', onVis); lock?.release?.() }
+  }, [])
+  useEffect(() => {
+    const back = document.activeElement, overflow = document.body.style.overflow
+    doneRef.current?.focus(); document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = overflow; back?.focus?.() }
+  }, [])
+  useEffect(() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    listRef.current?.querySelector(`[data-i="${i}"]`)?.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' })
+  }, [i])
+  useEffect(() => {
+    const onKey = (ev) => {
+      if (word) return // the meaning sheet is open and owns the keys
+      const onButton = ev.target.closest && ev.target.closest('button')
+      if (ev.key === 'Escape') { ev.preventDefault(); onClose(i) }
+      else if (['ArrowDown', 'ArrowRight', 'PageDown'].includes(ev.key) || (ev.key === ' ' && !onButton)) { ev.preventDefault(); step(1) }
+      else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(ev.key)) { ev.preventDefault(); step(-1) }
+      else if (ev.key === 'Home') { ev.preventDefault(); setI(0) }
+      else if (ev.key === 'End') { ev.preventDefault(); setI(Math.max(n - 1, 0)) }
+    }
+    addEventListener('keydown', onKey); return () => removeEventListener('keydown', onKey)
+  }, [word, i, n, step, onClose])
+  // A tap away from a word: upper half goes back, lower half goes on. Buttons cover the same moves for keyboards.
+  const tap = (ev) => { if (!ev.target.closest('button')) step(ev.clientY < innerHeight / 2 ? -1 : 1) }
+  return <div className="recite" role="dialog" aria-modal="true" aria-label={'Recite: ' + poem.title}>
+    <div className="rbar">
+      <button ref={doneRef} className="btn" onClick={() => onClose(i)}>‹ Done</button>
+      <SizeCtl size={size} />
+      <span className="rcount" aria-live="polite">{n ? `${i + 1} / ${n}` : '0 / 0'}</span>
+    </div>
+    {awake === false && <p className="rnote">This browser can't keep the screen on. Turn off auto-lock while you recite.</p>}
+    {n === 0
+      ? <p className="empty">This kalaam has no couplets yet.</p>
+      : <div className="rlist" ref={listRef} onClick={tap}>
+        {poem.s.map((s, si) => <div key={si} data-i={si} className={'rsher' + (si === i ? ' on' : '')} aria-current={si === i ? 'step' : undefined}>
+          <Verse lines={s.l} word={word} onWord={onWord} idx={db.idx} />
+        </div>)}
+        <p className="rend">{i === n - 1 ? 'End of the kalaam' : ''}</p>
+      </div>}
+    <div className="rnav">
+      <button className="btn" disabled={i <= 0} onClick={() => step(-1)}>‹ Previous</button>
+      <button className="btn" disabled={i >= n - 1} onClick={() => step(1)}>Next ›</button>
+    </div>
+  </div>
+}
+
 function Poem({ db, poem, target, word, onWord, size }) {
+  const [recite, setRecite] = useState(null) // index of the couplet Recite opened at, or null
+  const closeRecite = useCallback((at) => { setRecite(null); setTimeout(() => document.getElementById('s' + (at + 1))?.scrollIntoView({ block: 'center' }), 0) }, [])
   if (!poem) return <p className="wrap empty">Kalaam not found. <a href="#">Back to all kalaam</a></p>
   const i = db.poems.indexOf(poem), prev = db.poems[i - 1], next = db.poems[i + 1]
   return <div className="wrap">
     <div className="ph">
       <div className="phbar">
         <button className="back" onClick={() => history.length > 1 ? history.back() : go('')}>‹ Back</button>
-        <span className="acts"><SizeCtl size={size} /><FavBtn kind="k" id={poem.id} label="Fav" /></span>
+        <span className="acts"><button className="btn recite-btn" disabled={!poem.s.length} onClick={() => setRecite(target ? +target - 1 : 0)}>Recite</button><SizeCtl size={size} /><FavBtn kind="k" id={poem.id} label="Fav" /></span>
       </div>
       <nav className="trail" aria-label="Where this kalaam sits"><a href={'#poet-' + poem.c}>{poem.poet}</a> › <a href={'#poet-' + poem.c}>{db.coll[poem.c].name}{poem.c === 'hb' ? ', Vol ' + poem.v : ''}</a> › Kalaam {poem.n}</nav>
       <h1>{poem.title}</h1>
       <div className="meta"><span>{poem.s.length} {poem.s.length === 1 ? 'couplet' : 'couplets'}</span>{poem.page && <span>Book page {poem.page}</span>}{poem.url && <a href={poem.url} target="_blank" rel="noopener">Source</a>}</div>
-      {(poem.sub || []).length > 0 && <div className="chips" style={{ marginTop: 10 }}>{poem.sub.map(t => <button key={t} className="chip subj" onClick={() => go('subject-' + t)}>{db.subject[t].name}</button>)}</div>}
+      {(poem.sub || []).length > 0 && <div className="chips mt3">{poem.sub.map(t => <button key={t} className="chip subj" onClick={() => go('subject-' + t)}>{db.subject[t].name}</button>)}</div>}
       {poem.th.length > 0 && <div className="chips">{poem.th.filter(t => db.theme[t]).map(t => <button key={t} className="chip" onClick={() => go('theme-' + t)}>{db.theme[t].name}</button>)}</div>}
     </div>
+    {poem.s.length === 0 && <p className="empty">The couplets of this kalaam haven't been added yet.</p>}
     {poem.s.map((s, si) => <Sher key={si} db={db} x={{ s, p: poem, si }} n={si + 1} target={String(si + 1) === target} word={word} onWord={onWord} />)}
-    <div className="chips" style={{ justifyContent: 'space-between', marginTop: 18 }}>
+    <div className="chips pn">
       {prev ? <button className="btn" onClick={() => go('k-' + prev.id)}>‹ {prev.title.slice(0, 28)}</button> : <span />}
       {next && <button className="btn" onClick={() => go('k-' + next.id)}>{next.title.slice(0, 28)} ›</button>}
     </div>
+    {recite !== null && <Recite db={db} poem={poem} start={recite} size={size} word={word} onWord={onWord} onClose={closeRecite} />}
   </div>
 }
 
@@ -296,14 +379,14 @@ function Favs({ db, word, onWord }) {
 function Themes({ db }) {
   return <div className="wrap">
     <div className="ph"><h1>For an occasion</h1></div>
-    {db.themes.filter(t => t.g === 'Occasions').map(t => <button key={t.id} className="row" onClick={() => go('theme-' + t.id)}><span className="t">{t.name}<div className="lbl" style={{ fontFamily: 'Source Sans 3' }}>{t.desc}</div></span><span className="c">{t.n}</span></button>)}
+    {db.themes.filter(t => t.g === 'Occasions').map(t => <button key={t.id} className="row" onClick={() => go('theme-' + t.id)}><span className="t">{t.name}<div className="lbl">{t.desc}</div></span><span className="c">{t.n}</span></button>)}
     <div className="ph"><h1>Subjects</h1><div className="meta">What kind of kalaam it is: Hamd, Naat, Manqabat, Munajaat, Salaam or Nasheed.</div></div>
     {db.subjects.filter(su => su.poems.length).map(su => <SubjectRow key={su.id} su={su} />)}
     <p className="draft">Subjects follow how naat-hindi.com and Dawat-e-Islami label each kalaam. Where no source gives one, it was judged from the text; all are awaiting review.</p>
     <div className="ph"><h1>Themes</h1><div className="meta">What a kalaam talks about. A theme lists whole kalaam tagged by hand and, for many themes, the exact couplets that mention it.</div></div>
     {[...new Set(db.themes.map(t => t.g))].filter(g => g !== 'Occasions').map(g => <Fragment key={g}>
       <h2 className="sec">{g}</h2>
-      {db.themes.filter(t => t.g === g).map(t => <button key={t.id} className="row" onClick={() => go('theme-' + t.id)}><span className="t">{t.name}<div className="lbl" style={{ fontFamily: 'Source Sans 3' }}>{t.desc}</div></span><span className="c">{t.n}</span></button>)}
+      {db.themes.filter(t => t.g === g).map(t => <button key={t.id} className="row" onClick={() => go('theme-' + t.id)}><span className="t">{t.name}<div className="lbl">{t.desc}</div></span><span className="c">{t.n}</span></button>)}
     </Fragment>)}
     <p className="draft">Theme tags are drafts, made by reading each kalaam and from keyword rules, and still need review by a scholar.</p>
     <div className="ph"><h1>Poets</h1></div>
@@ -426,11 +509,11 @@ function Search({ db, q, setQ, word, onWord }) {
   const themeHits = db.themes.filter(t => ql.length > 3 && (t.name + ' ' + t.desc).toLowerCase().includes(ql) && !subs.some(su => su.id === t.id))
   return <div className="wrap res">
     <div className="ph">
-      <form className="sbox" style={{ border: '1px solid var(--line)' }} onSubmit={e => { e.preventDefault(); inp.current.blur() }}>
+      <form className="sbox boxed" onSubmit={e => { e.preventDefault(); inp.current.blur() }}>
         <input ref={inp} value={q} onChange={e => setQ(e.target.value)} placeholder="Try: eid e milad, qabr, Ghaus e Azam" aria-label="Search" enterKeyHint="search" />
         {q && <button type="button" className="ib" aria-label="Clear" onClick={() => setQ('')}>{Icon.close}</button>}
       </form>
-      <div className="chips" style={{ marginTop: 12 }}>
+      <div className="chips mt3">
         <button className={'chip' + (!poet ? ' on' : '')} onClick={() => setPick('')}>All poets</button>
         {db.collections.map(({ id, short: name }) => <button key={id} className={'chip' + (poet === id ? ' on' : '')} onClick={() => setPick(poet === id ? '' : id)}>{name}</button>)}
       </div>
@@ -441,7 +524,7 @@ function Search({ db, q, setQ, word, onWord }) {
       {ex.length > 0 && <div className="expand">Also searching words that mean this: <b>{ex.join(', ')}</b></div>}
     </div>
     {!q && !th && !poet && <p className="hint">Spelling doesn’t need to be exact: <i>kabr</i> finds <i>qabr</i>, <i>Madeena</i> finds <i>Madina</i>. English works too: try <i>grave</i>, <i>intercession</i> or <i>moon</i>.</p>}
-    {themeHits.length > 0 && <div className="chips wrapc" style={{ marginTop: 12 }}>{themeHits.map(t => <button key={t.id} className="chip" onClick={() => go('theme-' + t.id)}>Theme: {t.name}<b>{t.n}</b></button>)}</div>}
+    {themeHits.length > 0 && <div className="chips wrapc mt3">{themeHits.map(t => <button key={t.id} className="chip" onClick={() => go('theme-' + t.id)}>Theme: {t.name}<b>{t.n}</b></button>)}</div>}
     {subs.map(su => <Fragment key={su.id}>
       <h2 className="sec">{su.kind === 'theme' ? 'Theme' : 'Subject'}: {su.name} <span className="lbl">· {su.poems.length} kalaam</span></h2>
       {su.poems.slice(0, 6).map(p => <button key={p.id} className="row" onClick={() => go('k-' + p.id)}><span className="t">{p.title}</span><span className="c">{p.short}</span></button>)}
@@ -456,17 +539,19 @@ function Search({ db, q, setQ, word, onWord }) {
 
 function WordSheet({ w, onClose, onFind }) {
   const e = w.entry
+  const closeRef = useRef()
+  useEffect(() => { const back = document.activeElement; closeRef.current?.focus(); return () => back?.focus?.() }, [])
   useEffect(() => {
     const k = (ev) => ev.key === 'Escape' && onClose()
     addEventListener('keydown', k); return () => removeEventListener('keydown', k)
   }, [onClose])
   return <>
     <div className="sheet-bg" onClick={onClose} />
-    <div className="sheet" role="dialog" aria-label={'Meaning of ' + e.w}>
+    <div className="sheet" role="dialog" aria-modal="true" aria-label={'Meaning of ' + e.w}>
       <div className="grab" />
-      <div style={{ display: 'flex', alignItems: 'start' }}>
-        <div style={{ flex: 1 }}><h3>{e.w}</h3><div className="o">{e.o}</div></div>
-        <button className="ib" aria-label="Close" onClick={onClose}>{Icon.close}</button>
+      <div className="shead">
+        <div className="shead-t"><h3>{e.w}</h3><div className="o">{e.o}</div></div>
+        <button ref={closeRef} className="ib" aria-label="Close" onClick={onClose}>{Icon.close}</button>
       </div>
       <ul>{e.m.map((m, i) => <li key={i}>{m}</li>)}</ul>
       <div className="acts"><button className="btn" onClick={() => onFind(e.w)}>Find in all kalaam</button></div>
