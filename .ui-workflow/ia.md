@@ -47,6 +47,8 @@ flowchart TD
   Kalaam --> Poet
   Kalaam --> Word["Word meaning (sheet)"]
   Word --> Search
+  Footer["Footer (every page)"] --> About["About #about (Phase 9)"]
+  About --> Poet
 ```
 
 **Route rules**

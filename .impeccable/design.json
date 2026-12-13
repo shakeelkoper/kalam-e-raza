@@ -88,6 +88,11 @@
         "role": "neutral",
         "displayName": "Night",
         "canonical": "#0f1513"
+      },
+      "ink-dim": {
+        "role": "neutral",
+        "displayName": "Ink Dim",
+        "canonical": "light-dark(#5b6b64, #76887f)"
       }
     },
     "typographyMeta": {
@@ -118,6 +123,10 @@
       "label": {
         "displayName": "Label",
         "purpose": "Meta, counts, draft notes."
+      },
+      "honorific": {
+        "displayName": "Honorific glyph",
+        "purpose": "Amiri, a one-character subset for ﷺ, last in every font stack."
       }
     },
     "shadows": [

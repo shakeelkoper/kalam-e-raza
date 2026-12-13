@@ -5,6 +5,7 @@ colors:
   page: "#ffffff"
   ink: "#16201c"
   ink-soft: "#5b6b64"
+  ink-dim: "#5b6b64"
   gumbad-green: "#0e5a3a"
   zari-gold: "#a87a1d"
   zari-gold-ink: "#87601a"
@@ -33,7 +34,7 @@ typography:
     fontFamily: "Crimson Pro, serif"
     fontSize: "clamp(19px, 5.2vw, 23px)"
     fontWeight: 400
-    lineHeight: 1.75
+    lineHeight: 1.6
   list-title:
     fontFamily: "Crimson Pro, serif"
     fontSize: "19px"
@@ -73,6 +74,11 @@ typography:
     fontFamily: "Crimson Pro, serif"
     fontSize: "21px"
     fontWeight: 700
+    lineHeight: 1
+  honorific:
+    fontFamily: "Amiri, serif"
+    fontSize: "1em"
+    fontWeight: 400
     lineHeight: 1
   headword:
     fontFamily: "Crimson Pro, serif"
@@ -143,11 +149,11 @@ The diwan is a reading object, not an app. Interface parts (chips, tabs, buttons
 
 The site never looks like generic app or SaaS UI (cards, gradients, badges, dashboards), busy Islamic clip-art (mosque silhouettes, heavy arabesque borders, glitter, stock patterns), lyrics-site clutter (ads, pop-ups, sidebars, walls of related links) or stark tech minimalism (cold black and white, monospace, hairline-thin type).
 
-**Signature: "Mehfil lamp".** When a reciter taps Recite, the diwan becomes a lamp-lit lectern. The verse is set at lectern size, the current couplet is lit on Green Tint and marked by one gold thread, and the others are dimmed but readable (at least 3:1). The screen is kept awake, and a tap moves to the next couplet. The motion verb is "settle like a page": short and soft, and nothing bounces. The page is still while the reader is idle; this is a deliberate choice for a reading site used in a gathering. The full concept and the alternatives are in `.ui-workflow/design-plan.md`.
+**Signature: "Mehfil lamp".** When a reciter taps Recite, the diwan becomes a lamp-lit lectern. The verse is set at lectern size, the current couplet is lit on Green Tint and marked by one gold thread, and the others are dimmed but readable (at least 3:1). The screen is kept awake. A tap on any couplet lights it, so the light keeps the reciter's place, and a tap on the lit couplet moves to the next. The motion verb is "settle like a page": short and soft, and nothing bounces. The page is still while the reader is idle; this is a deliberate choice for a reading site used in a gathering. The full concept and the alternatives are in `.ui-workflow/design-plan.md`.
 
 **Key Characteristics:**
 - One reading column, at most 720px wide, mobile first
-- Verse set in Crimson Pro italic at 19 to 24px with a 1.75 line height
+- Verse set in Crimson Pro italic at 19 to 24px with a 1.6 line height inside a misra and a wider .8em pause between misras
 - A Gumbad Green binding with a white page; Zari Gold used sparingly
 - Flat surfaces with hairline rules, separated by tone rather than shadow
 - Light and dark themes from the same tokens, using `light-dark()`
@@ -167,8 +173,9 @@ Two signature colours on a white page: Gumbad Green carries identity and action,
 - **Page** (#ffffff, dark theme #0f1513): the reading surface.
 - **Ink** (#16201c, dark theme #e8efe9): verse and body text.
 - **Ink Soft** (#5b6b64, dark theme #9fb1a8): meta lines, counts, labels and couplet numbers.
+- **Ink Dim** (#5b6b64, dark theme #76887f; `--text-dim`): the unlit couplets in Recite. In dark it sits 4.9:1 on Night and 3.2:1 below the lit ink, so the lamp shows in a dim room.
 - **Hairline** (#e3e9e5, dark theme #22302a): rules between rows and couplets, and chip and button borders.
-- **Green Tint** (#eef5f1, dark theme #15221c): chip fill, the daily card, draft notes and a linked couplet's highlight.
+- **Green Tint** (#eef5f1, dark theme #15221c): chip fill, the Sher of the day ground, draft notes, a linked couplet and the lit couplet in Recite.
 - **Band Ink** (#f4faf6): text on the green binding.
 - **On Green** (#ffffff, dark theme #0f1513): text on any green fill (active chip, subject chip, selected word). Dark text in the dark theme measures 5.8:1; white failed at 3.2:1.
 - **Heart** (#d92d4a, dark theme #ff6b7d): the Fav heart only.
@@ -183,12 +190,13 @@ Two signature colours on a white page: Gumbad Green carries identity and action,
 **Verse and Display Font:** Crimson Pro (serif). A bookish old-style face whose italic carries the poetry.
 **Interface Font:** Source Sans 3 (system-ui fallback). A plain humanist sans for everything that is not verse or a heading.
 **Hindi Labels:** Noto Sans Devanagari, used for the Hindi names of subjects and themes.
+**Honorific glyph:** Amiri, loaded as a one-character subset (`text=ﷺ`) and placed last in every stack, so ﷺ is drawn properly; neither text face has it.
 
 ### Hierarchy
 - **Display** (700, clamp(32px, 8vw, 48px), line height 1.05, balanced wrap): the home hero headline only.
 - **Headline** (700, clamp(28px, 7vw, 40px), line height 1.1): kalaam, subject and theme page titles.
 - **Title** (700, 22px, line height 1.2; 19px on search results): section headings.
-- **Verse** (italic 400, clamp(19px, 5.2vw, 23px), 24px at 900px and up, line height 1.75): couplets. Each line hangs with a 1.1em negative indent, so wrapped lines indent under the first, and is set with `text-wrap: balance`, so a long misra breaks into two even halves instead of leaving one word alone. Reader steps multiply this size (see Verse Size Control).
+- **Verse** (italic 400, clamp(19px, 5.2vw, 23px), 24px at 900px and up, line height 1.6, with .8em between the two misras; 1em in Recite): couplets. Each line hangs with a 1.1em negative indent, so wrapped lines indent under the first, and is set with `text-wrap: balance`, so a long misra breaks into two even halves instead of leaving one word alone. Reader steps multiply this size (see Verse Size Control).
 - **List Title** (500, 19px, line height 1.3): kalaam names in lists.
 - **Body** (400, 16px, line height 1.55): interface text and descriptions.
 - **Label** (400, 13px, Ink Soft): meta lines, counts, tags and draft notes.
@@ -203,9 +211,10 @@ The motion verb is "settle like a page": short and soft, and nothing bounces. Ti
 | --- | --- | --- | --- |
 | Meaning sheet | Rises from the bottom (transform) over a fading scrim | 280ms; scrim 200ms | Shows the meaning comes from the word below and keeps the verse in place behind it |
 | Recite opening | Fades in (opacity) | 200ms | Marks the change into reciting without a hard cut |
-| Recite step | The lit couplet's ground and ink cross-fade; the list scrolls to centre it | 280ms; scroll is the browser's smooth scroll | Keeps the reciter's place: the eye follows the light, not a jump |
+| Recite step | The lit couplet's ground, ink and gold thread cross-fade (the thread is always there, transparent, so the height never changes); the list scrolls to centre it | 280ms; scroll is the browser's smooth scroll | Keeps the reciter's place: the eye follows the light, not a jump |
 | Fav heart | Scales to 1.35 and back once when turned on | 280ms | Confirms the save; the only playful moment, and it happens only on a deliberate tap |
-| Buttons and top-bar buttons | Scale to 0.97 while pressed | 120ms | Touch has no hover, so a press needs its own feedback |
+| Buttons and top-bar buttons | Scale to 0.97 while pressed (chips nudge down 1px); only when reduced motion is off | 120ms | Touch has no hover, so a press needs its own feedback |
+| Meaning sheet, swiped | Follows the finger; if let go short of closing, settles back from where it is | 280ms | The handle promises a drag, so it must answer one |
 | Chips, tabs, rows, links | Colour or border change on hover or selection | 200ms | Shows what will respond, without movement |
 
 **Deliberately still:** the size steps (animating font size would move the layout under the reader), page changes, and closing the sheet or Recite (leaving should be immediate). The page does nothing while the reader is idle.
@@ -213,7 +222,7 @@ The motion verb is "settle like a page": short and soft, and nothing bounces. Ti
 ## Layout
 
 - **Column:** a single centred column, at most 720px wide, with side padding of max(4vw, 16px). The top bar uses max(4vw, 12px).
-- **Top bar:** sticky, at least 56px tall. `scroll-padding-top` and `scroll-margin-top` are 72px so linked couplets land clear of it.
+- **Top bar:** sticky, at least 56px tall. On phones the tagline wraps to two short lines, so the bar is about 71px there. `scroll-padding-top` and `scroll-margin-top` are 88px so linked couplets land clear of it. At wide sizes its contents line up with the page column.
 - **Rhythm:** a spacing scale of 4, 8, 12, 16, 20, 24, 28 and 40px (`--s1` to `--s8`). A few established gaps (14px in rows and chips, 22px above couplets) are kept as they are. Sections open with 28px above their heading, and couplets have 22px above and 14px below.
 - **Breakpoint:** one breakpoint at 900px, where the hero gets more padding and the verse grows to 24px. Everything else is fluid.
 - **Horizontal scrolling:** chip rows and tab rows scroll sideways on narrow screens instead of wrapping. Search results switch to wrapping.
@@ -232,25 +241,29 @@ One rule: the radius grows with the surface. It is 4px on a word, 8px on control
 
 ## Components
 
-**Top Bar (the binding).** The book's spine. It is Gumbad Green with Band Ink, holding the brand in Crimson Pro 700 at 21px with a small Source Sans tagline, and three 44px icon buttons: Fav, Subjects and themes, and Search. The current page's icon gets a 14% white wash.
+**Top Bar (the binding).** The book's spine. It is Gumbad Green with Band Ink, holding the brand in Crimson Pro 700 at 21px with a small Source Sans tagline, and three labelled links, Search, Browse and Fav: a 20px icon over a 12px Source Sans 600 label, at least 52px wide and 48px tall (44px wide under 360px). The Fav heart is in Heart on Band. The current page gets `aria-current="page"` and a 14% white wash.
 
-**Search Box.** A white field on the green hero, 50px tall, with a 12px radius and a 16px input (so iOS does not zoom). On the search page it sits on the page with a hairline border instead.
+**Search Box.** A Page-coloured field (white, or Night in dark with a hairline) on the green hero, 50px tall, with a 12px radius and a 16px input (so iOS does not zoom). On the search page it sits on the page with a hairline border instead.
 
-**Chips.** Pills on Green Tint with a hairline border, at least 40px tall, with 15px text and an optional soft count in 600 weight. When active (`.on`) a chip fills Gumbad Green with white text. Subject chips on a kalaam page are always filled green. They scroll horizontally.
+**Chips.** Pills on Green Tint with a hairline border, at least 40px tall, with 15px text and an optional soft count in 600 weight. When active (`.on`) a chip fills Gumbad Green with white text. Subject chips on a kalaam page are outlined (Gumbad Green border and 600 text on Green Tint) and lead the one chip row; Recite keeps the header's only fill. They scroll horizontally. On Search the only filter row is the poets (`aria-pressed`); themes are reached from Browse or by typing, where a matching theme appears as a "Theme:" chip, so the search page doesn't open on forty chips.
 
 **Tabs.** Text tabs at least 44px tall in Ink Soft 600. The active tab turns Gumbad Green with a 3px underline.
 
 **List Row.** A full-width button with a hairline bottom rule, at least 52px tall. It holds an optional right-aligned number, the title in List Title type with an optional label line, and a soft count on the right. Fav rows add a 40px heart button.
 
-**Couplet (signature component).** The verse in Verse type. Every word that has a meaning is a button with a dotted Gumbad Green underline at 45% opacity, offset 5px. A selected word fills Gumbad Green with white text. Below the verse sits a footer: the couplet number, theme tags (12.5px pills on Green Tint), and the Fav and Copy buttons. A couplet opened from a link gets a Green Tint gradient wash.
+**Couplet (signature component).** The verse in Verse type. Every word that has a meaning is a button with a dotted Gumbad Green underline at 45% opacity, offset 5px. A selected word fills Gumbad Green with white text. The two misras of a couplet are .8em apart (1em in Recite), well beyond the 1.6 leading between the halves of a wrapped misra, so a wrapped couplet never reads as four lines of verse. Below the verse, theme tags (13px pills with a 40px hit area) wrap on their own row, then a fixed row holds the couplet number on the left and Fav and Copy on the right.
 
-**Meaning Sheet.** A bottom sheet with 18px top corners, at most 75vh tall, rising in 0.22s with a grab handle. It shows the headword in Crimson Pro 700 at 32px, the origin in Ink Soft, and the meanings as a 17px list. A "Find in all kalaam" action sits below, then a draft or Rekhta source note.
+On a kalaam page, Fav and Copy show only under the **picked** couplet, so a long kalaam reads as verse rather than as a column of button pairs. A couplet opened from a link starts picked. A tap anywhere on a couplet that isn't a word picks it, and the couplet number is a 40px button (`aria-expanded`, named "Couplet N: Fav or copy") that does the same from the keyboard and closes it again. On hover devices the number turns Gumbad Green while the couplet is under the pointer. A saved couplet that isn't picked keeps a small 16px heart beside its number. In lists of single couplets (search results, Fav, theme pages, the Sher of the day) Fav and Copy always show, because each item there stands alone. A couplet opened from a link sits on Green Tint under one gold thread, like the lit couplet in Recite.
 
-**Buttons.** A secondary style only: Page fill, hairline border, 10px radius, Gumbad Green 600 text at 14px, and at least 40px tall. Fav buttons turn Heart-coloured when on, and the heart pops (scale 1.35 over 0.28s).
+**Meaning Sheet.** A bottom sheet with 18px top corners, at most 75vh tall, rising in 280ms with a grab handle. Swiping the handle or heading down closes it: it follows the finger, closes past 80px or on a flick, and otherwise settles back. Everything outside it is inert while it is open. It shows the headword in Crimson Pro 700 at 32px, the origin in Ink Soft, and the meanings as a 17px list. A "Find in all kalaam" action sits below, then a draft or Rekhta source note.
+
+**Buttons.** A secondary style only: Page fill, hairline border, 8px radius, Gumbad Green 600 text at 14px, and at least 40px tall. Fav buttons turn Heart-coloured when on, and the heart pops (scale 1.35 over 0.28s).
 
 **Verse Size Control.** Two buttons, A− and A+, in the kalaam header next to Fav. They step the verse type through ×1, ×1.15, ×1.3 and ×1.5 (`--vs` on `<html>`); interface type does not change. The choice is kept on the device (`kalam-e-raza.size.v1`) and applies to every kalaam. A button is disabled at the end of the range.
 
-**Recite (signature, planned for Phases 5 to 7).** A full-screen reading mode opened from the kalaam header. Verse is set at ×1.3 or the reader's size, whichever is larger. The current couplet sits on Green Tint with a gold thread; the others are dimmed to no less than 3:1. Tapping the lower half moves to the next couplet and the upper half to the previous one; on desktop, arrow keys and Space do the same. The Screen Wake Lock keeps the phone awake, with a one-line note where the browser lacks it. "Done" or Esc returns to the same couplet.
+**Recite (signature).** A full-screen reading mode opened from the kalaam header, at the couplet across the middle of the screen (or the linked one). The bar shows Done, the size control, the kalaam's title and the count. Verse is set at ×1.3 of the reader's size (×1.5 at 900px and up), so every size step shows. The current couplet sits on Green Tint under one gold thread; the others use Ink Dim. A tap on a couplet lights it; a tap on the lit couplet moves to the next. Only the lit couplet's words open meanings, so a tap elsewhere never opens the dictionary. Previous and Next, arrow keys, Page Up/Down, Space, Home and End do the same moves without touch. The Screen Wake Lock keeps the phone awake, with a one-line note where the browser lacks it. "Done" or Esc returns to the same couplet.
+
+**About page (`#about`).** Plain headed text in the one column, with no cards. It opens with what the site is, then the poet rows, then two definition lists ("How to use it", "How far to trust it") with 600-weight terms. It closes with a Draft Note. Every count is read from the data, so it never goes stale. A 44px "About this site" link in the footer reaches it from every page.
 
 **Draft Note.** Label text on Green Tint with an 8px radius. It marks content still awaiting review.
 
@@ -260,7 +273,7 @@ One rule: the radius grows with the surface. It is 4px on a word, 8px on control
 
 ### Do:
 - **Do** keep every screen to one reading column of at most 720px.
-- **Do** set verse only in Crimson Pro italic, with a line height of 1.75 and hanging-indented lines.
+- **Do** set verse only in Crimson Pro italic, with a line height of 1.6 inside a misra, a wider pause between misras, and hanging-indented lines.
 - **Do** keep tap targets at least 40px (chips and buttons), 44px for icon buttons and tabs, and 52px for list rows.
 - **Do** define every colour with `light-dark()`, so both themes stay in step.
 - **Do** label drafts with the Draft Note, and credit sources in the footer.
@@ -274,3 +287,14 @@ One rule: the radius grows with the surface. It is 4px on a word, 8px on control
 - **Don't** fill any area with Zari Gold. It is a thread, not a cloth.
 - **Don't** use italic for anything but verse.
 - **Don't** lift surfaces with shadows beyond the two in the Shadow Vocabulary.
+
+### Rules from the owner's corrections
+Each rule below came from a decision the owner made during review. The reason is kept with it so a later change can tell whether the rule still applies.
+- **Do** let any tap on a couplet in Recite light it, and let a tap on the lit couplet move on. *Why:* the light is the reciter's bookmark. Lighting only the next couplet lost their place whenever they looked away (Phase 8, 14 Dec).
+- **Do** let only the lit couplet's words open meanings in Recite. *Why:* in a gathering a stray tap must never cover the verse with a sheet (Phase 8).
+- **Do** show Fav and Copy only under the picked couplet on a kalaam page. *Why:* twenty identical button pairs made a kalaam read like a form. The actions are still one tap away (Phase 8 cut list, built in Phase 9).
+- **Don't** put a wall of filter chips on Search. Keep only the poet filter. *Why:* about forty theme chips buried the search box and duplicated Browse (Phase 8 cut list).
+- **Do** outline subject chips (Gumbad Green border, 600) rather than fill them. *Why:* the kalaam header's only filled control is Recite, so the main action stays unmistakable (Phase 8).
+- **Do** keep home and footer copy to one line where it can be. Fold credits under "Sources and credits". *Why:* the owner chose shorter copy over complete copy on the first screen. The credits stay one tap away and are never removed (Phase 8).
+- **Do** let the tagline wrap to two lines on phones rather than shrinking or cutting it (Phase 8).
+- **Do** keep a text size control on every reading surface. *Why:* the first interview put readability while reciting first, and the reader asked for one (Phase 2, H7).
