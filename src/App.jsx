@@ -9,6 +9,7 @@ const ALIAS = { love: 'ishq', intercession: 'shafaat', longing: 'gham-e-madina',
 const Icon = {
   search: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>,
   tag: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 12V4h8l10 10-8 8L3 12Z" /><circle cx="7.5" cy="7.5" r="1.5" /></svg>,
+  book: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z" /><path d="M4 19a2 2 0 0 1 2-2h13" /></svg>,
   close: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 6l12 12M18 6 6 18" /></svg>,
 }
 
@@ -36,6 +37,24 @@ function useFavStore() {
   return useMemo(() => ({ favs, toggle }), [favs, toggle])
 }
 
+// Verse text size, kept on this device only: a multiplier on the verse type (DESIGN.md Verse), set as --vs on <html>.
+const SIZE_KEY = 'kalam-e-raza.size.v1'
+const SIZES = [1, 1.15, 1.3, 1.5]
+function useVerseSize() {
+  const [i, setI] = useState(() => { try { return Math.max(0, SIZES.indexOf(+localStorage.getItem(SIZE_KEY))) } catch { return 0 } })
+  useEffect(() => {
+    document.documentElement.style.setProperty('--vs', SIZES[i])
+    try { localStorage.setItem(SIZE_KEY, SIZES[i]) } catch { } // storage blocked: the size holds for this visit only
+  }, [i])
+  return [i, setI]
+}
+function SizeCtl({ size: [i, setI] }) {
+  return <div className="sizectl" role="group" aria-label="Verse text size">
+    <button className="btn" aria-label="Smaller verse text" disabled={i === 0} onClick={() => setI(i - 1)}><span className="a-sm">A</span>−</button>
+    <button className="btn" aria-label="Larger verse text" disabled={i === SIZES.length - 1} onClick={() => setI(i + 1)}><span className="a-lg">A</span>+</button>
+  </div>
+}
+
 function FavBtn({ kind, id, label }) {
   const { favs, toggle } = useContext(FavCtx)
   const [pop, setPop] = useState(false)
@@ -47,6 +66,7 @@ function FavBtn({ kind, id, label }) {
 
 export default function App() {
   const favStore = useFavStore()
+  const size = useVerseSize()
   const [data, setData] = useState(null)
   const [err, setErr] = useState(null)
   const [route, setRoute] = useState(ROUTE())
@@ -75,9 +95,10 @@ export default function App() {
   const search = (q) => { setQuery(q); go('search') }
   let view
   const k = route.match(/^k-(\w+-\d+)(?:-s(\d+))?$/)
-  if (k) view = <Poem db={db} poem={db.byId[k[1]]} target={k[2]} word={word} onWord={openWord} />
+  if (k) view = <Poem db={db} poem={db.byId[k[1]]} target={k[2]} word={word} onWord={openWord} size={size} />
   else if (route === 'themes') view = <Themes db={db} />
   else if (route.startsWith('theme-')) view = <Theme db={db} id={ALIAS[route.slice(6)] || route.slice(6)} word={word} onWord={openWord} />
+  else if (route.startsWith('poet-')) view = <Poet db={db} id={route.slice(5)} />
   else if (route.startsWith('subject-')) {
     const id = route.slice(8) === 'durood' ? 'salam' : route.slice(8)
     view = db.subject[id] ? <Subject db={db} id={id} /> : <Theme db={db} id={ALIAS[id] || id} word={word} onWord={openWord} />
@@ -89,9 +110,9 @@ export default function App() {
   return <FavCtx.Provider value={favStore}>
     <header className="top">
       <a className="brand" href="#">Kalam-e-Raza<small>Ala Hazrat & other poets · Roman Urdu</small></a>
-      <button className="ib heart" aria-label="Fav" title="Fav" aria-current={route === 'fav' ? 'page' : undefined} onClick={() => go('fav')}><Heart on /></button>
-      <button className="ib" aria-label="Subjects and themes" onClick={() => go('themes')}>{Icon.tag}</button>
-      <button className="ib" aria-label="Search" onClick={() => go('search')}>{Icon.search}</button>
+      <button className="nb" aria-current={route === 'search' ? 'page' : undefined} onClick={() => go('search')}>{Icon.search}<span>Search</span></button>
+      <button className="nb" aria-current={route === 'themes' ? 'page' : undefined} onClick={() => go('themes')}>{Icon.book}<span>Browse</span></button>
+      <button className="nb heart" aria-current={route === 'fav' ? 'page' : undefined} onClick={() => go('fav')}><Heart on /><span>Fav</span></button>
     </header>
     <main>{view}</main>
     <footer className="wrap">
@@ -178,7 +199,7 @@ function Sher({ db, x, n, word, onWord, showFrom, target }) {
     <div className="sfoot">
       {!showFrom && <span className="sno">{n}</span>}
       {showFrom && <span className="sno" />}
-      {x.s.t.map(t => <button className="tag" key={t} onClick={() => go('theme-' + t)}>{db.theme[t]?.name}</button>)}
+      {x.s.t.filter(t => showFrom || !x.p.th.includes(t)).map(t => <button className="tag" key={t} onClick={() => go('theme-' + t)}>{db.theme[t]?.name}</button>)}
       <FavBtn kind="s" id={`${x.p.id}-s${x.si + 1}`} />
       <button className="btn" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
     </div>
@@ -207,10 +228,13 @@ function Home({ db, onSearch, word, onWord }) {
         <div className="lbl">Sher of the day</div>
         <Sher db={db} x={daily} n={daily.si + 1} word={word} onWord={onWord} showFrom />
       </div>
-      <h2 className="sec">Browse by subject</h2>
+      <h2 className="sec">By subject</h2>
       <div className="chips">{db.subjects.filter(su => su.poems.length).map(su => <button key={su.id} className="chip" onClick={() => go('subject-' + su.id)}>{su.name}<b>{su.poems.length}</b></button>)}</div>
-      <h2 className="sec">Browse by theme</h2>
-      <div className="chips">{db.themes.map(t => <button key={t.id} className="chip" onClick={() => go('theme-' + t.id)}>{t.name}<b>{t.n}</b></button>)}</div>
+      <h2 className="sec">For an occasion</h2>
+      <div className="chips">{db.themes.filter(t => t.g === 'Occasions').map(t => <button key={t.id} className="chip" onClick={() => go('theme-' + t.id)}>{t.name}<b>{t.n}</b></button>)}</div>
+      <h2 className="sec">By poet</h2>
+      {db.collections.map(c => <PoetRow key={c.id} db={db} c={c} />)}
+      <button className="btn more" onClick={() => go('themes')}>All subjects, occasions and themes</button>
       <h2 className="sec">All kalaam</h2>
       <div className="tabs" role="tablist">{tabs.map(([v, name, f]) => <button key={v} role="tab" aria-selected={vol === v} className={'tab' + (vol === v ? ' on' : '')} onClick={() => setVol(v)}>{name} · {db.poems.filter(f).length}</button>)}</div>
       {list.map(p => <button key={p.id} className="row" onClick={() => go('k-' + p.id)}><span className="num">{p.n}</span><span className="t">{p.title}</span><span className="c">{p.s.length}</span></button>)}
@@ -218,17 +242,18 @@ function Home({ db, onSearch, word, onWord }) {
   </>
 }
 
-function Poem({ db, poem, target, word, onWord }) {
+function Poem({ db, poem, target, word, onWord, size }) {
   if (!poem) return <p className="wrap empty">Kalaam not found. <a href="#">Back to all kalaam</a></p>
   const i = db.poems.indexOf(poem), prev = db.poems[i - 1], next = db.poems[i + 1]
   return <div className="wrap">
     <div className="ph">
       <div className="phbar">
         <button className="back" onClick={() => history.length > 1 ? history.back() : go('')}>‹ Back</button>
-        <FavBtn kind="k" id={poem.id} label="Fav" />
+        <span className="acts"><SizeCtl size={size} /><FavBtn kind="k" id={poem.id} label="Fav" /></span>
       </div>
+      <nav className="trail" aria-label="Where this kalaam sits"><a href={'#poet-' + poem.c}>{poem.poet}</a> › <a href={'#poet-' + poem.c}>{db.coll[poem.c].name}{poem.c === 'hb' ? ', Vol ' + poem.v : ''}</a> › Kalaam {poem.n}</nav>
       <h1>{poem.title}</h1>
-      <div className="meta"><span>{poem.poet}</span>{poem.c === 'hb' ? <span>Hadaiq-e-Bakhshish vol {poem.v}, kalaam {poem.n}</span> : <span>{db.coll[poem.c].name}, {poem.n}</span>}<span>{poem.s.length} {poem.s.length === 1 ? 'couplet' : 'couplets'}</span>{poem.page && <span>Book page {poem.page}</span>}{poem.url && <a href={poem.url} target="_blank" rel="noopener">Source</a>}</div>
+      <div className="meta"><span>{poem.s.length} {poem.s.length === 1 ? 'couplet' : 'couplets'}</span>{poem.page && <span>Book page {poem.page}</span>}{poem.url && <a href={poem.url} target="_blank" rel="noopener">Source</a>}</div>
       {(poem.sub || []).length > 0 && <div className="chips" style={{ marginTop: 10 }}>{poem.sub.map(t => <button key={t} className="chip subj" onClick={() => go('subject-' + t)}>{db.subject[t].name}</button>)}</div>}
       {poem.th.length > 0 && <div className="chips">{poem.th.filter(t => db.theme[t]).map(t => <button key={t} className="chip" onClick={() => go('theme-' + t)}>{db.theme[t].name}</button>)}</div>}
     </div>
@@ -270,15 +295,41 @@ function Favs({ db, word, onWord }) {
 
 function Themes({ db }) {
   return <div className="wrap">
+    <div className="ph"><h1>For an occasion</h1></div>
+    {db.themes.filter(t => t.g === 'Occasions').map(t => <button key={t.id} className="row" onClick={() => go('theme-' + t.id)}><span className="t">{t.name}<div className="lbl" style={{ fontFamily: 'Source Sans 3' }}>{t.desc}</div></span><span className="c">{t.n}</span></button>)}
     <div className="ph"><h1>Subjects</h1><div className="meta">What kind of kalaam it is: Hamd, Naat, Manqabat, Munajaat, Salaam or Nasheed.</div></div>
     {db.subjects.filter(su => su.poems.length).map(su => <SubjectRow key={su.id} su={su} />)}
     <p className="draft">Subjects follow how naat-hindi.com and Dawat-e-Islami label each kalaam. Where no source gives one, it was judged from the text; all are awaiting review.</p>
     <div className="ph"><h1>Themes</h1><div className="meta">What a kalaam talks about. A theme lists whole kalaam tagged by hand and, for many themes, the exact couplets that mention it.</div></div>
-    {[...new Set(db.themes.map(t => t.g))].map(g => <Fragment key={g}>
+    {[...new Set(db.themes.map(t => t.g))].filter(g => g !== 'Occasions').map(g => <Fragment key={g}>
       <h2 className="sec">{g}</h2>
       {db.themes.filter(t => t.g === g).map(t => <button key={t.id} className="row" onClick={() => go('theme-' + t.id)}><span className="t">{t.name}<div className="lbl" style={{ fontFamily: 'Source Sans 3' }}>{t.desc}</div></span><span className="c">{t.n}</span></button>)}
     </Fragment>)}
     <p className="draft">Theme tags are drafts, made by reading each kalaam and from keyword rules, and still need review by a scholar.</p>
+    <div className="ph"><h1>Poets</h1></div>
+    {db.collections.map(c => <PoetRow key={c.id} db={db} c={c} />)}
+  </div>
+}
+
+function PoetRow({ db, c }) {
+  return <button className="row" onClick={() => go('poet-' + c.id)}><span className="t">{c.name}<div className="lbl">{c.poet}</div></span><span className="c">{db.poems.filter(p => p.c === c.id).length}</span></button>
+}
+
+function Poet({ db, id }) {
+  const c = db.coll[id]
+  if (!c) return <p className="wrap empty">Poet not found.</p>
+  const poems = db.poems.filter(p => p.c === id)
+  const parts = id === 'hb' ? [['Volume 1', poems.filter(p => p.v === 1)], ['Volume 2', poems.filter(p => p.v === 2)]] : [['', poems]]
+  return <div className="wrap">
+    <div className="ph">
+      <button className="back" onClick={() => go('themes')}>‹ Browse</button>
+      <h1>{c.name}</h1><div className="meta"><span>{c.poet}</span><span>{c.years}</span><span>{poems.length} kalaam</span></div>
+    </div>
+    {parts.map(([name, list]) => <Fragment key={name}>
+      {name && <h2 className="sec">{name}</h2>}
+      {list.map(p => <div className="frow" key={p.id}><button className="row" onClick={() => go('k-' + p.id)}><span className="num">{p.n}</span><span className="t">{p.title}<div className="lbl">{p.sub.map(x => db.subject[x].name).join(' · ')}</div></span><span className="c">{p.s.length}</span></button><FavBtn kind="k" id={p.id} /></div>)}
+    </Fragment>)}
+    <p className="draft">{c.credit}</p>
   </div>
 }
 

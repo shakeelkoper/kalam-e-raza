@@ -60,7 +60,7 @@ h2.sec{font:700 22px/1.2 "Crimson Pro",serif;margin:28px 0 12px}
 
 .sher{position:relative;padding:22px 0 14px;border-bottom:1px solid var(--line);scroll-margin-top:72px}
 .sher.target{background:linear-gradient(90deg,var(--tint),transparent);margin:0 -12px;padding-left:12px;padding-right:12px;border-radius:8px}
-.v{font:italic 400 clamp(19px,5.2vw,23px)/1.75 "Crimson Pro",serif;margin:0}
+.v{font:italic 400 calc(clamp(19px,5.2vw,23px)*var(--vs,1))/1.75 "Crimson Pro",serif;margin:0}
 .v span.ln{display:block;padding-left:1.1em;text-indent:-1.1em}
 .w{background:none;border:0;padding:0 1px;margin:0;font:inherit;cursor:pointer;border-radius:4px;text-decoration:underline dotted color-mix(in srgb,var(--green) 45%,transparent);text-underline-offset:5px;text-decoration-thickness:1px}
 .w.on{background:var(--hl);color:var(--hlInk);text-decoration:none;padding:0 4px}
@@ -107,9 +107,26 @@ h2.sec{font:700 22px/1.2 "Crimson Pro",serif;margin:28px 0 12px}
 .more{display:block;margin:18px auto;width:100%}
 .empty{padding:28px 0;color:var(--soft);text-align:center}
 footer{margin-top:40px;padding:24px 0 40px;border-top:1px solid var(--line);font-size:13.5px;color:var(--soft)}
-@media(min-width:900px){.hero{padding:40px 0 44px}.v{font-size:24px}}
+@media(min-width:900px){.hero{padding:40px 0 44px}.v{font-size:calc(24px*var(--vs,1))}}
 
 .hi{font-family:"Noto Sans Devanagari","Source Sans 3",sans-serif}
 .row .lbl{font-family:"Source Sans 3",sans-serif;font-size:13.5px;margin-top:2px}
 .chip.subj{background:var(--green);color:#fff;border-color:var(--green)}
 .ph+.row,.draft+.ph{margin-top:0}.draft+.ph{margin-top:22px}
+
+/* Labelled top-bar buttons (ia.md F2) */
+.nb{background:none;border:0;min-width:52px;height:48px;border-radius:10px;display:grid;place-items:center;align-content:center;gap:2px;cursor:pointer;color:inherit;font:600 11px/1 "Source Sans 3",sans-serif;padding:0 4px}
+.nb svg{width:20px;height:20px}
+.nb.heart svg{color:var(--heartBand)}
+.nb[aria-current=page]{background:rgba(255,255,255,.14)}
+.nb:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* Kalaam header: trail and verse size control (ia.md F1, F4) */
+.trail{font-size:14px;color:var(--soft);margin-top:4px}
+.trail a{color:var(--green);text-decoration:none;font-weight:600}
+.trail a:hover{text-decoration:underline}
+.acts{display:flex;gap:8px;align-items:center}
+.sizectl{display:flex;gap:4px}
+.sizectl .btn{min-width:44px;padding:8px 10px;font-weight:700}
+.sizectl .btn:disabled{opacity:.4;cursor:default}
+.a-sm{font-size:13px}.a-lg{font-size:18px}
+.brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
