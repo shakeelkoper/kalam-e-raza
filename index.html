@@ -6,6 +6,19 @@
 <meta name="description" content="Na'at and kalaam of Ala Hazrat and six poets of his tradition in Roman Urdu. Tap a word for its meaning, find a kalaam by a line, recite with the screen awake." />
 <meta name="theme-color" content="#0e5a3a" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0b2e21" media="(prefers-color-scheme: dark)" />
+<!-- The reader's theme (Auto, Light or Dark), applied before the first paint so a saved Dark never flashes white.
+     App.jsx calls window.krTheme too, so this is the one place that sets it. Key: kalam-e-raza.theme.v1 -->
+<script>
+window.krTheme = function (t) {
+  var r = document.documentElement, band = { light: '#0e5a3a', dark: '#0b2e21' }
+  if (t === 'light' || t === 'dark') r.dataset.theme = t; else { t = 'auto'; delete r.dataset.theme }
+  document.querySelectorAll('meta[name=theme-color]').forEach(function (m) {
+    m.content = t === 'auto' ? band[/dark/.test(m.media) ? 'dark' : 'light'] : band[t]
+  })
+  return t
+}
+try { window.krTheme(localStorage.getItem('kalam-e-raza.theme.v1')) } catch (e) { } // storage blocked: follow the phone
+</script>
 <title>Kalam-e-Raza</title>
 <link rel="icon" href="./icon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="./apple-touch-icon.png" />

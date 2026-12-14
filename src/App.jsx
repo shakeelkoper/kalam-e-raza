@@ -25,7 +25,7 @@ const morphFrom = (e) => {
 const SEGS = [['occasions', 'Occasions'], ['subjects', 'Subjects'], ['poets', 'Poets'], ['themes', 'Themes']] // job order: a gathering first
 // The tab a route belongs to. A kalaam has none of its own (it keeps the tab it was opened from); an unknown
 // route belongs to none, so a Not found page doesn't claim a tab.
-const tabOf = (r) => r === '' || r === 'about' ? 'home' : r === 'search' || r === 'fav' ? r
+const tabOf = (r) => r === '' || r === 'about' || r === 'features' ? 'home' : r === 'search' || r === 'fav' ? r
   : SEGS.some(([id]) => id === r) || /^(poet|subject|theme)-/.test(r) ? 'library' : null
 const tabNow = (route) => history.state?.tab || tabOf(route) || (route.startsWith('k-') ? 'library' : null)
 // The page above this one: kalaam -> its poet, poet/subject/theme -> its Library section. Tab roots have none.
@@ -35,7 +35,7 @@ function upOf(db, r) {
   if (r.startsWith('poet-')) return 'poets'
   if (r.startsWith('subject-')) return db.subject[r.slice(8) === 'durood' ? 'salam' : r.slice(8)] ? 'subjects' : 'themes'
   if (r.startsWith('theme-')) return db.theme[ALIAS[r.slice(6)] || r.slice(6)]?.g === 'Occasions' ? 'occasions' : 'themes'
-  if (r === 'about') return ''
+  if (r === 'about' || r === 'features') return ''
   return null
 }
 
@@ -127,6 +127,50 @@ function SizeCtl({ size: [i, setI] }) {
   return <div className="sizectl" role="group" aria-label="Verse text size">
     <button className="btn" disabled={i === 0} onClick={() => setI(i - 1)}><span className="a-sm">A</span>−<span className="vh"> smaller verse text</span></button>
     <button className="btn" disabled={i === SIZES.length - 1} onClick={() => setI(i + 1)}><span className="a-lg">A</span>+<span className="vh"> larger verse text</span></button>
+  </div>
+}
+
+// Theme: Auto (follows the phone), Light or Dark, kept on this device only. index.html applies the saved one
+// before the first paint with window.krTheme, the one function that sets it (data-theme on <html>, theme-color).
+const THEME_KEY = 'kalam-e-raza.theme.v1'
+const THEMES = [['auto', 'Auto', 'Follows your phone'], ['light', 'Light'], ['dark', 'Dark']]
+const THEME_IC = {
+  auto: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" /></svg>,
+  light: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>,
+  dark: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" /></svg>,
+}
+// A disclosure in the top bar: the button names the current theme, the menu is three radios. Arrow keys
+// preview a theme in place; a tap, Enter or Esc closes it, and so does tapping outside or a page change.
+function ThemeMenu({ route }) {
+  const [t, setT] = useState(() => document.documentElement.dataset.theme || 'auto')
+  const [open, setOpen] = useState(false)
+  const ref = useRef(null), btn = useRef(null)
+  const close = (refocus) => { setOpen(false); if (refocus) btn.current?.focus() }
+  const pick = (v) => {
+    setT(window.krTheme ? window.krTheme(v) : v)
+    try { v === 'auto' ? localStorage.removeItem(THEME_KEY) : localStorage.setItem(THEME_KEY, v) } catch { } // storage blocked: the theme holds for this visit only
+  }
+  useEffect(() => setOpen(false), [route])
+  useEffect(() => {
+    if (!open) return
+    ref.current.querySelector('input:checked')?.focus()
+    const out = (e) => { if (!ref.current?.contains(e.target)) setOpen(false) }
+    const key = (e) => { if (e.key === 'Escape') close(true) }
+    addEventListener('pointerdown', out); addEventListener('keydown', key)
+    return () => { removeEventListener('pointerdown', out); removeEventListener('keydown', key) }
+  }, [open])
+  const name = THEMES.find(x => x[0] === t)[1]
+  return <div className="thwrap" ref={ref} onBlur={e => { if (e.relatedTarget && !ref.current.contains(e.relatedTarget)) setOpen(false) }}>
+    <button ref={btn} className="nb thbtn" aria-expanded={open} aria-controls="thmenu" aria-label={`Theme: ${name}`} title="Theme" onClick={() => setOpen(!open)}>{THEME_IC[t]}</button>
+    {open && <fieldset className="thmenu" id="thmenu">
+      <legend>Theme</legend>
+      {THEMES.map(([v, n, d]) => <label key={v} className="thopt">
+        {/* a keyboard arrow also fires click (detail 0): it previews; a real tap (detail > 0) chooses and closes */}
+        <input type="radio" name="kr-theme" value={v} checked={t === v} onChange={() => pick(v)}
+          onClick={e => { if (e.detail) close(true) }} onKeyDown={e => { if (e.key === 'Enter') close(true) }} />
+        {THEME_IC[v]}<span>{n}{d && <small>{d}</small>}</span>
+      </label>)}
+    </fieldset>}
   </div>
 }
 
@@ -252,6 +296,7 @@ export default function App() {
   }
   else if (route === 'fav') view = <Favs db={db} word={word} onWord={openWord} />
   else if (route === 'about') view = <About db={db} />
+  else if (route === 'features') view = <Features db={db} />
   else if (route === 'search') view = <Search db={db} q={query} setQ={setQuery} word={word} onWord={openWord} />
   else if (route === '') view = <Home db={db} word={word} onWord={openWord} />
   else view = <NotFound what="Page" />
@@ -263,12 +308,13 @@ export default function App() {
       {inner && <span className={'bartitle' + (titled ? ' on' : '')} aria-hidden="true">{routeName(db, route)}</span>}
       <a className="brand" href="#">Kalam-e-Raza<small>Ala Hazrat & other poets · Roman Urdu</small></a>
       <nav className="topnav" aria-label="Main">{tabLinks}</nav>
+      <ThemeMenu route={route} />
     </header>
     {!online && <p className="offline" role="status">You're offline. Every kalaam still opens; source and Rekhta links need a connection.</p>}
     <main>{inner && <div className="wrap backrow"><Back db={db} route={route} /></div>}{view}</main>
     <footer className="wrap">
       <p>Prototype for review: subjects, theme tags and word meanings are drafts awaiting scholarly checking.</p>
-      <a className="flink" href="#about" aria-current={route === 'about' ? 'page' : undefined}>About this site</a>
+      <div className="flinks"><a className="flink" href="#about" aria-current={route === 'about' ? 'page' : undefined}>About this site</a><a className="flink" href="#features" aria-current={route === 'features' ? 'page' : undefined}>Features</a></div>
       {/* Every collection's credit stays in the footer, folded so it doesn't fill the phone under each page (user decision, 13 Dec) */}
       <details className="credits"><summary>Sources and credits</summary>
         {db.collections.map(c => <p key={c.id}><b>{c.name}</b>: poetry of {c.poet} ({c.years}). {c.credit}</p>)}
@@ -287,7 +333,7 @@ function routeName(db, route) {
     : route.startsWith('theme-') ? db.theme[id(6)]?.name
     : route.startsWith('subject-') ? (db.subject[route.slice(8) === 'durood' ? 'salam' : route.slice(8)] || db.theme[id(8)])?.name
     : route.startsWith('poet-') ? db.coll[route.slice(5)]?.short
-    : { '': 'Home', search: 'Search', fav: 'Fav', about: 'About', poets: 'Poets', subjects: 'Subjects', occasions: 'Occasions', themes: 'Themes' }[route]
+    : { '': 'Home', search: 'Search', fav: 'Fav', about: 'About', features: 'Features', poets: 'Poets', subjects: 'Subjects', occasions: 'Occasions', themes: 'Themes' }[route]
 }
 function pageTitle(db, route) {
   const c = route.match(/-s(\d+)$/), name = routeName(db, route)
@@ -366,7 +412,7 @@ function Verse({ lines, word, onWord, idx }) {
   })}</span>)}</p>
 }
 
-// On a kalaam page (onPick given) Fav and Copy show only under the picked couplet: the linked one, or the one the
+// On a kalaam page (onPick given) Fav, Copy and Share show only under the picked couplet: the linked one, or the one the
 // reader tapped or opened with its number. Lists of single couplets (search, Fav, themes) always show them.
 function Sher({ db, x, n, word, onWord, showFrom, target, open = true, onPick }) {
   const { favs } = useContext(FavCtx)
@@ -378,6 +424,19 @@ function Sher({ db, x, n, word, onWord, showFrom, target, open = true, onPick })
     catch { setCopied("Couldn't copy: select the text instead") } // clipboard blocked (old browser, insecure page, permission)
     setTimeout(() => setCopied(''), 2500)
   }
+  // Share: the verse, who wrote it, and the couplet's own link (#k-<id>-s<n>, which opens the kalaam at this
+  // couplet), as one text. The link goes inside the text, not in share()'s url field, because some apps (WhatsApp
+  // on iPhone) keep only the url and drop the text. Where the browser can't share, that same text is copied.
+  const share = async () => {
+    const text = x.s.l.join('\n') + '\n— ' + x.p.poet + ', ' + x.p.title + '\n' + location.href.split('#')[0] + `#k-${x.p.id}-s${x.si + 1}`
+    if (navigator.share) {
+      try { await navigator.share({ title: x.p.title, text }); return }
+      catch (e) { if (e.name === 'AbortError') return } // the reader closed the share sheet: nothing to say
+    }
+    try { await navigator.clipboard.writeText(text); setCopied('Link copied') }
+    catch { setCopied("Couldn't copy: select the text instead") }
+    setTimeout(() => setCopied(''), 2500)
+  }
   const pickTap = (ev) => { if (onPick && !open && !ev.target.closest('button,a')) onPick() }
   return <article className={'sher' + (target ? ' target' : '') + (onPick && open ? ' picked' : '')} id={'s' + n} onClick={pickTap}>
     <Verse lines={x.s.l} word={word} onWord={onWord} idx={db.idx} />
@@ -385,12 +444,13 @@ function Sher({ db, x, n, word, onWord, showFrom, target, open = true, onPick })
     {tags.length > 0 && <div className="stags">{tags.map(t => <a className="tag" key={t} href={'#' + 'theme-' + t}>{db.theme[t]?.name}</a>)}</div>}
     <div className="sfoot">
       {onPick
-        ? <button className="sno pick" aria-expanded={open} aria-label={`Couplet ${n}: Fav or copy`} onClick={onPick}>{n}{Icon.more}</button>
+        ? <button className="sno pick" aria-expanded={open} aria-label={`Couplet ${n}: Fav, copy or share`} onClick={onPick}>{n}{Icon.more}</button>
         : <span className="sno">{showFrom ? '' : n}</span>}
       {!open && favs.s.includes(sid) && <span className="saved"><Heart on /><span className="vh">In Fav</span></span>}
-      {open && copied && copied !== 'Copied' && <span className="lbl" role="status">{copied}</span>}
+      {open && copied && copied !== 'Copied' && copied !== 'Link copied' && <span className="lbl" role="status">{copied}</span>}
       {open && <FavBtn kind="s" id={sid} />}
       {open && <button className="btn" onClick={copy}><span aria-live="polite">{copied === 'Copied' ? 'Copied' : 'Copy'}</span></button>}
+      {open && <button className="btn" onClick={share} aria-label={copied === 'Link copied' ? undefined : `Share couplet ${n}`}><span aria-live="polite">{copied === 'Link copied' ? 'Copied with link' : 'Share'}</span></button>}
     </div>
   </article>
 }
@@ -512,7 +572,7 @@ function Recite({ db, poem, start, size, word, onWord, onClose }) {
 
 function Poem({ db, poem, target, word, onWord, size }) {
   const [recite, setRecite] = useState(null) // index of the couplet Recite opened at, or null
-  const [pick, setPick] = useState(target) // couplet number whose Fav and Copy show; starts on the linked one
+  const [pick, setPick] = useState(target) // couplet number whose Fav, Copy and Share show; starts on the linked one
   const [seen, setSeen] = useState(poem?.id + '/' + target)
   if (seen !== poem?.id + '/' + target) { setSeen(poem?.id + '/' + target); setPick(target) } // new kalaam or link: reset
   const closeRecite = useCallback((at) => { setRecite(null); if (poem) saveRecent(poem.id, at + 1); setTimeout(() => document.getElementById('s' + (at + 1))?.scrollIntoView({ block: 'center' }), 0) }, [poem])
@@ -791,7 +851,7 @@ function About({ db }) {
       <div className="meta">What this site is, how to use it, and how far to trust it.</div>
     </div>
     <p>Kalam-e-Raza is a reader for the na’at, manqabat, munajat and salaam of Ala Hazrat Imam Ahmad Raza Khan and the poets who follow him, in Roman Urdu. It is for anyone who loves this kalaam but cannot read Urdu script: to find a kalaam, recite it correctly and understand it.</p>
-    <p>It is free, with no ads and no login. Your Fav and your text size are kept on this device only.</p>
+    <p>It is free, with no ads and no login. Your Fav, text size and theme are kept on this device only.</p>
 
     <h2 className="sec">Poets and collections</h2>
     <p>{db.poems.length} kalaam by Ala Hazrat and {db.collections.length - 1} poets of his tradition.</p>
@@ -808,10 +868,11 @@ function About({ db }) {
       <dt>Text size</dt>
       <dd>A− and A+ make the verse smaller or larger. The size is remembered on this device for every kalaam.</dd>
       <dt>Fav</dt>
-      <dd>On a kalaam, tap a couplet or its number to show its Fav and Copy buttons, or tap Fav at the top to keep the whole kalaam. Everything you keep is in <a href="#fav">Fav</a>, on this device and in this browser only, so it doesn’t follow you to another phone.</dd>
+      <dd>On a kalaam, tap a couplet or its number to show its Fav, Copy and Share buttons, or tap Fav at the top to keep the whole kalaam. Everything you keep is in <a href="#fav">Fav</a>, on this device and in this browser only, so it doesn’t follow you to another phone.</dd>
       <dt>Sharing</dt>
-      <dd>Each kalaam and each couplet has its own link, so a shared link opens at the exact couplet.</dd>
+      <dd>Each kalaam and each couplet has its own link. Share under a couplet sends the verse with its link, or copies both, and the link opens at that exact couplet.</dd>
     </dl>
+    <p><a href="#features">Every feature, in detail</a>, including the light and dark theme.</p>
 
     <h2 className="sec">How far to trust it</h2>
     <dl className="howto">
@@ -827,6 +888,79 @@ function About({ db }) {
     <p className="draft">This is a prototype for review. Theme tags, subjects judged from the text and draft meanings are awaiting checking by a scholar, and are labelled as drafts where they appear.</p>
     <p>Full credits for each collection are under “Sources and credits” at the foot of every page.</p>
     <div className="chips mt3"><a className="btn" href={'#search'}>Search</a><a className="btn" href={'#poets'}>Library</a><a className="btn" href={'#'}>Home</a></div>
+  </div>
+}
+
+// Features (#features, linked from the footer and About): everything the app does, in detail, for a reader
+// deciding whether it will serve them. Counts and names come from the data, so the page can't drift from it.
+function Features({ db }) {
+  const occ = db.themes.filter(t => t.g === 'Occasions').map(t => t.name)
+  const subs = db.subjects.filter(s => s.poems.length).map(s => s.name)
+  const nThemes = db.themes.filter(t => t.g !== 'Occasions').length
+  const rekhta = db.dict.filter(e => e.r).length
+  const list = (a) => a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]
+  return <div className="wrap about feat">
+    <div className="ph">
+      <h1>Features</h1>
+      <div className="meta">Everything Kalam-e-Raza can do, and where to find it.</div>
+    </div>
+    <p>{db.poems.length} kalaam by Ala Hazrat and {db.collections.length - 1} poets of his tradition, in Roman Urdu. Free, with no ads and no login, on a phone or a computer.</p>
+
+    <h2 className="sec">Find a kalaam</h2>
+    <dl className="howto">
+      <dt>Search by what you remember</dt>
+      <dd>Type a line, a word or a poet’s name in the <a href="#search">Search</a> tab, or the search box on Home. Spelling doesn’t need to be exact: <i>kabr</i> finds <i>qabr</i>, <i>Madeena</i> finds <i>Madina</i>. English works too: try <i>grave</i>, <i>intercession</i> or <i>moon</i>. Results show matching themes, kalaam and single couplets, and the poet chips narrow them to one poet. Your last 5 searches wait under the empty box, on this device only, and Clear removes them.</dd>
+      <dt>For an occasion</dt>
+      <dd>The <a href="#occasions">Library</a> opens on {occ.length} occasions: {list(occ)}. Each shows its kalaam, and the single couplets that speak of it, with counts that match the page they open. They are also the chips on Home.</dd>
+      <dt>By subject, poet or theme</dt>
+      <dd>The Sections menu in the Library (a drawer on phones, a side menu on wide screens) switches between Occasions, <a href="#subjects">Subjects</a> ({list(subs)}), <a href="#poets">Poets</a> (each collection, with its own page) and <a href="#themes">Themes</a>: {nThemes} themes in groups that fold open, with a filter to find one by name.</dd>
+      <dt>Pick up where you left off</dt>
+      <dd>Home’s Continue reading card reopens the last kalaam at the couplet you were on, and up to four more you opened recently are listed under Recently opened.</dd>
+      <dt>Sher of the day</dt>
+      <dd>A different couplet on Home each day, with the kalaam it comes from.</dd>
+    </dl>
+
+    <h2 className="sec">Read and understand</h2>
+    <dl className="howto">
+      <dt>Word meanings</dt>
+      <dd>A word with a dotted underline has a meaning. Tap it and the meaning rises from the foot of the screen, with the verse still in place behind it; close it or swipe it down to read on. “Find in all kalaam” searches for that word everywhere. {rekhta} of the {db.dict.length} meanings are shortened from Rekhta Dictionary and link to the full entry there; the rest are drafts.</dd>
+      <dt>Couplet themes</dt>
+      <dd>Where a couplet speaks of a theme beyond its kalaam’s own, a small tag under it names that theme, and opens it with its other couplets.</dd>
+      <dt>Text size</dt>
+      <dd>On any kalaam, A− and A+ set the verse in one of four sizes. The size is kept on this device for every kalaam.</dd>
+      <dt>Light and dark theme</dt>
+      <dd>The theme button at the top right of every page offers Auto, which follows your phone’s setting, Light or Dark. Your choice is kept on this device and applies as soon as the site opens.</dd>
+    </dl>
+
+    <h2 className="sec">Recite</h2>
+    <dl className="howto">
+      <dt>One couplet at a time</dt>
+      <dd>On any kalaam, Recite fills the screen with the verse at reading-stand size and lights one couplet. Tap the lit couplet, or Next, to move on; tap any other couplet to light it.</dd>
+      <dt>Screen kept awake</dt>
+      <dd>While you recite, the screen stays on where the browser allows it, so it doesn’t dim mid-kalaam.</dd>
+      <dt>Back to your place</dt>
+      <dd>Done returns you to the kalaam at the couplet you reached.</dd>
+    </dl>
+
+    <h2 className="sec">Keep and share</h2>
+    <dl className="howto">
+      <dt>Fav</dt>
+      <dd>Keep a whole kalaam with Fav at its top, or a single couplet: tap the couplet or its number (with the ⋯) to show its Fav, Copy and Share buttons. Everything you keep is in the <a href="#fav">Fav</a> tab.</dd>
+      <dt>Copy a couplet</dt>
+      <dd>Copy puts the couplet on your clipboard with the poet and the kalaam’s name, ready to paste into a message.</dd>
+      <dt>Links to the exact couplet</dt>
+      <dd>Every couplet has its own link. Tap a couplet, or its number with the ⋯, then Share: on a phone this opens your share sheet (WhatsApp and the rest) with the verse, the poet and kalaam’s name, and the link, as one message; elsewhere that same text is copied, ready to paste. Whoever opens it lands on that couplet in its kalaam, and Back still leads into the site. A kalaam’s own link is the address of its page.</dd>
+    </dl>
+
+    <h2 className="sec">Offline and private</h2>
+    <dl className="howto">
+      <dt>Works offline</dt>
+      <dd>After one visit with a connection, every kalaam opens without one. Source and Rekhta links still need a connection.</dd>
+      <dt>Kept on your device</dt>
+      <dd>There is no account. Your Fav, recent reading, recent searches, text size and theme are stored in this browser on this device only, so they don’t follow you to another phone and are cleared if you clear the browser’s site data.</dd>
+    </dl>
+    <p className="draft"><b>Draft:</b> theme and occasion tags, subjects judged from the text and many word meanings are awaiting checking by a scholar. <a href="#about">How far to trust it</a></p>
+    <div className="chips mt3"><a className="btn" href={'#search'}>Search</a><a className="btn" href={'#occasions'}>Library</a><a className="btn" href={'#about'}>About</a></div>
   </div>
 }
 
