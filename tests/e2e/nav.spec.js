@@ -13,9 +13,10 @@ test('tabs mark the current section on every page, and Back names where it goes'
   await expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page')
 
   await nav.getByRole('link', { name: 'Library' }).click()
-  await expect(page).toHaveURL(/#poets$/)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Library')
-  await page.getByRole('link', { name: /^Hasan Raza/ }).click()
+  await expect(page).toHaveURL(/#occasions$/) // a new reader starts at Occasions (Phase 8, owner)
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Occasions')
+  await open(page, 'poets')
+  await page.getByRole('link', { name: /Hasan Raza/ }).first().click()
   await expect(nav.getByRole('link', { name: 'Library' })).toHaveAttribute('aria-current', 'page')
   await expect(page.locator('.back:visible')).toHaveText('Poets')
 
@@ -77,7 +78,7 @@ test('the Library tab reopens the section last used, and Back names it', async (
   await page.locator('nav[aria-label=Main]:visible').getByRole('link', { name: 'Home' }).click()
   await lib.click()
   await expect(page).toHaveURL(/#subjects$/)
-  await page.locator('main a.row').first().click() // Hamd
+  await page.locator('main .libbody a').first().click() // Hamd
   await page.locator('main a.row').first().click()
   await expect(page.locator('.back:visible')).toHaveText('Hamd')
 })
@@ -88,4 +89,29 @@ test('no page is wider than the screen (chip rows with hidden units)', async ({ 
     const [sw, cw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth])
     expect(sw, '#' + h).toBeLessThanOrEqual(cw)
   }
+})
+
+test('Library sections switch from a menu, and a theme group opens from it', async ({ page }) => {
+  await open(page, 'subjects')
+  if (isPhone(page)) {
+    await page.getByRole('button', { name: 'Sections' }).click()
+    const d = page.getByRole('dialog', { name: 'Library sections' })
+    await expect(d.getByRole('link', { name: /Subjects/ })).toHaveAttribute('aria-current', 'page')
+    await page.keyboard.press('Escape')
+    await expect(d).toHaveCount(0)
+    await page.getByRole('button', { name: 'Sections' }).click()
+  }
+  const places = page.locator('main .acc').getByRole('button', { name: /^Places/ })
+  if (isPhone(page)) await page.getByRole('dialog', { name: 'Library sections' }).getByRole('button', { name: 'Places' }).click()
+  else { // wide screens list the groups once, beside the menu (Phase 8 cut)
+    await page.locator('aside.libside').getByRole('link', { name: /Themes/ }).click()
+    await places.click()
+  }
+  await expect(page).toHaveURL(/#themes$/)
+  await expect(places).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByRole('link', { name: /Kaaba and Makkah/ })).toBeVisible()
+  await places.click()
+  await expect(page.getByRole('link', { name: /Kaaba and Makkah/ })).toBeHidden()
+  await page.getByRole('searchbox').fill('madina')
+  await expect(page.getByRole('link', { name: /Safar-e-Madina/ })).toBeVisible()
 })

@@ -75,3 +75,21 @@ Done when: `#subject-naat?poet=or`, or an equivalent, restores the filter and st
 **T15. Label the bare numbers (extends T4).** S. *Done 14 Dec (review.md C3); this also closes T4.*
 Why: the tester couldn't tell what "22", "Hadaiq 1 · 17" and "Gham-e-Madina 151" count.
 Done when: every count says its unit, visibly or as hidden text, with no title cut shorter at 320px.
+
+## From the Library redesign and its review (14–15 Dec)
+
+**T16. Sort broad themes by how strongly they match.** M
+Why: "Generosity and mercy" matches 643 couplets and "Noor" 302, so the theme pages don't help anyone choose (Steve Jobs review, rounds 1–3). It didn't block shipping, because Occasions is now the way in for "something for tonight".
+Done when: a theme page lists hand-tagged kalaam first, then kalaam ordered by their number of matched couplets. Or, for a theme that covers most of the book, the page says so and points to narrower themes.
+
+**T17. Check the first-visit layout shift on Themes on a real phone.** S (check, not code)
+Why: a script-driven first visit shifted the footer by CLS 0.067. It is most likely a web-font swap, and taps are excluded by `hadRecentInput` (review.md M2).
+Done when: on a phone with an empty cache, opening Themes from the drawer shows no visible jump, or the cause is fixed (for example, preloading the Crimson Pro 700 face).
+
+**T18. Watch the two Design Spells leads before more motion work.** S
+Why: the motion references for menus and list-to-page came from 60fps write-ups. The Design Spells clips (Doji browsing, Transit menu) only have video (references.md, 15 Dec).
+Done when: both are watched and anything worth taking is added to references.md, or they are dropped.
+
+**T19. Sign in to the Details MCP.** S (owner)
+Why: it was added on 15 Dec for web navigation and transition references, but needs the owner's OAuth sign-in.
+Done when: `/mcp` → Details → Authenticate succeeds, and `/ask-ui-workflow` can search it.

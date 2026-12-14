@@ -15,7 +15,7 @@
  --r-word:4px;--r-ctl:8px;--r-card:12px;--r-sheet:18px;--r-pill:999px;
  --fs-nav:12px;--fs-label:13px;--fs-meta:14px;--fs-ui:15px;--fs-body:16px;--fs-lead:17px;--fs-list:19px;--fs-brand:21px;--fs-title:22px;--fs-word:32px;
  --verse-base:clamp(19px,5.2vw,23px);--verse-wide:24px;
- --dur-press:120ms;--dur-state:200ms;--dur-sheet:280ms;--ease:cubic-bezier(.2,.7,.2,1);
+ --dur-press:120ms;--dur-state:200ms;--dur-sheet:280ms;--stagger:30ms;--ease:cubic-bezier(.2,.7,.2,1);
  --font-verse:"Crimson Pro","Amiri",serif;--font-ui:"Source Sans 3","Amiri",system-ui,sans-serif;--font-hi:"Noto Sans Devanagari","Source Sans 3","Amiri",sans-serif;
  /* 2. semantic */
  --surface:light-dark(var(--paper),var(--night));
@@ -44,7 +44,7 @@ body{margin:0;background:var(--surface);color:var(--text);font:var(--fs-body)/1.
 button{font:inherit;color:inherit}
 a{color:var(--accent)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 
 .top{position:sticky;top:0;z-index:20;background:var(--band);color:var(--band-ink);display:flex;align-items:center;gap:var(--s2);padding:var(--s2) max(4vw,var(--s3),calc((100% - var(--col))/2 + max(4vw,var(--s4))));min-height:var(--topbar-h)}
 .brand{font:700 var(--fs-brand)/1 var(--font-verse);letter-spacing:.2px;color:inherit;text-decoration:none;flex:1}
@@ -325,8 +325,6 @@ body{padding-bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom))}
 .kfrom{margin:var(--s1) 0 0;font-size:var(--fs-meta);color:var(--text-soft)}
 .kfrom a{color:var(--accent);font-weight:600;text-decoration:none}
 /* Library */
-.ph.lib{border-bottom:0;padding-bottom:0}
-.tabs.seg{margin-bottom:var(--s2)}
 a.tab{text-decoration:none}
 a.tab[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
 .meta.lead{margin:var(--s3) 0 var(--s2)}
@@ -355,3 +353,137 @@ h2.sec:has(.btn.link){display:flex;align-items:center}
 /* the chip row contains its visually hidden unit text (.vh is absolute), or it would widen the page */
 .chips{position:relative}
 .qrow .t{font:400 var(--fs-body)/1.4 var(--font-ui)}
+
+/* Library, redesigned 14 Dec (owner: "the tab strip inside Library is poor; the app looks too simple").
+   Sections switch from a menu, not a tab strip: a drawer on phones, a sticky side menu at 900px and up.
+   Subjects and occasions are tiles (few items, each with a description); poets are rows with a monogram;
+   themes fold into their groups. Tiles sit on Green Tint with no shadow, so the page stays a page. */
+.ph.lib{border-bottom:0;padding:var(--s5) 0 0}
+.libhead{display:flex;align-items:center;justify-content:space-between;gap:var(--s3)}
+.libhead h1{margin-bottom:0}
+.secbtn{flex:none;gap:var(--s2);min-height:44px;padding-inline:var(--s3) var(--s4);border-radius:var(--r-pill)}
+.secbtn svg{width:20px;height:20px}
+.ph.lib .meta.lead{margin:var(--s2) 0 0;max-width:40em}
+.libbody{padding-top:var(--s4)}
+.libside{display:none}
+
+/* section menu (drawer and side menu) */
+.libnav,.lsub{list-style:none;margin:0;padding:0}
+.libnav>li+li{margin-top:var(--s1)}
+.lni{display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s3);min-height:56px;border-radius:var(--r-ctl);color:var(--text);text-decoration:none;transition:background var(--dur-state) var(--ease),border-color var(--dur-state) var(--ease)}
+.lt{display:flex;flex-direction:column;font:600 var(--fs-ui)/1.25 var(--font-ui)}
+.lt small{font:400 var(--fs-label)/1.3 var(--font-ui);color:var(--text-soft);margin-top:2px}
+.lni.on{background:var(--tint)}
+.lni.on .lt{color:var(--accent)}
+.lsub{margin:var(--s1) 0 var(--s2) var(--s3);padding-left:var(--s4);border-left:1px solid var(--line)}
+.lsi{display:flex;align-items:center;width:100%;min-height:40px;padding:0 var(--s3);border:0;background:none;border-radius:var(--r-ctl);text-align:left;cursor:pointer;font-size:var(--fs-meta);color:var(--text-soft);transition:color var(--dur-state) var(--ease),background var(--dur-state) var(--ease)}
+
+/* phone drawer: slides in from the side its Sections button sits on, over a scrim; Esc, Close or the scrim shut it */
+.drawer-bg{position:fixed;inset:0;background:var(--scrim);z-index:40;animation:fade var(--dur-sheet) var(--ease)}
+.drawer{position:fixed;top:0;bottom:0;right:0;z-index:41;width:min(86vw,340px);background:var(--surface);border-left:1px solid var(--line);padding:var(--s2) var(--s3) calc(var(--s6) + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;animation:slidein var(--dur-sheet) var(--ease)}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:var(--s2) 0 var(--s3) var(--s3);margin-bottom:var(--s2);border-bottom:1px solid var(--line);font:700 var(--fs-title)/1.2 var(--font-verse)}
+@keyframes slidein{from{transform:translateX(100%)}}
+
+/* poets: a monogram leads each row */
+.prow{align-items:center}
+.mono{flex:none;width:44px;height:44px;border-radius:var(--r-pill);display:grid;place-items:center;background:var(--tint);color:var(--accent);font:700 var(--fs-title)/1 var(--font-verse);transition:background var(--dur-state) var(--ease),color var(--dur-state) var(--ease)}
+.prow .c{align-self:center}
+.mono{font-size:var(--fs-lead);letter-spacing:.02em}
+
+/* subjects and occasions: tiles, two to a row on phones, three on wide screens */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3)}
+.tile{display:flex;flex-direction:column;gap:var(--s1);min-height:148px;padding:var(--s4);border-radius:var(--r-card);background:var(--tint);border:1px solid transparent;color:var(--text);text-decoration:none;transition:border-color var(--dur-state) var(--ease),transform var(--dur-press) var(--ease)}
+.tn{align-self:flex-start;font:700 var(--fs-title)/1.15 var(--font-verse);text-wrap:balance}
+.th{font-size:var(--fs-meta);color:var(--gold-ink);line-height:1.3}
+.td{flex:1;font-size:var(--fs-label);line-height:1.4;color:var(--text-soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:var(--s1)}
+.tc{display:inline-flex;align-items:center;gap:2px;margin-top:var(--s2);font:600 var(--fs-label)/1 var(--font-ui);color:var(--accent)}
+.tc .chev{width:16px;height:16px;transition:transform var(--dur-state) var(--ease)}
+@media(min-width:360px) and (max-width:899px){.tiles>:last-child:nth-child(odd){grid-column:1/-1;min-height:0}}
+@media(max-width:359px){.tiles{grid-template-columns:1fr}.tile{min-height:0}}
+
+/* themes: a filter, then groups that fold open */
+.tfilter{display:flex;align-items:center;gap:var(--s2)}
+.tfilter .sbox{flex:1;min-height:48px}
+.tfilter .sbox input{height:46px}
+.tfilter .btn.link{margin-left:0;flex:none}
+.acc{margin-top:var(--s3)}
+.grp h2{margin:0;font:inherit}
+.grp h2 button{transition:border-color var(--dur-sheet) var(--ease);display:flex;align-items:center;gap:var(--s3);width:100%;min-height:60px;padding:var(--s3) 2px;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;text-align:left;color:var(--text)}
+.gt{flex:1;font:700 var(--fs-list)/1.25 var(--font-verse)}
+.gc{flex:none;font:400 var(--fs-label)/1 var(--font-ui);color:var(--text-soft)}
+.grp h2 .chev{color:var(--text-soft);transition:transform var(--dur-sheet) var(--ease)}
+.grp.on h2 .chev{transform:rotate(180deg);color:var(--accent)}
+.grp.on h2 button{border-bottom-color:transparent}
+.gp{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows var(--dur-sheet) var(--ease),visibility 0s linear var(--dur-sheet)}
+.grp.on .gp{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+.gpi{overflow:hidden;margin-left:var(--s2);padding-left:var(--s3);border-left:1px solid var(--line)}
+.gpi::after{content:"";display:block;height:var(--s3)}
+.gpi .row:last-child{border-bottom:0}
+.flist{margin-top:var(--s3)}
+
+/* the Kalaam / Couplets switch on a theme page is a segmented control, not a tab strip */
+.tabs[role=tablist]{display:inline-flex;gap:2px;padding:3px;margin:var(--s3) 0 var(--s1);border:1px solid var(--line);border-radius:var(--r-pill);background:var(--tint)}
+.tabs[role=tablist] .tab{border:0;border-radius:var(--r-pill);min-height:40px;padding:var(--s2) var(--s4);transition:background var(--dur-state) var(--ease),color var(--dur-state) var(--ease)}
+.tabs[role=tablist] .tab.on{background:var(--surface);color:var(--accent);box-shadow:0 0 0 1px var(--line)}
+
+/* motion: a section settles in, its items rise one after another (killed by reduced motion) */
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.libbody.enter>:not(.tiles,.plist,.acc),.libbody.enter :is(.tiles,.plist,.acc)>*,.drawer .libnav>li{animation:rise var(--dur-sheet) var(--ease) both}
+:is(.libbody.enter :is(.tiles,.plist,.acc),.drawer .libnav)>:nth-child(2){animation-delay:calc(1 * var(--stagger))}
+:is(.libbody.enter :is(.tiles,.plist,.acc),.drawer .libnav)>:nth-child(3){animation-delay:calc(2 * var(--stagger))}
+:is(.libbody.enter :is(.tiles,.plist,.acc),.drawer .libnav)>:nth-child(n+4){animation-delay:calc(3 * var(--stagger))}
+.drawer .libnav>li{animation-name:risex}
+@keyframes risex{from{opacity:0;transform:translateX(12px)}}
+/* a tapped row answers with colour, not movement: rows are used tens of times a visit */
+a.row{transition:background var(--dur-press) var(--ease)}
+a.row:active{background:var(--tint)}
+/* a tapped tile's title becomes the page heading (View Transition); the rest of the page cross-fades */
+.vt-in .ph h1{view-transition-name:kr-title;width:fit-content}
+::view-transition-group(kr-title){animation-duration:var(--dur-sheet);animation-timing-function:var(--ease)}
+/* only the title moves: the old page goes at once and the new one fades in after 120ms, as the title lands, so
+   the flying title never crosses settled text (Phase 8 verdicts) */
+::view-transition-old(root){animation:none;opacity:0}
+::view-transition-new(root){animation:fade var(--dur-press) var(--ease) var(--dur-press) both}
+/* the bars hold still through the morph, so only the page body waits for the title to land */
+.top{view-transition-name:kr-bar}.tabbar{view-transition-name:kr-tabs}
+::view-transition-old(kr-bar){animation:none;opacity:0}::view-transition-new(kr-bar),::view-transition-group(kr-bar),::view-transition-group(kr-tabs){animation:none}
+::view-transition-new(kr-title){animation-duration:var(--dur-sheet)}
+/* the old title leaves fast, so a title that wrapped in its tile never shows as a ghost under the heading */
+::view-transition-old(kr-title){animation-duration:var(--dur-press)}
+@media (prefers-reduced-motion:no-preference){.tile:active,.lni:active{transform:scale(.98)}}
+@media (hover:hover){
+  .tile:hover{border-color:var(--accent)}
+  .tile:hover .tc .chev{transform:translateX(3px)}
+  .lni:not(.on):hover{background:var(--tint)}
+  .lsi:hover{color:var(--accent);background:var(--tint)}
+  .prow:hover .mono{background:var(--accent);color:var(--on-accent)}
+  .grp h2 button:hover .gt{color:var(--accent)}
+}
+
+/* wide screens: the menu stays beside the list */
+@media (min-width:900px){
+  .wrap.wide{max-width:calc(var(--col) + 300px)}
+  .libgrid{display:grid;grid-template-columns:248px minmax(0,1fr);gap:var(--s8);align-items:start}
+  .libside{display:block;position:sticky;top:calc(var(--topbar-h) + var(--s5));padding-top:var(--s5);max-height:calc(100vh - var(--topbar-h) - var(--s6));overflow-y:auto}
+  .secbtn{display:none}
+  .tiles{grid-template-columns:repeat(3,1fr)}
+}
+
+/* Phase 8 re-run fixes for the Library (review.md, 15 Dec) */
+.tiles+.draft{margin-top:var(--s6)}
+.plist .row:last-child{border-bottom:0}
+@media(max-width:899px){.tiles.occ{grid-template-columns:1fr}.tiles.occ .tile{min-height:0}.tiles.occ>:last-child{grid-column:auto}}
+@media(min-width:900px){
+  .tiles>:last-child:nth-child(3n+2){grid-column:span 2}
+  /* wide screens have room: chip rows wrap instead of scrolling sideways, which a mouse can't do */
+  .chips:not(.wrapc){flex-wrap:wrap;overflow:visible}
+  .wrap>.chips:not(.wrapc),.ph>.chips:not(.wrapc),.wrap>.ph+.chips:not(.wrapc){margin-inline:0;padding-inline:0}
+  /* the top bar and footer share the Library's wider column, so the three line up */
+  body:has(.libgrid) :is(.top,footer){--col:calc(720px + 300px)}
+}
+/* owner's cuts at the Phase 8 verdict (15 Dec): the menu is names and counts only; on wide screens the theme
+   groups are not listed twice (they sit beside the menu on the Themes page); the footer's draft line is not
+   repeated under a page that shows its own Draft Note */
+@media(min-width:900px){.libside .lsub{display:none}}
+body:has(main .draft) footer>p:first-child{display:none}
+.row .c .nz{color:var(--text)}

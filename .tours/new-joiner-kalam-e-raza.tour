@@ -48,7 +48,7 @@
       "file": "src/App.jsx",
       "pattern": "function useModal",
       "title": "One rule for every overlay",
-      "description": "The meaning sheet and Recite both call `useModal(rootRef, firstFocusRef)`. It sets `inert` on every sibling up the tree, focuses the first control, and on close lifts inert and returns focus to what opened it. Any new overlay must use it; Phase 8 found focus escaping before this existed."
+      "description": "The meaning sheet, Recite and the Library's Sections drawer all call `useModal(rootRef, firstFocusRef)`. It sets `inert` on every sibling up the tree, focuses the first control, and on close lifts inert and returns focus to what opened it. Any new overlay must use it; Phase 8 found focus escaping before this existed."
     },
     {
       "file": "src/App.jsx",
@@ -67,6 +67,12 @@
       "pattern": "function Recite",
       "title": "The signature: Recite",
       "description": "A full-screen reading view that keeps the screen awake (Wake Lock). Tap any couplet to light it; tap the lit one to move on; arrow keys and Next/Previous do the same. Only the lit couplet's words open meanings, so a stray tap while reciting doesn't open a sheet."
+    },
+    {
+      "file": "src/App.jsx",
+      "pattern": "^function Library\\(",
+      "title": "The Library: a gathering first",
+      "description": "Every way of browsing in one place. Each section is its own public route (`#occasions`, `#subjects`, `#poets`, `#themes`), listed in `SEGS` in job order, and the Library tab opens on Occasions for a new reader (owner decision, Phase 8). Sections switch from `LibNav`: a drawer on phones (`LibDrawer`, which uses `useModal`), a sticky side menu at 900px and up.\n\nThree things that are easy to break:\n- **Counts.** `themeCount` shows the same figures as the theme's own page, \"N kalaam · M couplets\". Don't reach for `t.n`: a tile once said 22 when its page said 7.\n- **Entrance.** The rise-and-stagger plays only on a real section switch (`enter`, set in a layout effect). Back, the tab and typing in the filter must show the list settled.\n- **The title morph.** `morphFrom` asks for one View Transition from a tile's title into the page h1, plain clicks only, dropped after 500ms, skipped under reduced motion. The page body waits for the title to land (styles.css `::view-transition-*`). Every other page change is instant (DESIGN.md Motion)."
     },
     {
       "file": "src/styles.css",
