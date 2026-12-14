@@ -1,4 +1,5 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, Fragment } from 'react'
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, Fragment } from 'react'
+import { flushSync } from 'react-dom'
 import MiniSearch from 'minisearch'
 import { norm, WORD, words } from './norm.js'
 
@@ -10,9 +11,18 @@ const go = (h) => { location.hash = h }
 if (!history.state) history.replaceState({ entry: true }, '')
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual' // the app restores list positions itself
 let lastRoute = ROUTE()
-let lastSeg = 'poets' // the Library section last opened, so the Library tab returns to it
+let lastSeg = 'occasions' // the Library section last opened, so the Library tab returns to it; a new reader starts at Occasions (Phase 8, owner)
 const scrollAt = {} // route -> scroll position when it was left, restored on Back
-const SEGS = [['poets', 'Poets'], ['subjects', 'Subjects'], ['occasions', 'Occasions'], ['themes', 'Themes']]
+// A tapped Library tile asks for one View Transition into its page: the tile's title becomes the page heading
+// (DESIGN.md Motion). Skipped where the API is missing or the reader asks for reduced motion.
+let tileMorph = null, tileAt = 0, vt = null
+const morphFrom = (e) => {
+  tileMorph?.style.removeProperty('view-transition-name'); tileMorph = null
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return // a new tab is not this page changing
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  tileMorph = e.currentTarget.querySelector('.tn'); tileMorph.style.viewTransitionName = 'kr-title'; tileAt = performance.now()
+}
+const SEGS = [['occasions', 'Occasions'], ['subjects', 'Subjects'], ['poets', 'Poets'], ['themes', 'Themes']] // job order: a gathering first
 // The tab a route belongs to. A kalaam has none of its own (it keeps the tab it was opened from); an unknown
 // route belongs to none, so a Not found page doesn't claim a tab.
 const tabOf = (r) => r === '' || r === 'about' ? 'home' : r === 'search' || r === 'fav' ? r
@@ -164,9 +174,19 @@ export default function App() {
       scrollAt[lastRoute] = scrollY
       const r = ROUTE()
       revisit.current = !!history.state // entries we have stamped before are Back/Forward visits
+      if (history.state && !history.state.seen) history.replaceState({ ...history.state, seen: true }, '')
       if (!history.state) history.replaceState({ from: lastRoute, tab: r.startsWith('k-') ? tabNow(lastRoute) : tabOf(r) }, '')
       lastRoute = r
-      setRoute(r); setWord(null); setAway(false)
+      const apply = () => { setRoute(r); setWord(null); setAway(false) }
+      vt?.skipTransition() // Back during a morph ends it at once rather than flying the wrong heading
+      const t = tileMorph; tileMorph = null
+      if (t && performance.now() - tileAt > 500) t.style.removeProperty('view-transition-name') // a stale request
+      if (!t || !t.isConnected || performance.now() - tileAt > 500) return apply()
+      const run = vt = document.startViewTransition(() => {
+        t.style.removeProperty('view-transition-name'); document.documentElement.classList.add('vt-in')
+        flushSync(apply); scrollTo(0, 0)
+      })
+      run.finished.finally(() => { if (vt === run) { document.documentElement.classList.remove('vt-in'); vt = null } })
     }
     const net = () => setOnline(navigator.onLine)
     addEventListener('hashchange', on); addEventListener('online', net); addEventListener('offline', net)
@@ -223,7 +243,7 @@ export default function App() {
   let view
   const k = route.match(/^k-(\w+-\d+)(?:-s(\d+))?$/)
   if (k) view = <Poem db={db} poem={db.byId[k[1]]} target={k[2]} word={word} onWord={openWord} size={size} />
-  else if (SEGS.some(([id]) => id === route)) view = <Library db={db} seg={route} />
+  else if (SEGS.some(([id]) => id === route)) view = <Library db={db} seg={route} onSearch={search} />
   else if (route.startsWith('theme-')) view = <Theme db={db} id={ALIAS[route.slice(6)] || route.slice(6)} word={word} onWord={openWord} />
   else if (route.startsWith('poet-')) view = <Poet db={db} id={route.slice(5)} />
   else if (route.startsWith('subject-')) {
@@ -336,10 +356,6 @@ function matchSubjects(db, q) {
   return db.subjects.filter(su => su.poems.length && (hindi(su) || su.keys.some(k => qa.includes(' ' + k + ' ')))).map(su => ({ ...su, kind: 'subject' }))
 }
 
-function SubjectRow({ su }) {
-  return <a className="row" href={'#' + 'subject-' + su.id}><span className="t">{su.name}<div className="lbl hi">{su.hi} · {su.desc}</div></span><span className="c">{su.poems.length} kalaam</span></a>
-}
-
 function Verse({ lines, word, onWord, idx }) {
   return <p className="v">{lines.map((l, i) => <span className="ln" key={i}>{l.split(WORD).map((part, j) => {
     if (j % 2 === 0) return <Fragment key={j}>{part}</Fragment>
@@ -405,7 +421,7 @@ function Home({ db, word, onWord }) {
         {others.slice(0, 4).map(x => <a key={x.id} className="row" href={`#k-${x.p.id}-s${x.s}`}><span className="t">{x.p.title}</span><span className="c">{fromName(db, x.p)}</span></a>)}
       </>}
       <h2 className="sec">For an occasion</h2>
-      <div className="chips">{occasions.map(t => <a key={t.id} className="chip" href={'#' + 'theme-' + t.id}>{t.name}<b>{t.n} kalaam</b></a>)}</div>
+      <div className="chips">{occasions.map(t => <a key={t.id} className="chip" href={'#' + 'theme-' + t.id}>{t.name}<b>{themeShort(t)}</b></a>)}</div>
       <div className="daily">
         <div className="lbl">Sher of the day</div>
         <Sher db={db} x={daily} n={daily.si + 1} word={word} onWord={onWord} showFrom />
@@ -567,31 +583,156 @@ function Favs({ db, word, onWord }) {
   </div>
 }
 
-// Library (ia.md §8.5): every way of browsing in one place, one section at a time. Each section is its own
-// route (#poets, #subjects, #occasions, #themes), so a section can be linked and Back returns to it.
-function Library({ db, seg }) {
-  const themeRow = t => <a key={t.id} className="row" href={'#' + 'theme-' + t.id}><span className="t">{t.name}<div className="lbl">{t.desc}</div></span><span className="c">{t.n} kalaam</span></a>
-  return <div className="wrap">
-    <div className="ph lib"><h1>Library</h1></div>
-    <nav className="tabs seg" aria-label="Library sections">{SEGS.map(([id, name]) => <a key={id} className={'tab' + (seg === id ? ' on' : '')} href={'#' + id} aria-current={seg === id ? 'page' : undefined}>{name}</a>)}</nav>
-    {seg === 'poets' && db.collections.map(c => <PoetRow key={c.id} db={db} c={c} />)}
-    {seg === 'occasions' && <>
-      {db.themes.filter(t => t.g === 'Occasions').map(themeRow)}
-      <p className="draft">Occasions are draft themes, made by reading each kalaam and from keyword rules, and still need review by a scholar.</p>
-    </>}
-    {seg === 'subjects' && <>
-    <p className="meta lead">What kind of kalaam it is: Hamd, Naat, Manqabat, Munajaat, Salaam or Nasheed.</p>
-    {db.subjects.filter(su => su.poems.length).map(su => <SubjectRow key={su.id} su={su} />)}
-    <p className="draft">Subjects follow how naat-hindi.com, Dawat-e-Islami or musjidulhaq.com label each kalaam. Where no source gives one, it was judged from the text; all are awaiting review.</p>
-    </>}
-    {seg === 'themes' && <>
-    <p className="meta lead">What a kalaam talks about. A theme lists whole kalaam tagged by hand and, for many themes, the exact couplets that mention it.</p>
-    {[...new Set(db.themes.map(t => t.g))].filter(g => g !== 'Occasions').map(g => <Fragment key={g}>
-      <h2 className="sec">{g}</h2>
-      {db.themes.filter(t => t.g === g).map(themeRow)}
-    </Fragment>)}
-    <p className="draft">Theme tags are drafts, made by reading each kalaam and from keyword rules, and still need review by a scholar.</p>
-    </>}
+// Library (ia.md §8.5, redesigned 14 Dec): every way of browsing in one place, one section at a time. Each
+// section is its own route (#poets, #subjects, #occasions, #themes), so a section can be linked and Back
+// returns to it. Sections are switched from a menu, not a tab strip: a drawer on phones (the "Sections" button
+// beside the title) and a sticky side menu on wide screens. Themes are folded into their groups, and the menu
+// lists the groups too, so the one nested section can be entered at the right group.
+const MENU_IC = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
+const CHEV_DOWN = <svg className="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+const SEC_LEAD = {
+  poets: 'Ala Hazrat’s Hadaiq-e-Bakhshish and the poets who follow him.',
+  subjects: 'What kind of kalaam it is: Hamd, Naat, Manqabat, Munajaat, Salaam or Nasheed.',
+  occasions: 'Kalaam for a gathering, by occasion.',
+  themes: 'What a kalaam talks about.',
+}
+const slug = (g) => g.toLowerCase().replace(/[^a-z]+/g, '-')
+// A theme's count, in the same figures its own page shows: hand-tagged kalaam, then keyword-matched couplets
+// One shape on every row and tile, so a column compares; the non-zero figures are set in full ink so the real number leads (a dimmed zero would fail AA)
+const themeCount = (t) => <>{[t.poems.length + ' kalaam', couplets(t.c)].map((x, i) => <Fragment key={i}>{i ? ' · ' : ''}<span className={x.startsWith('0 ') ? undefined : 'nz'}>{x}</span></Fragment>)}</>
+const themeShort = (t) => t.poems.length ? t.poems.length + ' kalaam' : couplets(t.c) // for chips: the page's first figure
+let pendingGroup = null // a theme group picked from the menu while on another section
+// Back/Forward entries have been stamped before; the hashchange handler stamps a fresh one. A list the reader
+// returns to is shown settled, so the entrance plays only when they switch section (DESIGN.md Motion).
+const revisitLib = () => !!history.state?.seen
+
+
+function libCounts(db) {
+  const groups = [...new Set(db.themes.map(t => t.g))].filter(g => g !== 'Occasions')
+  const themes = db.themes.filter(t => t.g !== 'Occasions').length
+  return {
+    poets: `${db.collections.length} poets`, subjects: `${db.subjects.filter(su => su.poems.length).length} subjects`,
+    occasions: `${db.themes.filter(t => t.g === 'Occasions').length} occasions`,
+    themes: `${themes} themes in ${groups.length} groups`, groups, nThemes: themes,
+  }
+}
+
+// The section menu: one list for the phone drawer and the desktop side menu.
+function LibNav({ db, seg, onPick, onGroup }) {
+  const n = libCounts(db)
+  return <ul className="libnav">{SEGS.map(([id, name]) => <li key={id}>
+    <a href={'#' + id} className={'lni' + (seg === id ? ' on' : '')} aria-current={seg === id ? 'page' : undefined} onClick={onPick}>
+      <span className="lt">{name}<small>{n[id]}</small></span>
+    </a>
+    {id === 'themes' && <ul className="lsub" aria-label="Theme groups">{n.groups.map(g =>
+      <li key={g}><button className="lsi" onClick={() => onGroup(g)}>{g}</button></li>)}</ul>}
+  </li>)}</ul>
+}
+
+function LibDrawer({ db, seg, onClose, onGroup }) {
+  const root = useRef(), first = useRef()
+  useModal(root, first)
+  useEffect(() => {
+    const k = (ev) => ev.key === 'Escape' && onClose()
+    addEventListener('keydown', k); return () => removeEventListener('keydown', k)
+  }, [onClose])
+  return <div ref={root}>
+    <div className="drawer-bg" onClick={onClose} />
+    <div className="drawer" role="dialog" aria-modal="true" aria-label="Library sections">
+      <div className="dhead"><span>Library</span><button ref={first} className="ib" aria-label="Close" onClick={onClose}>{Icon.close}</button></div>
+      <LibNav db={db} seg={seg} onPick={onClose} onGroup={onGroup} />
+    </div>
+  </div>
+}
+
+function Library({ db, seg, onSearch }) {
+  const n = libCounts(db)
+  const [menu, setMenu] = useState(false)
+  const [openG, setOpenG] = useState(() => new Set([n.groups[0]]))
+  const [focusG, setFocusG] = useState(null)
+  const [q, setQ] = useState('')
+  const name = SEGS.find(([id]) => id === seg)[1]
+  const close = useCallback(() => setMenu(false), [])
+  // The entrance plays once, when the reader switches section, then is switched off so the filter and the
+  // groups re-rendering never replay it (before paint, so the list never flashes in settled first)
+  const [enter, setEnter] = useState(false)
+  useLayoutEffect(() => {
+    if (!SEGS.some(([id]) => id === history.state?.from && id !== seg) || revisitLib()) return setEnter(false)
+    setEnter(true); const t = setTimeout(() => setEnter(false), 400) // --dur-sheet + 3 × --stagger, rounded up
+    return () => clearTimeout(t)
+  }, [seg])
+  useEffect(() => setMenu(false), [seg]) // Back (or any route change) closes the drawer instead of leaving it over the new section
+  // A group picked from the menu opens and scrolls into view, from any section
+  const pickGroup = (g) => {
+    setMenu(false); setQ('')
+    setOpenG(s => new Set(s).add(g)); setFocusG({ g })
+    if (seg !== 'themes') { pendingGroup = g; go('themes') }
+  }
+  useEffect(() => {
+    if (seg === 'themes' && pendingGroup) { const g = pendingGroup; pendingGroup = null; setOpenG(s => new Set(s).add(g)); setFocusG({ g }) }
+  }, [seg])
+  useEffect(() => {
+    if (!focusG || seg !== 'themes') return
+    const t = setTimeout(() => {
+      const el = document.getElementById('g-' + slug(focusG.g))
+      el?.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+      el?.querySelector('button')?.focus({ preventScroll: true })
+    }, 80)
+    return () => clearTimeout(t)
+  }, [focusG, seg])
+
+  const tile = (href, title, hi, desc, count) => <a key={href} className="tile" href={'#' + href} onClick={morphFrom}>
+    <span className="tn">{title}</span>{hi && <span className="th hi">{hi}</span>}
+    <span className="td">{desc}</span><span className="tc">{count}{Icon.next}</span>
+  </a>
+  const themeRow = (t, grp) => <a key={t.id} className="row" href={'#' + 'theme-' + t.id}><span className="t">{t.name}<div className="lbl">{grp ? grp + ' · ' : ''}{t.desc}</div></span><span className="c">{themeCount(t)}</span></a>
+  const nq = q.trim().toLowerCase()
+  const found = nq ? db.themes.filter(t => (t.name + ' ' + t.desc + ' ' + (t.hi || '')).toLowerCase().includes(nq)) : null
+
+  return <div className="wrap wide">
+    <div className="libgrid">
+      <aside className="libside" aria-label="Library sections"><LibNav db={db} seg={seg} onGroup={pickGroup} /></aside>
+      <div className="libmain">
+        <div className="ph lib">
+          <div className="libhead">
+            <h1>{name}</h1>
+            <button className="btn secbtn" aria-haspopup="dialog" aria-expanded={menu} onClick={() => setMenu(true)}>{MENU_IC}<span>Sections</span></button>
+          </div>
+          <p className="meta lead">{SEC_LEAD[seg]}</p>
+        </div>
+        <div className={'libbody' + (enter ? ' enter' : '')} key={seg}>
+          {seg === 'poets' && <div className="plist">{db.collections.map(c => <PoetRow key={c.id} db={db} c={c} />)}</div>}
+          {seg === 'subjects' && <>
+            <div className="tiles">{db.subjects.filter(su => su.poems.length).map(su => tile('subject-' + su.id, su.name, su.hi, su.desc, su.poems.length + ' kalaam'))}</div>
+            <p className="draft"><b>Draft:</b> Subjects follow how naat-hindi.com, Dawat-e-Islami or musjidulhaq.com label each kalaam. Where no source gives one, it was judged from the text; all are awaiting review.</p>
+          </>}
+          {seg === 'occasions' && <>
+            <div className="tiles occ">{db.themes.filter(t => t.g === 'Occasions').map(t => tile('theme-' + t.id, t.name, t.hi, t.desc, themeCount(t)))}</div>
+            <p className="draft"><b>Draft:</b> Occasions are draft themes, made by reading each kalaam and from keyword rules, and still need review by a scholar.</p>
+          </>}
+          {seg === 'themes' && <>
+            <div className="tfilter">
+              <label className="sbox boxed">{Icon.search}<span className="vh">Filter themes</span><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Filter themes and occasions" /></label>
+            </div>
+            {found ? <div className="flist">
+              <p className="hint" role="status">{found.length ? `${found.length} ${found.length === 1 ? 'theme' : 'themes'}` : <>No theme or occasion by that name. <a href="#search" onClick={(e) => { e.preventDefault(); onSearch(q.trim()) }}>Search the verse for “{q.trim()}”</a></>}</p>
+              {found.map(t => themeRow(t, t.g))}
+            </div>
+              : <div className="acc">{n.groups.map(g => {
+                const list = db.themes.filter(t => t.g === g), on = openG.has(g), id = slug(g)
+                return <section key={g} id={'g-' + id} className={'grp' + (on ? ' on' : '')}>
+                  <h2><button aria-expanded={on} aria-controls={'gp-' + id} onClick={() => setOpenG(s => { const x = new Set(s); on ? x.delete(g) : x.add(g); return x })}>
+                    <span className="gt">{g}</span><span className="gc">{list.length} {list.length === 1 ? 'theme' : 'themes'}</span>{CHEV_DOWN}
+                  </button></h2>
+                  <div className="gp" id={'gp-' + id}><div className="gpi">{list.map(t => themeRow(t))}</div></div>
+                </section>
+              })}</div>}
+            <p className="draft">Theme tags are drafts, made by reading each kalaam and from keyword rules, and still need review by a scholar.</p>
+          </>}
+        </div>
+      </div>
+    </div>
+    {menu && <LibDrawer db={db} seg={seg} onClose={close} onGroup={pickGroup} />}
   </div>
 }
 
@@ -606,7 +747,7 @@ function PoetChips({ db, poems, value, set }) {
 }
 
 function PoetRow({ db, c }) {
-  return <a className="row" href={'#' + 'poet-' + c.id}><span className="t">{c.short}<div className="lbl">{c.name} · {c.poet}</div></span><span className="c">{db.poems.filter(p => p.c === c.id).length} kalaam</span></a>
+  return <a className="row prow" href={'#' + 'poet-' + c.id}><span className="mono" aria-hidden="true">{c.short.split(/[\s-]+/).filter(w => w.length > 1).slice(0, 2).map(w => w[0]).join('')}</span><span className="t">{c.short}<div className="lbl">{c.name} · {c.poet}</div></span><span className="c">{db.poems.filter(p => p.c === c.id).length} kalaam</span></a>
 }
 
 function Poet({ db, id }) {
@@ -800,7 +941,7 @@ function Search({ db, q, setQ, word, onWord }) {
       {past.map(x => <button key={x} className="row qrow" onClick={() => setQ(x)}>{Icon.search}<span className="t">{x}</span></button>)}
     </>}
     {!q && !poet && <p className="hint">Spelling doesn’t need to be exact: <i>kabr</i> finds <i>qabr</i>, <i>Madeena</i> finds <i>Madina</i>. English works too: try <i>grave</i>, <i>intercession</i> or <i>moon</i>.</p>}
-    {themeHits.length > 0 && <div className="chips wrapc mt3">{themeHits.map(t => <a key={t.id} className="chip" href={'#' + 'theme-' + t.id}>Theme: {t.name}<b>{t.n} kalaam</b></a>)}</div>}
+    {themeHits.length > 0 && <div className="chips wrapc mt3">{themeHits.map(t => <a key={t.id} className="chip" href={'#' + 'theme-' + t.id}>Theme: {t.name}<b>{themeShort(t)}</b></a>)}</div>}
     {subs.map(su => <Fragment key={su.id}>
       <h2 className="sec">{su.kind === 'theme' ? 'Theme' : 'Subject'}: {su.name} <span className="lbl">· {su.poems.length} kalaam</span></h2>
       {su.poems.slice(0, 6).map(p => <a key={p.id} className="row" href={'#' + 'k-' + p.id}><span className="t">{p.title}</span><span className="c">{p.short}</span></a>)}

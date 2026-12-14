@@ -157,3 +157,80 @@ Two independent reviewers judged screenshots only (no code, no conclusions from 
 - Every fix was re-checked, as the last column of each table shows.
 
 **Owner's decision at the gate:** keep the Fav heart on kalaam list rows, so saving from a list stays one tap. Both reviewers had suggested cutting it.
+
+---
+
+# Phase 8 re-run for the Library redesign and its motion (15 Dec 2026)
+
+Scope: the Library as rebuilt on 14 Dec (Sections drawer and side menu, tiles, monograms, theme groups that fold open, theme filter) and the Phase 7 motion of 15 Dec. Screenshots at 390 and 1280px, light and dark, reduced motion, are in the session scratchpad.
+
+## 1. Measure
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Lighthouse (mobile, production build, #themes, navigation) | Accessibility 100, Best Practices 100, SEO 100 | The only failure is `llms-txt` (agentic browsing). It predates this work and is out of scope |
+| Lighthouse snapshot, themes with 2 groups open | Accessibility 100 | Lighthouse runs axe. Loading axe from a CDN into the page was blocked by the permission classifier, so Lighthouse's own axe run was used instead |
+| Lighthouse snapshot, phone drawer open on #subjects | Accessibility 100 | Focus lands on Close; everything outside the drawer is inert |
+| Interrupt: theme group toggled 5 times in 200ms | Ends consistent (expanded and open agree, height settled) | grid-template-rows transitions retarget |
+| Interrupt: drawer opened, then Esc 60ms into the slide | Closed, nothing left inert | |
+| Interrupt: a tile tapped twice | One navigation; no leftover `vt-in` class or view-transition-name | |
+| Android Back with the drawer open | **Fail, then fixed**: it navigated but left the drawer open over the new section and the page inert | See M1 |
+| Layout shift on section switches (script-driven, no input) | 0.0007 to 0.067 per switch; the largest is the first visit to Themes, where the footer moves | See M2 |
+| Frames at 4× CPU (from Phase 7) | p95 17.5–17.8ms | STATE.md Phase 7 row |
+
+| # | Issue | Severity | Found by | Fix | Re-checked |
+| --- | --- | --- | --- | --- | --- |
+| M1 | Phone Back while the Sections drawer is open changes section, but the drawer stays open and the page under it stays inert, trapping the reader | 3 | interrupt-ui pass | The drawer closes on any section change (`useEffect(() => setMenu(false), [seg])` in Library) | Yes: on a fresh context with the new build, after Back the drawer is closed and nothing is inert |
+| M2 | First visit to Themes shifts the footer (CLS 0.067 in a script-driven switch). It comes from the `wrap` footer moving, most likely a web-font swap of the group headings; real taps are excluded by `hadRecentInput` | 1 | fix-layout-shift pass | None now; ticket it for a real-phone check with an uncached font | Not fixed |
+
+Testing note: the service worker and `vite preview` both kept serving the previous build after a rebuild. Re-checks were run in a fresh, isolated browser context and confirmed against the bundle name.
+
+## 2. Critique
+
+Two fresh reviewers worked without my reasoning: the impeccable-motion-reviewer (from the code and the Phase 7 numbers) and the impeccable-finish-reviewer (from 26 screenshots at 390 and 1280px, light and dark). Both returned "fix".
+
+| # | Issue | Severity | Found by | Fix | Re-checked |
+| --- | --- | --- | --- | --- | --- |
+| C1 | The title morph was a fixed-size double image: `object-fit:none` pinned both snapshots, and a title that wraps in its tile showed as a two-line ghost under the heading | 1 (feel) | motion reviewer | Both boxes hug their text (`width:fit-content` on the h1, `align-self:flex-start` on `.tn`), so the UA scales between them; the old title fades out in 120ms | Frames at 0.05× playback: the title scales into place, no ghost (phone-morph-1–3) |
+| C2 | The section entrance replayed when typing in or clearing the theme filter | 2 | motion reviewer | `enter` is set before paint on a real section switch and cleared after 400ms (`--dur-sheet` + 3 × `--stagger`) | Running animations after the first keystroke and after clearing: 0 on phone; on desktop only a hover colour change |
+| C3 | Nested entrance: the containers and their items both rose, so items rose 16px and faded twice | 2 | motion reviewer | Outer selector excludes `.tiles`, `.plist` and `.acc` | Code |
+| C4 | Fold jumped 12px at frame 0 (a margin switched on and off) and its hairline snapped | 2 | motion reviewer | The gap moved inside the clipped content (`.gpi::after`); the header border transitions | Next group moves 0px on the first frame, opening and closing (it was 12px) |
+| C5 | A cmd/ctrl-click on a tile left a stale morph that fired on the next unrelated navigation | 2 | motion reviewer | Plain clicks only; a request older than 500ms is dropped | Code |
+| C6 | Back during a morph flew the Library's own heading | 3 | motion reviewer | A running transition is skipped (`skipTransition`) before the next route applies | Code; double-tap test from the measure pass still clean |
+| C7 | View Transition pseudo-elements sat outside the reduced-motion kill rule | 4 (defensive) | motion reviewer | Added `::view-transition-*(*){animation:none!important}` to the reduce block | Code |
+| C8 | Desktop poet chips were cut off and only reachable by scrolling sideways | 3 | finish reviewer | Chip rows wrap at 900px and up | Desktop screenshots |
+| C9 | The theme filter couldn't find occasions ("milad", "ramzan"), a top way in | 3 | finish reviewer | The filter covers themes and occasions; when nothing matches it links to Search with the query | e2e (filter test) passes |
+| C10 | Gold used outside its role: a stripe on the current menu item and a 700px gold rule down open groups; the current item had three signals at once | 2 | finish reviewer | Current item: tint and Gumbad Green name only; open groups use a 1px `--line` rule | Screenshots |
+| C11 | The draft note read as a seventh tile | 2 | finish reviewer | 24px above it, and it starts with a 600-weight "Draft:" | phone-dark-occasions |
+| C12 | "LIBRARY" eyebrow (a craft-floor ban) repeated the lit tab | 2 | finish reviewer | Removed from the header and the side menu | Screenshots |
+| C13 | Desktop Library was 300px wider than the top bar and footer | 2 | finish reviewer | Top bar and footer share the wide column while the Library shows | desktop-light-poets: brand lines up with the menu, Fav with the list's edge |
+| C14 | Occasion names broke at hyphens in two columns ("Eid-e- / Miladunnabi"), and a lone tile filled a row | 2 | finish reviewer | Occasions one per row on phones; on wide screens a lone last tile spans the space left | phone-dark-occasions |
+| C15 | Mufti-e-Azam's monogram read "M" | 1 | finish reviewer | Split on spaces and hyphens: "MA" | desktop-light-poets |
+| C16 | DESIGN.md still described the tab strip | 2 | finish reviewer | "Library Sections" entry rewritten; motion rows updated | DESIGN.md |
+
+Not taken, for the owner to decide:
+- **Text-only menu.** The finish reviewer suggested dropping the icon circles in favour of a book-style contents page. They were kept because the owner asked for less plain components; only the filled circle and gold stripe on the current item went.
+- **Me'raj's Devanagari line.** "ईद-ए-मे'अराजुन्नबी" (Eid-e-Me'rajunnabi) is a real name for the occasion, so it was not changed.
+- **Fold uses height.** The motion reviewer noted that the fold animates `grid-template-rows`, against "only opacity, transform and colour move". The table already lists "row height", and it holds 60fps at 4× CPU.
+- **Back reads "Themes" on a subject page.** That is correct: the capture reached Naat from Themes.
+
+## 3. Verdict
+
+A fresh agent applied the steve-jobs-design-review protocol to the screenshots, the morph frames and the code. `jury` was skipped: it scores a whole site for Awwwards, and this review covers one section.
+
+| Round | Verdict | What it named | What was done |
+| --- | --- | --- | --- |
+| 1 | Don't ship, 6/10 | (1) Occasion tiles said "22 kalaam", but the page said 7: the count included any kalaam with a keyword-matched couplet. (2) On a phone, Occasions was 4 taps deep behind the drawer. (3) Urs and Gyarhween were missing from Occasions. (4) The morph's crossfade doubled the text. (5) Data and copy defects. Proposed no-list: the drawer, icon circles, theme groups shown twice on desktop, Open all, the repeated footer draft line | Counts now use the page's own figures everywhere, including Home and Search chips. **Owner:** keep the drawer but open the Library on Occasions, with sections in job order (Occasions, Subjects, Poets, Themes). **Owner:** Ghaus-e-Azam (Gyarhween) and Urs-e-Razvi moved to Occasions, now 7 (no Shab-e-Barat theme exists). Root crossfade dropped. **Owner cuts:** icon circles, desktop theme sub-list, Open all / Fold all, footer draft line under a page's own Draft Note. The instruction lead line was cut |
+| 2 | Don't ship, 7/10 | The title morph crossed settled text; mixed count units made the column unreadable; Urs-e-Razvi's Devanagari said "आला हज़रत"; the filter placeholder count was wrong | The new page fades in after the title is nearly down, and the top bar and tab bar change at once. One count shape, "N kalaam · M couplets". Urs-e-Razvi is now उर्स-ए-रज़वी, and Me’raj has a curly apostrophe. The placeholder has no number |
+| 3 | **Ship, 9/10** | Not blocking: zero halves read as noise; check that a 0-kalaam theme opens on Couplets | Non-zero figures set in full ink. Dimming the zero was rejected because it would fail AA. Checked in code: `Theme` opens on Couplets when no kalaam are hand-tagged |
+
+Re-check of the final build (fresh browser context, bundle index-6VCNoWQd.js):
+- Lighthouse mobile on #themes: Accessibility 100, Best Practices 100, SEO 100.
+- e2e: 31 passed.
+- Morph frames at 0.05× (phone-strip5): the bar changes at once, the title travels alone, and the page arrives as it lands.
+- Fold: 0px movement on the first frame.
+
+Open, for the owner or a ticket:
+- Theme groups inside the phone drawer: **kept** by the owner at the gate (15 Dec), so a group can be opened straight from the drawer.
+- Sort broad themes by match strength ("Generosity and mercy" matches 643 couplets).
+- First-visit layout shift on Themes (M2): check on a real phone with uncached fonts.

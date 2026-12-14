@@ -205,7 +205,7 @@ Two signature colours on a white page: Gumbad Green carries identity and action,
 
 ### Motion
 
-The motion verb is "settle like a page": short and soft, and nothing bounces. Timings come from tokens: press 120ms (`--dur-press`), state changes 200ms (`--dur-state`), and sheet and Recite steps 280ms (`--dur-sheet`), all with one ease, `cubic-bezier(.2, .7, .2, 1)` (`--ease`). Only opacity, transform and colour move. Under `prefers-reduced-motion` every animation and transition is switched off, and Recite scrolls to the next couplet instantly instead of smoothly.
+The motion verb is "settle like a page": short and soft, and nothing bounces. Timings come from tokens: press 120ms (`--dur-press`), state changes 200ms (`--dur-state`), sheet and Recite steps 280ms (`--dur-sheet`), and list staggers in 30ms steps (`--stagger`, at most 3 steps), all with one ease, `cubic-bezier(.2, .7, .2, 1)` (`--ease`). Only opacity, transform and colour move. Under `prefers-reduced-motion` every animation and transition is switched off, and Recite scrolls to the next couplet instantly instead of smoothly.
 
 | What moves | How | Timing | Why |
 | --- | --- | --- | --- |
@@ -217,8 +217,13 @@ The motion verb is "settle like a page": short and soft, and nothing bounces. Ti
 | Meaning sheet, swiped | Follows the finger; if let go short of closing, settles back from where it is | 280ms | The handle promises a drag, so it must answer one |
 | Chips, tabs, rows, links | Colour or border change on hover or selection | 200ms | Shows what will respond, without movement |
 | Tab bar on a kalaam page | Slides down out of view on scroll down, back up on scroll up | 280ms (`--dur-sheet`), `--ease` | Gives the verse the whole screen while reading, and is back the moment the reader reaches for it. Under reduced motion it hides and shows without moving |
+| Library Sections drawer (phone) | Slides in from the right edge, the side its Sections button is on; the scrim fades over the same time; the section rows rise one after another; Back closes it | 280ms (`--dur-sheet`), `--ease`; rows 30ms apart, up to 90ms | Shows where the menu came from, and lands the eye on the current section first (reference: Circle, .ui-workflow/references.md 15 Dec) |
+| Library section switch | The new section's items rise 8px and fade in one after another | 280ms; 30ms apart, up to 90ms | Marks that the list changed. It plays **only** when the reader switches section; Back and the Library tab show the list already settled, because a list the reader returns to should not replay |
+| Theme group | Folds open and shut (row height), the arrow turns | 280ms | Shows which group is open without a jump |
+| Library tile to its page | View Transition: the tile's title becomes the page heading (both boxes hug their text, so it scales), the old page goes at once, the new page fades in after 120ms while the bars hold still, so the title never crosses settled text | Title 280ms; old title 120ms; new page 120ms after a 120ms delay. Plain clicks only; a request older than 500ms is dropped; Back mid-morph skips it | Keeps the reader's eye on what they tapped (reference: Peaks). Skipped where the browser lacks View Transitions or under reduced motion; Back is immediate |
+| List rows | Green Tint while pressed; colour only | 120ms | Feedback at a frequency too high for movement |
 
-**Deliberately still:** the size steps (animating font size would move the layout under the reader), page changes, and closing the sheet or Recite (leaving should be immediate). The page does nothing while the reader is idle.
+**Deliberately still:** the size steps (animating font size would move the layout under the reader), page changes other than the Library tile morph, going Back, the theme filter's results (they change on every key), and closing the sheet, the drawer or Recite (leaving should be immediate). The page does nothing while the reader is idle.
 
 ## Layout
 
@@ -249,7 +254,13 @@ One rule: the radius grows with the surface. It is 4px on a word, 8px on control
 
 **Back.** One control on every inner page, always labelled with where it goes. Within a visit it returns to the page the reader came from, at the same scroll position. On a page opened from a link it goes up to the parent instead: kalaam to poet, poet to Poets, subject to Subjects, theme to Occasions or Themes, About to Home. On phones it sits in the top bar in Band Ink; on wide screens it sits at the top of the page in Gumbad Green. A long label ends in an ellipsis.
 
-**Library Sections.** One H1, "Library", over a row of four underlined tabs: Poets, Subjects, Occasions and Themes. Each is its own route (`#poets`, `#subjects`, `#occasions`, `#themes`), so a section can be linked and Back returns to it.
+**Library Sections.** The H1 is the section's name (Poets, Subjects, Occasions or Themes). Each section is its own route (`#poets`, `#subjects`, `#occasions`, `#themes`), so a section can be linked and Back returns to it. Sections switch from a menu, not a tab strip:
+- **Phones:** a "Sections" button beside the H1 opens a right-side drawer over the scrim. Esc, Close, the scrim or Back closes it.
+- **900px and up:** a sticky side menu, with the top bar and footer widened to the same column.
+- **The menu:** sections in job order (Occasions, Subjects, Poets, Themes), each with its name and a count that names its unit; no icons. The Library opens on Occasions for a new reader. The current section is marked by Green Tint and a Gumbad Green name. Gold is not used here. On phones, the drawer lists the theme groups under Themes, and picking one opens Themes at that group. Wide screens don't repeat them, because the groups sit beside the menu on the Themes page.
+- **Poets:** rows with a two-letter monogram on a Green Tint circle.
+- **Subjects and occasions:** flat Green Tint tiles with no shadow. Each has its name in Crimson Pro 700 22px, its Devanagari name in Gold Ink, a three-line description and a Gumbad Green count. Subjects show two across on phones; occasions show one across, because their names are long. Wide screens show three across, and a lone last tile spans the space that's left. The Draft Note sits 24px below the tiles and starts "Draft:".
+- **Themes:** a filter field (themes and occasions, with the group named on each result, and a link to Search when nothing matches), then groups that fold open. Each group header shows its name in Crimson Pro, a count and a chevron. Open rows are indented behind a 1px rule. Counts read "N kalaam · M couplets".
 
 **Continue Reading.** The first card on Home once the reader has opened a kalaam: Green Tint under one gold thread (like a linked couplet), with a Gumbad Green label, the title in Title type (at most three lines) and "<collection> · couplet N of M". It opens the kalaam at that couplet. Up to four more recent kalaam follow as rows. Both are kept on the device only.
 
@@ -319,4 +330,7 @@ Each rule below came from a decision the owner made during review. The reason is
 - **Don't** put full lists on Home. Home is for picking up where you left off and for ways in; lists live in the Library. *Why:* the old Home ran 8 screens and duplicated Browse (14 Dec).
 - **Don't** put chips, tags or notes between a kalaam's title and its first couplet. Subject and theme chips and the draft note go below the text. *Why:* the reciter opens a kalaam to read verse 1; on a phone it had slipped to 45% down the first screen (Phase 8 re-run).
 - **Don't** repeat the Library on Home. The tab is always there. *Why:* "one home for each thing" (Phase 8 re-run).
+- **Do** switch Library sections from a menu (a "Sections" drawer on phones, a sticky side menu at 900px and up), with theme groups folded open one at a time and listed in the menu. Subjects and occasions are tiles on Green Tint (no shadow); poets are rows with a two-letter monogram. *Why:* the owner found the tab strip and the long nested theme list poor and the app "too simple" (14 Dec). This relaxes "no cards" for these few-item index pages only; verse pages stay card-free.
+- **Do** open the Library on Occasions and order its sections by the job: Occasions, Subjects, Poets, Themes. Keep the phone drawer and its list of theme groups. *Why:* the review found Occasions four taps deep for the job its own lead line names; the owner kept the drawer they asked for, but put the gathering first (Phase 8, 15 Dec).
+- **Do** show a theme's count in the page's own figures and one shape, "N kalaam · M couplets", with the non-zero figure in full ink. *Why:* a tile said "22 kalaam" and its page "7"; a reciter who sees that stops trusting every number (Phase 8, 15 Dec).
 - **Do** keep the Fav heart on kalaam list rows. *Why:* the owner kept it at the Phase 8 re-run gate (both reviewers had suggested cutting it), so saving from a list stays one tap.

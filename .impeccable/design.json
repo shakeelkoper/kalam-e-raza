@@ -145,7 +145,7 @@
       {
         "name": "dur-press",
         "value": "120ms",
-        "purpose": "Press feedback."
+        "purpose": "Press feedback; the old title's fade in the Library tile morph; the delay and fade of the page under it."
       },
       {
         "name": "dur-state",
@@ -155,7 +155,12 @@
       {
         "name": "dur-sheet",
         "value": "280ms",
-        "purpose": "Meaning sheet rising, heart pop, Recite step."
+        "purpose": "Meaning sheet rising, heart pop, Recite step; Library drawer and its scrim, section entrance, theme group fold, tile title morph."
+      },
+      {
+        "name": "stagger",
+        "value": "30ms",
+        "purpose": "Step between items entering one after another (Library section switch, drawer rows); at most 3 steps."
       },
       {
         "name": "ease",

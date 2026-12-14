@@ -27,17 +27,17 @@ karbala|Ahl-e-Bait and Sahaba|Karbala|कर्बला (करबला)|The m
 abu-bakr|Ahl-e-Bait and Sahaba|Hazrat Abu Bakr Siddiq|हज़रत अबू बकर सिद्दीक़ (रदी.)|Praise of Sayyiduna Abu Bakr Siddiq|abu bakr, abu bakar, siddiq, siddique e akbar|
 umar|Ahl-e-Bait and Sahaba|Hazrat Umar|हज़रत उमर (रदी.)|Praise of Sayyiduna Umar Farooq|umar, omar, farooq e azam|
 usman|Ahl-e-Bait and Sahaba|Hazrat Usman-e-Ghani|हज़रत उस्मान-ए-ग़नी (रदी.)|Praise of Sayyiduna Usman|usman, uthman, usman e ghani, zunnoorain|
-ghaus|Awliya and Mashaikh|Ghaus-e-Azam|ग़ौस-ए-आज़म (र. अ.)|Shaykh Abdul Qadir Jilani|ghaus e azam, ghous, gaus, abdul qadir jilani, gyarvi, baghdad|ghaus jeelaan jeelaani baghdaad muhyiddeen
 khwaja|Awliya and Mashaikh|Khwaja Moinuddin Chishti|ख़्वाजा मुइनुद्दीन चिस्ती|Khwaja Ghareeb Nawaz of Ajmer|khwaja, ghareeb nawaz, garib nawaz, ajmer|
-ala-hazrat|Awliya and Mashaikh|Ala Hazrat|आला हज़रत|Ala Hazrat, his Urs and Yawm-e-Raza|urs e ala hazrat, urs e razvi, yaum e raza, youm e raza, yawm e raza, urs|
 akhtar-raza|Awliya and Mashaikh|Tajush Shariah Akhtar Raza|मन्क़बते-अख़्तर रज़ा (र.अ.)|Tajush Shariah Mufti Akhtar Raza Khan|akhtar raza, tajush shariah, azhari miya|
 attar|Awliya and Mashaikh|Ameer-e-Ahle-Sunnat|मन्क़बते-अत्तार|Maulana Ilyas Attar Qadri|attar, ilyas qadri|
 pir|Awliya and Mashaikh|Pir (Murshid)|पीर (मुर्शिद)|The spiritual guide and the Qadiri Barakati chain|pir, peer, murshid, shajra, shajrah, silsila|
 milad|Occasions|Eid-e-Miladunnabi|ईद-ए-मीलादुन्नबी|The blessed birth of the Prophet ﷺ|milad, eid e milad, eid milad un nabi, miladunnabi, mawlid, wiladat, baarhween, 12 rabi ul awwal|
-meraj|Occasions|Me’raj (Ascension)|ईद-ए-मे'अराजुन्नबी|The night journey, the Arsh, Sidra and La-makaañ|meraj, me'raj, miraj, shab e meraj, ascension|me’raj meraj sidra la-makaañ buraaq lamakaañ
+meraj|Occasions|Me’raj (Ascension)|ईद-ए-मे’अराजुन्नबी|The night journey, the Arsh, Sidra and La-makaañ|meraj, me'raj, miraj, shab e meraj, ascension|me’raj meraj sidra la-makaañ buraaq lamakaañ
 muharram|Occasions|Muharram|मुहर्रम|Muharram and Ashura|muharram, ashura|
 ramzan|Occasions|Ramzan|रमज़ान|The month of Ramadan|ramzan, ramadan, ramazan, roza, alvida|
 hajj|Occasions|Hajj|हज|The pilgrimage and the pilgrims|hajj, haj, haji, pilgrimage|hajj haaji haajiyo ehraam
+ghaus|Occasions|Ghaus-e-Azam|ग़ौस-ए-आज़म (र. अ.)|Gyarhween Shareef: Shaykh Abdul Qadir Jilani|ghaus e azam, ghous, gaus, abdul qadir jilani, gyarvi, baghdad|ghaus jeelaan jeelaani baghdaad muhyiddeen
+ala-hazrat|Occasions|Urs-e-Razvi (Ala Hazrat)|उर्स-ए-रज़वी|Ala Hazrat, his Urs and Yawm-e-Raza|urs e ala hazrat, urs e razvi, yaum e raza, youm e raza, yawm e raza, urs|
 madina|Places|Madina and the Rauza|मदीना|Taiba, the Rauza, the lanes and dust of Madina|madina, madeena, medina, taiba, rauza|madina madinah taiba taibah rauza raudha koocha
 safar-e-madina|Places|Safar-e-Madina|सफर-ए-मदीना|The journey to Madina and presence at the Rauza|safar e madina, haaziri, hazri, journey, ziyarat|
 kaaba|Places|Kaaba and Makkah|क़ाबा|The Ka’ba and the Haram of Makkah|kaaba, kaba, ka'ba, makkah, mecca|kaa’ba kaa’be zamzam tawaaf haram
