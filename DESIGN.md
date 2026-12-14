@@ -222,6 +222,7 @@ The motion verb is "settle like a page": short and soft, and nothing bounces. Ti
 | Theme group | Folds open and shut (row height), the arrow turns | 280ms | Shows which group is open without a jump |
 | Library tile to its page | View Transition: the tile's title becomes the page heading (both boxes hug their text, so it scales), the old page goes at once, the new page fades in after 120ms while the bars hold still, so the title never crosses settled text | Title 280ms; old title 120ms; new page 120ms after a 120ms delay. Plain clicks only; a request older than 500ms is dropped; Back mid-morph skips it | Keeps the reader's eye on what they tapped (reference: Peaks). Skipped where the browser lacks View Transitions or under reduced motion; Back is immediate |
 | List rows | Green Tint while pressed; colour only | 120ms | Feedback at a frequency too high for movement |
+| Theme menu | Drops 4px and fades in from its button's corner (top right) | 200ms (`--dur-state`) | Ties the menu to the button that opened it. The theme itself changes at once: a cross-fade of every colour would read as a flicker |
 
 **Deliberately still:** the size steps (animating font size would move the layout under the reader), page changes other than the Library tile morph, going Back, the theme filter's results (they change on every key), and closing the sheet, the drawer or Recite (leaving should be immediate). The page does nothing while the reader is idle.
 
@@ -236,11 +237,12 @@ The motion verb is "settle like a page": short and soft, and nothing bounces. Ti
 
 ## Elevation & Depth
 
-Flat by default. Surfaces separate by tone (Green Tint on Page) and by hairline rules, not by shadow. Only two things lift: the search box, with a hard 2px drop on the green hero, and the meaning sheet, which floats above the page.
+Flat by default. Surfaces separate by tone (Green Tint on Page) and by hairline rules, not by shadow. Only three things lift: the search box, with a hard 2px drop on the green hero, the meaning sheet, which floats above the page, and the theme menu, which opens over it.
 
 **Shadow Vocabulary**
 - `0 2px 0 rgba(0,0,0,.15)`: the search box on the hero band.
 - `0 -8px 30px rgba(0,0,0,.18)`: the bottom sheet for meanings, over a scrim of `rgba(0,0,0,.35)`.
+- `0 8px 24px rgba(0,0,0,.2)` (`--shadow-menu`): the theme menu, which drops from the top bar with no scrim.
 
 ## Shapes
 
@@ -261,6 +263,10 @@ One rule: the radius grows with the surface. It is 4px on a word, 8px on control
 - **Poets:** rows with a two-letter monogram on a Green Tint circle.
 - **Subjects and occasions:** flat Green Tint tiles with no shadow. Each has its name in Crimson Pro 700 22px, its Devanagari name in Gold Ink, a three-line description and a Gumbad Green count. Subjects show two across on phones; occasions show one across, because their names are long. Wide screens show three across, and a lone last tile spans the space that's left. The Draft Note sits 24px below the tiles and starts "Draft:".
 - **Themes:** a filter field (themes and occasions, with the group named on each result, and a link to Search when nothing matches), then groups that fold open. Each group header shows its name in Crimson Pro, a count and a chevron. Open rows are indented behind a 1px rule. Counts read "N kalaam · M couplets".
+
+**Theme Menu.** A button at the right end of the top bar on every page (after the tab links on wide screens), its icon showing the current choice: a half-filled circle for Auto, a sun for Light, a moon for Dark. Its name says it too ("Theme: Dark"). It opens a menu on the Page surface with a hairline border, a 12px radius and `--shadow-menu`: the label "Theme" in Ink Soft, then three radio rows, 44px tall, each an icon and a name. Auto carries "Follows your phone". The chosen row is Green Tint with a Gumbad Green name, like the current Library section. A tap chooses and closes; arrow keys preview a theme in place; Enter or Esc closes and returns focus to the button, and so does tapping outside or a page change. The choice is kept on the device (`kalam-e-raza.theme.v1`; Auto removes the key). `window.krTheme` in `index.html` applies it before the first paint, by setting `data-theme` on `<html>` and the browser's `theme-color`, so a saved Dark never flashes white. A rule that has to tell the themes apart outside `light-dark()` must check `data-theme` as well as `prefers-color-scheme`, as the hero search box does. *Why a top-bar icon:* the owner chose it over a settings section or the footer so it can be found from any page (16 Dec).
+
+**Features Page.** `#features`, linked from the footer (beside About) and from About's "How to use it". It lists everything the app does in five sections (Find a kalaam, Read and understand, Recite, Keep and share, Offline and private), as About's term-and-description rows. Counts and names (occasions, subjects, meanings) come from the data. It ends with a Draft Note, so the footer's draft line hides there. About stays the short "what and how far to trust it" page; Features is the detail.
 
 **Continue Reading.** The first card on Home once the reader has opened a kalaam: Green Tint under one gold thread (like a linked couplet), with a Gumbad Green label, the title in Title type (at most three lines) and "<collection> · couplet N of M". It opens the kalaam at that couplet. Up to four more recent kalaam follow as rows. Both are kept on the device only.
 
@@ -313,7 +319,7 @@ On a kalaam page, Fav and Copy show only under the **picked** couplet, so a long
 - **Don't** go cold and stark: no monospace, no hairline-thin type, no pure black on white for verse.
 - **Don't** fill any area with Zari Gold. It is a thread, not a cloth.
 - **Don't** use italic for anything but verse.
-- **Don't** lift surfaces with shadows beyond the two in the Shadow Vocabulary.
+- **Don't** lift surfaces with shadows beyond the three in the Shadow Vocabulary.
 
 ### Rules from the owner's corrections
 Each rule below came from a decision the owner made during review. The reason is kept with it so a later change can tell whether the rule still applies.

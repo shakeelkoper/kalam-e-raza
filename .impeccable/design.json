@@ -139,6 +139,11 @@
         "name": "sheet",
         "value": "0 -8px 30px rgba(0,0,0,.18)",
         "purpose": "Bottom sheet for word meanings, over a rgba(0,0,0,.35) scrim."
+      },
+      {
+        "name": "menu",
+        "value": "0 8px 24px rgba(0,0,0,.2)",
+        "purpose": "Theme menu dropping from the top bar, with no scrim."
       }
     ],
     "motion": [
@@ -150,7 +155,7 @@
       {
         "name": "dur-state",
         "value": "200ms",
-        "purpose": "Chip, tab, size step, scrim."
+        "purpose": "Chip, tab, size step, scrim. Theme menu opening."
       },
       {
         "name": "dur-sheet",
