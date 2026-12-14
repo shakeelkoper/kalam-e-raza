@@ -115,3 +115,29 @@ test('Library sections switch from a menu, and a theme group opens from it', asy
   await page.getByRole('searchbox').fill('madina')
   await expect(page.getByRole('link', { name: /Safar-e-Madina/ })).toBeVisible()
 })
+
+// A tap on any search link puts the cursor in the box, so the keyboard is up and the reader can type at once.
+// (Playwright can't show the phone keyboard; the box having focus straight after the tap is what raises it,
+// and on iPhone the hidden stand-in field carries the keyboard across the page change. Check iPhone by hand.)
+test('tapping Search focuses the search box, from the tab, the Home box and on Search itself', async ({ page, isMobile }) => {
+  await open(page)
+  const box = page.getByRole('searchbox', { name: 'Search' })
+  await page.locator('.hero .sbox').click()
+  await expect(box).toBeFocused()
+  await box.blur()
+  // already on Search: the tab focuses the box again
+  await page.locator(isMobile ? '.tabbar' : '.topnav').getByRole('link', { name: 'Search' }).click()
+  await expect(box).toBeFocused()
+
+  await open(page, 'fav')
+  await page.locator(isMobile ? '.tabbar' : '.topnav').getByRole('link', { name: 'Search' }).click()
+  await expect(page).toHaveURL(/#search$/)
+  await expect(box).toBeFocused()
+
+  // Coming back to Search without a tap: on a phone the keyboard must not cover the results
+  await box.fill('madina')
+  await page.locator('main a.row').first().click()
+  await page.goBack()
+  await expect(box).toHaveValue('madina')
+  if (isMobile) await expect(box).not.toBeFocused()
+})

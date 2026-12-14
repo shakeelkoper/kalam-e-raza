@@ -775,7 +775,7 @@ function Library({ db, seg, onSearch }) {
               <label className="sbox boxed">{Icon.search}<span className="vh">Filter themes</span><input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Filter themes and occasions" /></label>
             </div>
             {found ? <div className="flist">
-              <p className="hint" role="status">{found.length ? `${found.length} ${found.length === 1 ? 'theme' : 'themes'}` : <>No theme or occasion by that name. <a href="#search" onClick={(e) => { e.preventDefault(); onSearch(q.trim()) }}>Search the verse for “{q.trim()}”</a></>}</p>
+              <p className="hint" role="status">{found.length ? `${found.length} ${found.length === 1 ? 'theme' : 'themes'}` : <>No theme or occasion by that name. <a href="#search" data-nokb onClick={(e) => { e.preventDefault(); onSearch(q.trim()) }}>Search the verse for “{q.trim()}”</a></>}</p>
               {found.map(t => themeRow(t, t.g))}
             </div>
               : <div className="acc">{n.groups.map(g => {
@@ -1032,13 +1032,38 @@ const QUERY_KEY = 'kalam-e-raza.searches.v1'
 const readQueries = () => { try { const r = JSON.parse(localStorage.getItem(QUERY_KEY)); return Array.isArray(r) ? r.filter(x => typeof x === 'string') : [] } catch { return [] } }
 const writeQueries = (list) => { try { localStorage.setItem(QUERY_KEY, JSON.stringify(list)) } catch { } }
 
+// A tap on any search link opens the keyboard at once. iPhone Safari raises the keyboard only for a focus() made
+// inside the tap itself, and the Search box doesn't exist yet at that moment. So the tap focuses a hidden stand-in
+// field (the keyboard rises), and the Search box takes focus from it when it mounts: iOS keeps the keyboard up
+// when focus moves from one text field to another. Already on Search, the tap focuses the box directly.
+// Arriving without a tap (Back, a shared link, "Find in all kalaam") focuses only where there is no touch
+// keyboard, so on a phone the keyboard never covers results the reader came back to.
+let searchTap = 0
+const finePointer = () => matchMedia('(pointer: fine)').matches
+addEventListener('click', (e) => {
+  const a = e.target.closest?.('a[href="#search"]')
+  if (!a || a.hasAttribute('data-nokb') || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+  const box = document.querySelector('.res input[name=q]')
+  if (box) { box.focus(); return }
+  let px = document.getElementById('kbproxy')
+  if (!px) {
+    px = Object.assign(document.createElement('input'), { id: 'kbproxy', type: 'text', tabIndex: -1, className: 'kbproxy' })
+    px.setAttribute('aria-hidden', 'true'); document.body.append(px)
+  }
+  px.focus({ preventScroll: true }); searchTap = performance.now()
+  setTimeout(() => { if (document.activeElement === px) px.blur() }, 1500) // the page never came: let the keyboard go
+}, true)
+
 function Search({ db, q, setQ, word, onWord }) {
   const [past, setPast] = useState(readQueries)
   const remember = () => { const t = q.trim(); if (t.length < 2) return; const next = [t, ...past.filter(x => x.toLowerCase() !== t.toLowerCase())].slice(0, 5); setPast(next); writeQueries(next) }
   const [pick, setPick] = useState('')
   const poet = pick || poetIn(q)
   const inp = useRef()
-  useEffect(() => { inp.current?.focus() }, [])
+  useEffect(() => { // tapped here (see searchTap above), or a mouse and keyboard, where focus costs nothing
+    if (performance.now() - searchTap < 1500 || finePointer()) inp.current?.focus({ preventScroll: true })
+    searchTap = 0
+  }, [])
   const ex = useMemo(() => (q.trim() ? expand(db, q) : []), [db, q])
   const results = useMemo(() => {
     const toks = words(q).filter(w => norm(w).length > 1)
