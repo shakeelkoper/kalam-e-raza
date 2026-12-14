@@ -506,3 +506,5 @@ body:has(main .draft) footer>p:first-child{display:none}
 @keyframes drop{from{opacity:0;transform:translateY(-4px) scale(.97)}}
 .flinks{display:flex;flex-wrap:wrap;column-gap:var(--s5)}
 .thbtn[aria-expanded=true]{background:var(--band-wash)}
+/* The stand-in field a search tap focuses so iPhone raises the keyboard (App.jsx searchTap); 16px so iOS doesn't zoom */
+.kbproxy{position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;pointer-events:none}
