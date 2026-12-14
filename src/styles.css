@@ -475,6 +475,7 @@ a.row:active{background:var(--tint)}
 @media(max-width:899px){.tiles.occ{grid-template-columns:1fr}.tiles.occ .tile{min-height:0}.tiles.occ>:last-child{grid-column:auto}}
 @media(min-width:900px){
   .tiles>:last-child:nth-child(3n+2){grid-column:span 2}
+  .tiles>:last-child:nth-child(3n+1){grid-column:1/-1}
   /* wide screens have room: chip rows wrap instead of scrolling sideways, which a mouse can't do */
   .chips:not(.wrapc){flex-wrap:wrap;overflow:visible}
   .wrap>.chips:not(.wrapc),.ph>.chips:not(.wrapc),.wrap>.ph+.chips:not(.wrapc){margin-inline:0;padding-inline:0}

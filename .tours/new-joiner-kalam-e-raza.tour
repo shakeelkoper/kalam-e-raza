@@ -36,7 +36,7 @@
       "file": "src/App.jsx",
       "pattern": "const ALIAS",
       "title": "Routes are public promises",
-      "description": "Routing is the URL hash: `#k-<id>`, `#k-<id>-s<n>` for one couplet, `#theme-…`, `#subject-…`, `#poet-…`, `#search`, `#fav`, `#themes`. People share these links in chats, so never change their shape. Renaming a theme or subject id? Add the old id here so old links still land."
+      "description": "Routing is the URL hash: `#k-<id>`, `#k-<id>-s<n>` for one couplet, `#theme-…`, `#subject-…`, `#poet-…`, `#search`, `#fav`, `#about`, and the Library sections `#occasions`, `#subjects`, `#poets`, `#themes`. CLAUDE.md keeps the full list. People share these links in chats, so never change their shape. Renaming a theme or subject id? Add the old id here so old links still land."
     },
     {
       "file": "src/App.jsx",
@@ -93,7 +93,7 @@
     },
     {
       "title": "What you can do now",
-      "description": "Change content (scripts, rebuild data.json, commit it), add a screen (a hash route, `pageTitle`, tokens only, `useModal` for overlays, a draft note on anything inferred) and prove it with an e2e journey. Before UI work, read `PRODUCT.md` and `DESIGN.md`."
+      "description": "Change content (scripts, rebuild data.json, commit it), add a screen (a hash route wired in `tabOf`, `upOf`, `routeName` and the view chain, as CLAUDE.md lists; tokens only; `useModal` for overlays; a draft note on anything inferred, and none on sourced text) and prove it with an e2e spec named after its route, then check it at 320, 390 and 1280px, light and dark, by keyboard. Before UI work, read `PRODUCT.md` and `DESIGN.md`."
     }
   ]
 }

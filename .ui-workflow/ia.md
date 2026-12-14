@@ -209,7 +209,7 @@ flowchart TD
 
 ### 8.5 Content model per screen (what changes)
 
-- **Home:** first come Continue reading (the last kalaam and couplet, one card) and Recent (up to 5 rows), both only once there's history. Then Sher of the day, then a "For an occasion" chip row, then a "Browse the library" link set (Poets, Subjects, Occasions, Themes), then About. The hero search box becomes a tap target that opens the Search tab, so there is one search. The 81-kalaam list and the poet tabs move to the poet pages.
+- **Home:** first come Continue reading (the last kalaam and couplet, one card) and Recent (up to 4 rows; built that way in Phase 6, so the card plus rows show 5 kalaam), both only once there's history. Then Sher of the day, then a "For an occasion" chip row, then a "Browse the library" link set (Poets, Subjects, Occasions, Themes), then About. The hero search box becomes a tap target that opens the Search tab, so there is one search. The 81-kalaam list and the poet tabs move to the poet pages.
 - **Library:** a segmented control (Poets · Subjects · Occasions · Themes) under one H1 "Library". Poets is the default segment; each segment is a route.
 - **Subject and Theme pages:** poet filter chips (only poets that have kalaam there) with counts. Theme pages get a Kalaam | Couplets switch instead of two stacked lists.
 - **Kalaam:** the slim bar holds Back and, once the title scrolls away, the title. The header keeps Recite, A−/A+ and Fav. The meta line links the poet and collection. Prev and next stay at the end. Reading position is saved on the device (the couplet across the middle of the screen) for Continue reading.
