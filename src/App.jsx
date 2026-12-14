@@ -412,7 +412,7 @@ function Verse({ lines, word, onWord, idx }) {
   })}</span>)}</p>
 }
 
-// On a kalaam page (onPick given) Fav and Copy show only under the picked couplet: the linked one, or the one the
+// On a kalaam page (onPick given) Fav, Copy and Share show only under the picked couplet: the linked one, or the one the
 // reader tapped or opened with its number. Lists of single couplets (search, Fav, themes) always show them.
 function Sher({ db, x, n, word, onWord, showFrom, target, open = true, onPick }) {
   const { favs } = useContext(FavCtx)
@@ -424,6 +424,18 @@ function Sher({ db, x, n, word, onWord, showFrom, target, open = true, onPick })
     catch { setCopied("Couldn't copy: select the text instead") } // clipboard blocked (old browser, insecure page, permission)
     setTimeout(() => setCopied(''), 2500)
   }
+  // Share: the couplet's own link (#k-<id>-s<n>), which opens the kalaam at this couplet. A phone's share sheet
+  // gets the verse and the link; where the browser can't share, the link is copied instead.
+  const share = async () => {
+    const url = location.href.split('#')[0] + `#k-${x.p.id}-s${x.si + 1}`
+    if (navigator.share) {
+      try { await navigator.share({ title: x.p.title, text: x.s.l.join('\n') + '\n— ' + x.p.poet + ', ' + x.p.title, url }); return }
+      catch (e) { if (e.name === 'AbortError') return } // the reader closed the share sheet: nothing to say
+    }
+    try { await navigator.clipboard.writeText(url); setCopied('Link copied') }
+    catch { setCopied("Couldn't copy the link") }
+    setTimeout(() => setCopied(''), 2500)
+  }
   const pickTap = (ev) => { if (onPick && !open && !ev.target.closest('button,a')) onPick() }
   return <article className={'sher' + (target ? ' target' : '') + (onPick && open ? ' picked' : '')} id={'s' + n} onClick={pickTap}>
     <Verse lines={x.s.l} word={word} onWord={onWord} idx={db.idx} />
@@ -431,12 +443,13 @@ function Sher({ db, x, n, word, onWord, showFrom, target, open = true, onPick })
     {tags.length > 0 && <div className="stags">{tags.map(t => <a className="tag" key={t} href={'#' + 'theme-' + t}>{db.theme[t]?.name}</a>)}</div>}
     <div className="sfoot">
       {onPick
-        ? <button className="sno pick" aria-expanded={open} aria-label={`Couplet ${n}: Fav or copy`} onClick={onPick}>{n}{Icon.more}</button>
+        ? <button className="sno pick" aria-expanded={open} aria-label={`Couplet ${n}: Fav, copy or share`} onClick={onPick}>{n}{Icon.more}</button>
         : <span className="sno">{showFrom ? '' : n}</span>}
       {!open && favs.s.includes(sid) && <span className="saved"><Heart on /><span className="vh">In Fav</span></span>}
-      {open && copied && copied !== 'Copied' && <span className="lbl" role="status">{copied}</span>}
+      {open && copied && copied !== 'Copied' && copied !== 'Link copied' && <span className="lbl" role="status">{copied}</span>}
       {open && <FavBtn kind="s" id={sid} />}
       {open && <button className="btn" onClick={copy}><span aria-live="polite">{copied === 'Copied' ? 'Copied' : 'Copy'}</span></button>}
+      {open && <button className="btn" onClick={share} aria-label={copied === 'Link copied' ? undefined : `Share couplet ${n}`}><span aria-live="polite">{copied === 'Link copied' ? 'Link copied' : 'Share'}</span></button>}
     </div>
   </article>
 }
@@ -558,7 +571,7 @@ function Recite({ db, poem, start, size, word, onWord, onClose }) {
 
 function Poem({ db, poem, target, word, onWord, size }) {
   const [recite, setRecite] = useState(null) // index of the couplet Recite opened at, or null
-  const [pick, setPick] = useState(target) // couplet number whose Fav and Copy show; starts on the linked one
+  const [pick, setPick] = useState(target) // couplet number whose Fav, Copy and Share show; starts on the linked one
   const [seen, setSeen] = useState(poem?.id + '/' + target)
   if (seen !== poem?.id + '/' + target) { setSeen(poem?.id + '/' + target); setPick(target) } // new kalaam or link: reset
   const closeRecite = useCallback((at) => { setRecite(null); if (poem) saveRecent(poem.id, at + 1); setTimeout(() => document.getElementById('s' + (at + 1))?.scrollIntoView({ block: 'center' }), 0) }, [poem])
@@ -854,9 +867,9 @@ function About({ db }) {
       <dt>Text size</dt>
       <dd>A− and A+ make the verse smaller or larger. The size is remembered on this device for every kalaam.</dd>
       <dt>Fav</dt>
-      <dd>On a kalaam, tap a couplet or its number to show its Fav and Copy buttons, or tap Fav at the top to keep the whole kalaam. Everything you keep is in <a href="#fav">Fav</a>, on this device and in this browser only, so it doesn’t follow you to another phone.</dd>
+      <dd>On a kalaam, tap a couplet or its number to show its Fav, Copy and Share buttons, or tap Fav at the top to keep the whole kalaam. Everything you keep is in <a href="#fav">Fav</a>, on this device and in this browser only, so it doesn’t follow you to another phone.</dd>
       <dt>Sharing</dt>
-      <dd>Each kalaam and each couplet has its own link, so a shared link opens at the exact couplet.</dd>
+      <dd>Each kalaam and each couplet has its own link. Share under a couplet sends or copies it, and it opens at that exact couplet.</dd>
     </dl>
     <p><a href="#features">Every feature, in detail</a>, including the light and dark theme.</p>
 
@@ -931,11 +944,11 @@ function Features({ db }) {
     <h2 className="sec">Keep and share</h2>
     <dl className="howto">
       <dt>Fav</dt>
-      <dd>Keep a whole kalaam with Fav at its top, or a single couplet: tap the couplet or its number (with the ⋯) to show its Fav and Copy buttons. Everything you keep is in the <a href="#fav">Fav</a> tab.</dd>
+      <dd>Keep a whole kalaam with Fav at its top, or a single couplet: tap the couplet or its number (with the ⋯) to show its Fav, Copy and Share buttons. Everything you keep is in the <a href="#fav">Fav</a> tab.</dd>
       <dt>Copy a couplet</dt>
       <dd>Copy puts the couplet on your clipboard with the poet and the kalaam’s name, ready to paste into a message.</dd>
       <dt>Links to the exact couplet</dt>
-      <dd>Every kalaam and every couplet has its own link, so a shared link opens at that couplet, and Back still leads into the site.</dd>
+      <dd>Every couplet has its own link. Tap a couplet, or its number with the ⋯, then Share: on a phone this opens your share sheet (WhatsApp and the rest) with the verse and the link; elsewhere the link is copied. Whoever opens it lands on that couplet in its kalaam, and Back still leads into the site. A kalaam’s own link is the address of its page.</dd>
     </dl>
 
     <h2 className="sec">Offline and private</h2>
