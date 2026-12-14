@@ -424,16 +424,17 @@ function Sher({ db, x, n, word, onWord, showFrom, target, open = true, onPick })
     catch { setCopied("Couldn't copy: select the text instead") } // clipboard blocked (old browser, insecure page, permission)
     setTimeout(() => setCopied(''), 2500)
   }
-  // Share: the couplet's own link (#k-<id>-s<n>), which opens the kalaam at this couplet. A phone's share sheet
-  // gets the verse and the link; where the browser can't share, the link is copied instead.
+  // Share: the verse, who wrote it, and the couplet's own link (#k-<id>-s<n>, which opens the kalaam at this
+  // couplet), as one text. The link goes inside the text, not in share()'s url field, because some apps (WhatsApp
+  // on iPhone) keep only the url and drop the text. Where the browser can't share, that same text is copied.
   const share = async () => {
-    const url = location.href.split('#')[0] + `#k-${x.p.id}-s${x.si + 1}`
+    const text = x.s.l.join('\n') + '\n— ' + x.p.poet + ', ' + x.p.title + '\n' + location.href.split('#')[0] + `#k-${x.p.id}-s${x.si + 1}`
     if (navigator.share) {
-      try { await navigator.share({ title: x.p.title, text: x.s.l.join('\n') + '\n— ' + x.p.poet + ', ' + x.p.title, url }); return }
+      try { await navigator.share({ title: x.p.title, text }); return }
       catch (e) { if (e.name === 'AbortError') return } // the reader closed the share sheet: nothing to say
     }
-    try { await navigator.clipboard.writeText(url); setCopied('Link copied') }
-    catch { setCopied("Couldn't copy the link") }
+    try { await navigator.clipboard.writeText(text); setCopied('Link copied') }
+    catch { setCopied("Couldn't copy: select the text instead") }
     setTimeout(() => setCopied(''), 2500)
   }
   const pickTap = (ev) => { if (onPick && !open && !ev.target.closest('button,a')) onPick() }
@@ -449,7 +450,7 @@ function Sher({ db, x, n, word, onWord, showFrom, target, open = true, onPick })
       {open && copied && copied !== 'Copied' && copied !== 'Link copied' && <span className="lbl" role="status">{copied}</span>}
       {open && <FavBtn kind="s" id={sid} />}
       {open && <button className="btn" onClick={copy}><span aria-live="polite">{copied === 'Copied' ? 'Copied' : 'Copy'}</span></button>}
-      {open && <button className="btn" onClick={share} aria-label={copied === 'Link copied' ? undefined : `Share couplet ${n}`}><span aria-live="polite">{copied === 'Link copied' ? 'Link copied' : 'Share'}</span></button>}
+      {open && <button className="btn" onClick={share} aria-label={copied === 'Link copied' ? undefined : `Share couplet ${n}`}><span aria-live="polite">{copied === 'Link copied' ? 'Copied with link' : 'Share'}</span></button>}
     </div>
   </article>
 }
@@ -869,7 +870,7 @@ function About({ db }) {
       <dt>Fav</dt>
       <dd>On a kalaam, tap a couplet or its number to show its Fav, Copy and Share buttons, or tap Fav at the top to keep the whole kalaam. Everything you keep is in <a href="#fav">Fav</a>, on this device and in this browser only, so it doesn’t follow you to another phone.</dd>
       <dt>Sharing</dt>
-      <dd>Each kalaam and each couplet has its own link. Share under a couplet sends or copies it, and it opens at that exact couplet.</dd>
+      <dd>Each kalaam and each couplet has its own link. Share under a couplet sends the verse with its link, or copies both, and the link opens at that exact couplet.</dd>
     </dl>
     <p><a href="#features">Every feature, in detail</a>, including the light and dark theme.</p>
 
@@ -948,7 +949,7 @@ function Features({ db }) {
       <dt>Copy a couplet</dt>
       <dd>Copy puts the couplet on your clipboard with the poet and the kalaam’s name, ready to paste into a message.</dd>
       <dt>Links to the exact couplet</dt>
-      <dd>Every couplet has its own link. Tap a couplet, or its number with the ⋯, then Share: on a phone this opens your share sheet (WhatsApp and the rest) with the verse and the link; elsewhere the link is copied. Whoever opens it lands on that couplet in its kalaam, and Back still leads into the site. A kalaam’s own link is the address of its page.</dd>
+      <dd>Every couplet has its own link. Tap a couplet, or its number with the ⋯, then Share: on a phone this opens your share sheet (WhatsApp and the rest) with the verse, the poet and kalaam’s name, and the link, as one message; elsewhere that same text is copied, ready to paste. Whoever opens it lands on that couplet in its kalaam, and Back still leads into the site. A kalaam’s own link is the address of its page.</dd>
     </dl>
 
     <h2 className="sec">Offline and private</h2>
