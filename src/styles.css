@@ -508,3 +508,21 @@ body:has(main .draft) footer>p:first-child{display:none}
 .thbtn[aria-expanded=true]{background:var(--band-wash)}
 /* The stand-in field a search tap focuses so iPhone raises the keyboard (App.jsx searchTap); 16px so iOS doesn't zoom */
 .kbproxy{position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;pointer-events:none}
+/* Report a problem (sheet): fields stack, inputs at 16px so iOS doesn't zoom, the honeypot is off-screen */
+.rflag{width:40px;padding:0;justify-content:center;color:var(--text-soft)}
+.rflag svg,.rline svg{width:18px;height:18px;flex:none}
+.rline{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s1);margin:var(--s3) 0;font-size:var(--fs-meta);color:var(--text-soft)}
+.rline .btn.link{margin-left:0;padding:0 var(--s1)}
+.report .fld{display:block;margin:var(--s3) 0}
+.report .fld>span{display:block;font:600 var(--fs-meta)/1.3 var(--font-ui);margin-bottom:var(--s1)}
+.report .fld small{font-weight:400;color:var(--text-soft)}
+.report :is(select,textarea,input){display:block;width:100%;box-sizing:border-box;font:var(--fs-body)/1.4 var(--font-ui);color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-ctl);padding:var(--s2) var(--s3);min-height:44px}
+.report textarea{resize:vertical;min-height:96px}
+.report :is(select,textarea,input):focus-visible{outline:3px solid var(--focus);outline-offset:0;border-color:var(--accent)}
+.report [aria-invalid=true]{border-color:var(--heart)}
+.report .rq{margin:0;padding:var(--s2) var(--s3);border-left:3px solid var(--thread);font:var(--fs-ui)/1.5 var(--font-verse);color:var(--text-soft)}
+.report .rq .ln{display:block}
+.ferr{color:var(--heart);font-size:var(--fs-meta);font-weight:600;margin:var(--s1) 0}
+.report .acts{margin-top:var(--s4)}
+.report .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.rdone p{font-size:var(--fs-lead)}

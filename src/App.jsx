@@ -419,6 +419,7 @@ function Sher({ db, x, n, word, onWord, showFrom, target, open = true, onPick })
   const sid = `${x.p.id}-s${x.si + 1}`
   const tags = x.s.t.filter(t => db.theme[t] && (showFrom || !x.p.th.includes(t))) // unknown or renamed ids never show as empty pills
   const [copied, setCopied] = useState('') // '', 'Copied' or the failure note
+  const [report, setReport] = useState(false)
   const copy = async () => {
     try { await navigator.clipboard.writeText(x.s.l.join('\n') + '\n— ' + x.p.poet + ', ' + x.p.title); setCopied('Copied') }
     catch { setCopied("Couldn't copy: select the text instead") } // clipboard blocked (old browser, insecure page, permission)
@@ -444,14 +445,16 @@ function Sher({ db, x, n, word, onWord, showFrom, target, open = true, onPick })
     {tags.length > 0 && <div className="stags">{tags.map(t => <a className="tag" key={t} href={'#' + 'theme-' + t}>{db.theme[t]?.name}</a>)}</div>}
     <div className="sfoot">
       {onPick
-        ? <button className="sno pick" aria-expanded={open} aria-label={`Couplet ${n}: Fav, copy or share`} onClick={onPick}>{n}{Icon.more}</button>
+        ? <button className="sno pick" aria-expanded={open} aria-label={`Couplet ${n}: Fav, copy, share or report`} onClick={onPick}>{n}{Icon.more}</button>
         : <span className="sno">{showFrom ? '' : n}</span>}
       {!open && favs.s.includes(sid) && <span className="saved"><Heart on /><span className="vh">In Fav</span></span>}
       {open && copied && copied !== 'Copied' && copied !== 'Link copied' && <span className="lbl" role="status">{copied}</span>}
       {open && <FavBtn kind="s" id={sid} />}
       {open && <button className="btn" onClick={copy}><span aria-live="polite">{copied === 'Copied' ? 'Copied' : 'Copy'}</span></button>}
       {open && <button className="btn" onClick={share} aria-label={copied === 'Link copied' ? undefined : `Share couplet ${n}`}><span aria-live="polite">{copied === 'Link copied' ? 'Copied with link' : 'Share'}</span></button>}
+      {open && REPORT_URL && <button className="btn rflag" aria-label={`Report a problem with couplet ${n}`} onClick={() => setReport(true)}>{FLAG}</button>}
     </div>
+    {report && <ReportSheet poem={x.p} n={x.si + 1} onClose={() => setReport(false)} />}
   </article>
 }
 
@@ -572,6 +575,7 @@ function Recite({ db, poem, start, size, word, onWord, onClose }) {
 
 function Poem({ db, poem, target, word, onWord, size }) {
   const [recite, setRecite] = useState(null) // index of the couplet Recite opened at, or null
+  const [report, setReport] = useState(false)
   const [pick, setPick] = useState(target) // couplet number whose Fav, Copy and Share show; starts on the linked one
   const [seen, setSeen] = useState(poem?.id + '/' + target)
   if (seen !== poem?.id + '/' + target) { setSeen(poem?.id + '/' + target); setPick(target) } // new kalaam or link: reset
@@ -607,10 +611,12 @@ function Poem({ db, poem, target, word, onWord, size }) {
       </div>
     </>}
     {(poem.th.length > 0 || poem.s.some(x => x.t.length)) && <p className="draft">Themes are drafts, awaiting review.</p>}
+    {REPORT_URL && <p className="rline">Something wrong in this kalaam? <button className="btn link" onClick={() => setReport(true)}>{FLAG}Report a problem</button></p>}
     <div className="chips pn">
       {prev ? <a className="btn pnb" href={'#' + 'k-' + prev.id}>{Icon.back}<span><small>Previous</small>{prev.title}</span></a> : <span />}
       {next && <a className="btn pnb nx" href={'#' + 'k-' + next.id}><span><small>Next</small>{next.title}</span>{Icon.next}</a>}
     </div>
+    {report && <ReportSheet poem={poem} n={pick ? +pick : 0} onClose={() => setReport(false)} />}
     {recite !== null && <Recite db={db} poem={poem} start={recite} size={size} word={word} onWord={onWord} onClose={closeRecite} />}
   </div>
 }
@@ -950,6 +956,8 @@ function Features({ db }) {
       <dd>Copy puts the couplet on your clipboard with the poet and the kalaam’s name, ready to paste into a message.</dd>
       <dt>Links to the exact couplet</dt>
       <dd>Every couplet has its own link. Tap a couplet, or its number with the ⋯, then Share: on a phone this opens your share sheet (WhatsApp and the rest) with the verse, the poet and kalaam’s name, and the link, as one message; elsewhere that same text is copied, ready to paste. Whoever opens it lands on that couplet in its kalaam, and Back still leads into the site. A kalaam’s own link is the address of its page.</dd>
+      {REPORT_URL && <><dt>Report a problem</dt>
+      <dd>Spotted a wrong word, a missing line or a meaning that doesn’t fit? Tap the flag under a couplet, or Report a problem at the end of a kalaam. Choose the couplet (or the whole kalaam), what’s wrong, and describe it in a few words. The report goes straight to the site’s editor with the kalaam’s name and the couplet’s link, so it can be checked against the source. Your name or contact is optional.</dd></>}
     </dl>
 
     <h2 className="sec">Offline and private</h2>
@@ -957,7 +965,7 @@ function Features({ db }) {
       <dt>Works offline</dt>
       <dd>After one visit with a connection, every kalaam opens without one. Source and Rekhta links still need a connection.</dd>
       <dt>Kept on your device</dt>
-      <dd>There is no account. Your Fav, recent reading, recent searches, text size and theme are stored in this browser on this device only, so they don’t follow you to another phone and are cleared if you clear the browser’s site data.</dd>
+      <dd>There is no account. Your Fav, recent reading, recent searches, text size and theme are stored in this browser on this device only, so they don’t follow you to another phone and are cleared if you clear the browser’s site data. The only thing that ever leaves your phone is a problem report you choose to send.</dd>
     </dl>
     <p className="draft"><b>Draft:</b> theme and occasion tags, subjects judged from the text and many word meanings are awaiting checking by a scholar. <a href="#about">How far to trust it</a></p>
     <div className="chips mt3"><a className="btn" href={'#search'}>Search</a><a className="btn" href={'#occasions'}>Library</a><a className="btn" href={'#about'}>About</a></div>
@@ -1038,7 +1046,7 @@ const writeQueries = (list) => { try { localStorage.setItem(QUERY_KEY, JSON.stri
 // when focus moves from one text field to another. Already on Search, the tap focuses the box directly.
 // Arriving without a tap (Back, a shared link, "Find in all kalaam") focuses only where there is no touch
 // keyboard, so on a phone the keyboard never covers results the reader came back to.
-let searchTap = 0
+let searchTap = -Infinity // no tap yet; 0 would read as "tapped at page load" for the first 1.5s
 const finePointer = () => matchMedia('(pointer: fine)').matches
 addEventListener('click', (e) => {
   const a = e.target.closest?.('a[href="#search"]')
@@ -1062,7 +1070,7 @@ function Search({ db, q, setQ, word, onWord }) {
   const inp = useRef()
   useEffect(() => { // tapped here (see searchTap above), or a mouse and keyboard, where focus costs nothing
     if (performance.now() - searchTap < 1500 || finePointer()) inp.current?.focus({ preventScroll: true })
-    searchTap = 0
+    searchTap = -Infinity
   }, [])
   const ex = useMemo(() => (q.trim() ? expand(db, q) : []), [db, q])
   const results = useMemo(() => {
@@ -1155,6 +1163,84 @@ function WordSheet({ w, onClose, onFind }) {
       {e.r
         ? <p className="draft">Meaning from Rekhta Dictionary, shortened. <a href={'https://www.rekhtadictionary.com/' + e.r} target="_blank" rel="noopener">See the full entry</a></p>
         : <p className="draft">Draft meaning, awaiting review.</p>}
+    </div>
+  </div>
+}
+
+// Report a problem with a kalaam or one couplet. Reports go to the editor's Google Sheet through a Google Apps Script
+// web app (scripts/report-sheet.gs; its URL is VITE_REPORT_URL at build time), so the site keeps no server and no
+// database. Without that URL the Report buttons don't show. The request is no-cors, so its reply can't be read: once
+// it leaves the browser it counts as sent; a network failure keeps what was written, for a retry.
+const REPORT_URL = import.meta.env.VITE_REPORT_URL || ''
+const ISSUES = ['Spelling or a wrong word', 'Missing or extra lines', 'Word meaning', 'Theme or subject', 'Something else']
+const FLAG = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d="M5 21V4h12l-2.5 4L17 12H5" /></svg>
+
+function ReportSheet({ poem, n, onClose }) {
+  const rootRef = useRef(), closeRef = useRef(), descRef = useRef(), doneRef = useRef()
+  useModal(rootRef, closeRef)
+  const [at, setAt] = useState(n ? String(n) : '')
+  const [issue, setIssue] = useState(ISSUES[0])
+  const [text, setText] = useState('')
+  const [contact, setContact] = useState('')
+  const [state, setState] = useState('') // '', 'short', 'sending', 'failed' or 'sent'
+  useEffect(() => {
+    const k = (ev) => ev.key === 'Escape' && onClose()
+    addEventListener('keydown', k); return () => removeEventListener('keydown', k)
+  }, [onClose])
+  useEffect(() => { if (state === 'sent') doneRef.current?.focus() }, [state])
+  const s = at ? poem.s[at - 1] : null
+  const send = async (ev) => {
+    ev.preventDefault()
+    if (state === 'sending') return
+    if (ev.currentTarget.website.value) { setState('sent'); return } // the hidden field only a bot fills in
+    if (text.trim().length < 5) { setState('short'); descRef.current.focus(); return }
+    setState('sending')
+    const body = {
+      id: poem.id, title: poem.title, poet: poem.poet, couplet: at, verse: s ? s.l.join(' / ') : '',
+      link: location.href.split('#')[0] + '#k-' + poem.id + (at ? '-s' + at : ''), issue, description: text.trim(), contact: contact.trim(),
+    }
+    try {
+      await fetch(REPORT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      setState('sent')
+    } catch { setState('failed') }
+  }
+  return <div ref={rootRef}>
+    <div className="sheet-bg" onClick={onClose} />
+    <div className="sheet report" role="dialog" aria-modal="true" aria-labelledby="rp-h">
+      <div className="shead">
+        <div className="shead-t"><h2 id="rp-h">Report a problem</h2><div className="o">{poem.title} · {poem.poet}</div></div>
+        <button ref={closeRef} className="ib" aria-label="Close" onClick={onClose}>{Icon.close}</button>
+      </div>
+      {state === 'sent'
+        ? <div className="rdone" role="status">
+          <p><b>Thank you.</b> Your report was sent to the site’s editor, who checks each one against the source.</p>
+          <button ref={doneRef} className="btn recite-btn" onClick={onClose}>Done</button>
+        </div>
+        : <form onSubmit={send} noValidate>
+          <label className="fld"><span>Where</span>
+            <select value={at} onChange={e => setAt(e.target.value)}>
+              <option value="">The whole kalaam</option>
+              {poem.s.map((_, i) => <option key={i} value={i + 1}>Couplet {i + 1}</option>)}
+            </select>
+          </label>
+          {s && <p className="rq">{s.l.map((l, i) => <span className="ln" key={i}>{l}</span>)}</p>}
+          <label className="fld"><span>What’s wrong</span>
+            <select value={issue} onChange={e => setIssue(e.target.value)}>{ISSUES.map(x => <option key={x}>{x}</option>)}</select>
+          </label>
+          <label className="fld"><span>Describe it</span>
+            <textarea ref={descRef} rows={4} maxLength={1000} value={text} placeholder="For example: the second line should read …"
+              aria-invalid={state === 'short' || undefined} aria-describedby={state === 'short' ? 'rp-err' : undefined}
+              onChange={e => { setText(e.target.value); if (state === 'short') setState('') }} />
+          </label>
+          {state === 'short' && <p className="ferr" id="rp-err">Write a few words about what’s wrong.</p>}
+          <label className="fld"><span>Your name or how to reach you <small>(optional)</small></span>
+            <input value={contact} maxLength={120} autoComplete="off" onChange={e => setContact(e.target.value)} />
+          </label>
+          <input name="website" className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+          {state === 'failed' && <p className="ferr" role="alert">Couldn’t send. Check your connection and try again; what you wrote is kept.</p>}
+          <div className="acts"><button className="btn recite-btn" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send report'}</button></div>
+          <p className="draft">The report goes to the site’s editor with this kalaam’s name, the couplet and its link. Nothing else about you is sent.</p>
+        </form>}
     </div>
   </div>
 }

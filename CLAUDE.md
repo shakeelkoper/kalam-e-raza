@@ -18,7 +18,7 @@ cd scripts && python3 build_data.py   # rebuild public/data.json after any conte
 
 There is no linter. `tests/e2e/` holds one Playwright journey per top job (J1 Recite, J2 Understand, J3 Choose; see `.ui-workflow/research.md`). Run them after any UI change, then look at the change in the dev server at 390px and 1280px, in light and dark. First time only: `npx playwright install chromium`. A screen that isn't part of a top job gets its own spec named after its route (e.g. `about.spec.js`). CI does not run them yet. `.tours/new-joiner-kalam-e-raza.tour` is a CodeTour walkthrough of the code.
 
-Pushing to `main` deploys. `.github/workflows/deploy.yml` runs `npm ci && npm run build` and publishes `dist/` to GitHub Pages. CI does **not** run the Python pipeline, so `public/data.json` must be rebuilt locally and committed.
+Pushing to `main` deploys. `.github/workflows/deploy.yml` runs `npm ci && npm run build` and publishes `dist/` to GitHub Pages. The build reads the repo variable `REPORT_URL` as `VITE_REPORT_URL`: the Google Apps Script web app behind Report a problem, which appends each reader report to the editor's Google Sheet (`scripts/report-sheet.gs` has the setup; it is the site's only write path). Unset, the Report controls don't show. The e2e build uses a fake URL that `report.spec.js` answers. CI does **not** run the Python pipeline, so `public/data.json` must be rebuilt locally and committed.
 
 ## Architecture
 

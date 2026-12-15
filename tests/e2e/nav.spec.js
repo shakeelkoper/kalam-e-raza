@@ -137,6 +137,8 @@ test('tapping Search focuses the search box, from the tab, the Home box and on S
   // Coming back to Search without a tap: on a phone the keyboard must not cover the results
   await box.fill('madina')
   await page.locator('main a.row').first().click()
+  await expect(page).toHaveURL(/#k-/)
+  await expect(box).toHaveCount(0) // the kalaam has replaced Search, or Back would land on the same, still-focused box
   await page.goBack()
   await expect(box).toHaveValue('madina')
   if (isMobile) await expect(box).not.toBeFocused()

@@ -21,6 +21,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          VITE_REPORT_URL: ${{ vars.REPORT_URL }} # the Apps Script web app behind Report a problem (scripts/report-sheet.gs); unset hides the buttons
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
