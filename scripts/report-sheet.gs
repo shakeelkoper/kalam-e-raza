@@ -16,6 +16,9 @@
 const TAB = 'Reports'
 const HEAD = ['Received', 'Kalaam id', 'Kalaam', 'Poet', 'Couplet', 'Verse', 'Link', 'Issue', 'Description', 'Contact', 'Status']
 const ISSUES = ['Spelling or a wrong word', 'Missing or extra lines', 'Word meaning', 'Theme or subject', 'Something else']
+// Links in the Sheet are built here from the kalaam id, never taken from the request, so a report can't plant a
+// look-alike link to another site.
+const SITE = 'https://shakeelkoper.github.io/kalam-e-raza/'
 const PER_MINUTE = 20 // all readers together; more than this in a minute is dropped (spam guard)
 
 function doPost(e) {
@@ -26,19 +29,18 @@ function doPost(e) {
   const desc = clip(d.description, 1000)
   if (!/^[a-z]*-?\d+(-\d+)?$/.test(id) || desc.length < 5) return reply('bad report')
 
-  const cache = CacheService.getScriptCache()
-  const n = Number(cache.get('n') || 0)
-  if (n >= PER_MINUTE) return reply('busy')
-  cache.put('n', String(n + 1), 60)
-
   const lock = LockService.getScriptLock()
-  lock.waitLock(10000)
+  if (!lock.tryLock(10000)) return reply('busy')
   try {
+    const cache = CacheService.getScriptCache() // counted inside the lock, so two reports at once can't both slip past
+    const n = Number(cache.get('n') || 0)
+    if (n >= PER_MINUTE) return reply('busy')
+    cache.put('n', String(n + 1), 60)
     const ss = SpreadsheetApp.getActiveSpreadsheet()
     const sh = ss.getSheetByName(TAB) || ss.insertSheet(TAB)
     if (sh.getLastRow() === 0) { sh.appendRow(HEAD); sh.setFrozenRows(1); sh.getRange(1, 1, 1, HEAD.length).setFontWeight('bold') }
     const couplet = /^\d{1,3}$/.test(String(d.couplet || '')) ? Number(d.couplet) : 'whole kalaam'
-    const link = /^https?:\/\/[^\s]+#k-[\w-]+$/.test(String(d.link || '')) ? clip(d.link, 300) : ''
+    const link = SITE + '#k-' + id + (typeof couplet === 'number' ? '-s' + couplet : '')
     sh.appendRow([
       new Date(), safe(id), safe(clip(d.title, 200)), safe(clip(d.poet, 100)), couplet, safe(clip(d.verse, 600)), safe(link),
       ISSUES.indexOf(d.issue) >= 0 ? d.issue : 'Something else', safe(desc), safe(clip(d.contact, 120)), 'new',
