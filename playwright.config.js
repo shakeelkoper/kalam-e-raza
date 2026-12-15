@@ -13,5 +13,6 @@ export default defineConfig({
     { name: 'phone', use: { ...devices['Pixel 7'] } }, // the main audience reads on a phone
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
   ],
-  webServer: { command: 'npm run build && npx vite preview --port 4174 --strictPort', url: 'http://localhost:4174/', reuseExistingServer: !process.env.CI, timeout: 120000 },
+  // Report a problem is built against a fake Apps Script URL; tests answer it with page.route (report.spec.js)
+  webServer: { command: 'VITE_REPORT_URL=https://reports.test/exec npm run build && npx vite preview --port 4174 --strictPort', url: 'http://localhost:4174/', reuseExistingServer: !process.env.CI, timeout: 120000 },
 })
