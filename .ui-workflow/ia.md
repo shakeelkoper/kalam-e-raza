@@ -253,3 +253,226 @@ Score after (ux-heuristics quick diagnostic): **8/10**. The navigation rows now 
 - Library poet rows lead with the poet's known name ("Owais Qadri"), with the collection and full name under it
 
 Left open: tickets T12–T15.
+
+## 9. Revision, 16 Dec 2026: reader details, gated Report, locked Collections
+
+The owner asked for three things together: a details page (name, email, phone) with Skip on first open; Report a problem only for readers who gave those details, so a report can be traced in the Sheet; and a new feature, private titled collections with no limit on their number, that stays locked until the details are given and is hinted at "in a creative way".
+
+Owner decisions at the start of this phase (shape round, 16 Dec):
+
+| Question | Decision |
+| --- | --- |
+| Does the details page stand in front of a shared verse? | **No. Verse first.** A shared link opens the couplet; the page shows on the first page that is not a kalaam |
+| What must be given? | **Name, plus a phone number or an email** (at least one) |
+| Where do Collections live? | **A fifth tab**: Home · Library · Search · Fav · Collections |
+| What does a collection hold? | **Kalaam only**, in the reader's order |
+
+Prototype (throwaway, in memory): `.ui-workflow/prototypes/details-collections.html`. Open the file, or `http://localhost:5173/.ui-workflow/prototypes/details-collections.html` while `npm run dev` runs.
+
+### 9.1 Conceptual model
+
+One key, two doors. The reader's details are the key; **Report** and **Collections** are the doors. A reader is in exactly one of three states, and every screen shows which:
+
+| State | How they got there | Report | Collections | What signals it |
+| --- | --- | --- | --- | --- |
+| **New** | Never asked | Asks for details first | Locked | (nothing yet: the details page comes once) |
+| **Skipped** | Tapped Skip, dismissed the invitation on a shared kalaam, or removed their details | Asks for details first | Locked. Collections already on the phone stay readable | Gold lock on the Collections tab and on Add to collection |
+| **Known** | Gave name + phone or email | Open, "Reporting as …" | Unlocked | No locks; "Your details" shows the name |
+
+A **collection** is a reciter's programme for a gathering: a title and an ordered list of kalaam. It extends J3 (research.md): until now Fav's Kalaam tab was the only programme a reader could keep. Fav stays the quick "keep this"; a collection is "these, in this order, for that day".
+
+**Private means on this phone.** Collections are never sent anywhere. Only the details and the reports reach the editor.
+
+### 9.2 What is stored where
+
+| Data | On the phone (`localStorage`) | In the editor's Google Sheet |
+| --- | --- | --- |
+| Reader details | `kalam-e-raza.reader.v1`: `{ id, name, phone, email, sent }`, or `{ skipped: true }` | **Readers** tab: Received, Reader id, Name, Phone, Email, Came from (welcome / report / collections / details page). A change adds a row marked as replacing the earlier one; a removal adds a row asking the editor to delete |
+| Collections | `kalam-e-raza.collections.v1`: `[{ id, title, k: [kalaam ids], at }]` | Never sent |
+| Hints dismissed | `kalam-e-raza.hints.v1`: `{ off: [hint ids], quietUntil }` | Never sent |
+| A report | Nothing kept | **Reports** tab gains Reader id, Name, Phone, Email. The optional Contact field goes |
+
+- **Reader id** is a random id made on the phone. It joins a report to its reader row.
+- **Offline.** Saving the details unlocks at once on the phone. The row is sent in the background and retried on the next open until it arrives (`sent`). A reader with no signal is not locked out.
+- **Limits the owner should know.** Nothing can be verified without a server, so a made-up number also unlocks. Clearing the browser's data loses the details and the collections. Collections don't follow the reader to another phone. Removing details sends the editor a request to delete the row; the editor deletes it by hand. The details are sent when the reader saves them, not with the first report, and every form says so.
+
+### 9.3 Sitemap (additions)
+
+```mermaid
+flowchart TD
+  subgraph Tabs["Bottom tabs (5)"]
+    Home["Home #"]
+    Library
+    Search
+    Fav
+    Collections["Collections #collections (locked or list)"]
+  end
+  First["First open, not a kalaam"] --> Details["Details #details (welcome: Save or Skip)"]
+  Details --> Home
+  Home --> Details2["Your details #details (footer link: edit or remove)"]
+  Collections -->|locked| Unlock["Unlock sheet (details)"]
+  Unlock --> Collections
+  Collections --> Collection["Collection #collection-id"]
+  Collection --> Kalaam["Kalaam #k-id"]
+  Kalaam --> AddSheet["Add to collection (sheet)"]
+  Kalaam -->|locked| Unlock2["Unlock sheet"] --> AddSheet
+  Kalaam --> ReportGate{"Known?"}
+  ReportGate -->|yes| Report["Report a problem (sheet)"]
+  ReportGate -->|no| Who["Who is reporting? (details sheet)"] --> Report
+```
+
+No screen is reachable only by a deep link: Details from the footer of every page and from each lock, Collections from its tab, a collection from the Collections list.
+
+### 9.4 Flows
+
+**F1. First open, on Home (or any page that is not a kalaam)**
+1. The details page shows in place of the page asked for. It has no tab bar: two ways on, **Save and continue** or **Skip for now**, as two buttons of equal size. **Skip** is also in the top bar, so it stays in view when the keyboard is up.
+2. It says what the details open (Collections, Report), what is asked (name, and a phone or email), why ("Why ask?", 9.9), and where they go (the editor only, sent on Save).
+3. Either button lands on the page first asked for. The page never shows by itself again.
+
+**F2. First open, from a shared link to a kalaam or couplet (J1b)**
+1. The verse opens. Nothing stands in front of it.
+2. After the last couplet, below Report a problem, one dismissible invitation: "New here? …". Its button opens the details page, and Save or Skip there return to the same kalaam.
+3. Dismissing the invitation is a no: it counts as Skip. Otherwise, the first time the reader goes to a page that is not a kalaam, F1 runs, once.
+
+**F3. Report, when not Known**
+1. Tap the flag under a couplet, or Report a problem at the end.
+2. A sheet asks **Who is reporting?** with the same three fields, the reason ("the editor may need to ask you about it") and "This also unlocks Collections".
+3. **Continue to the report** opens the report form for that same couplet. The intent survives the gate.
+4. The form shows "Reporting as *name* · *phone or email*" with Change. Change edits the details in the same sheet and comes back with the words already written. From then on Report opens directly.
+
+**F4. Unlock from the Collections tab**
+1. The tab carries a small gold lock. The page explains a collection in one sentence and shows a **locked shelf**: the reader's own Fav kalaam, readable, listed as "Your first collection" under the label "From your Fav", with a clasp on the card (with no Fav: an example, labelled "For example"). "Unlock to give them a title and put them in order."
+2. **Unlock Collections** opens the details sheet. Saving lands on the unlocked page with a toast.
+3. The same shelf is there, now open: the Fav kalaam, a title field, and the primary button **Create with these N kalaam**; under it, "or start an empty one with this title". The promise made while locked is kept. With no Fav: a title field and **Create**.
+
+**F5. Build a programme (J3, new path)**
+1. On a kalaam: **Add to collection** (beside Fav). Once the kalaam is in one, the button reads "✓ In 1 collection".
+2. A sheet lists the reader's collections with a tick each, and a title field with **Create and add** for a new one. A toast confirms: "Added to “Milad at the masjid”".
+3. Collections tab → the collection: its kalaam, numbered in order. Each row has move up, move down and remove; the page has Rename and Delete.
+4. Under the list, **Add kalaam**: the reader's Fav kalaam that aren't in it yet, each with + Add, and "Find more in the Library".
+
+**F6. Change or remove details**
+1. Footer of any page, or the Collections page → **Your details**: the same form, filled in. **Save changes**, or **Remove my details**.
+2. Remove opens a confirmation that names what happens: Report and Collections lock again; the reader's collections, by title, stay on the phone and can still be opened but not changed; the editor is asked to delete the details. **Keep my details** is the primary button.
+3. After removal the Collections tab lists the reader's real collections, read-only, with Unlock. No hint card shows again.
+
+### 9.5 Hints toward Collections
+
+Rules: never over or inside the verse; at most one hint card on a page; each card has a × and never returns once dismissed; dismissing one card quiets all the others for a week; cards stop for good once the reader is Known or has removed their details. The locks on the tab and on Add to collection are signifiers, not hints, and stay.
+
+| Hint | Where | Shows when | Says |
+| --- | --- | --- | --- |
+| Tab lock | Collections tab | New or Skipped | (a gold lock on the icon) |
+| Locked shelf | Collections page | New or Skipped | "Your first collection": their own Fav kalaam, readable, with a clasp on the card |
+| Locked button | Kalaam header | New or Skipped | Add to collection, with a lock; opens the unlock sheet and then the add sheet |
+| Fav card | Fav, above the list | Skipped or New, 3 or more kalaam in Fav | "3 kalaam kept. That is a programme. Give it a title and an order in Collections." |
+| Home card | Home, under Sher of the day | Skipped, 3 or more in Fav | "N kalaam in your Fav. Put them in order for your next mehfil." |
+| Occasion card | End of an occasion's list | New or Skipped | "Reciting at a Milad? Keep the kalaam you choose together, in your order." |
+| Invitation | End of a kalaam | New only (arrived by link) | "New here? …" with Add your details. Dismissing it counts as Skip |
+
+The creative idea is the **locked shelf**: the lock shows the reader's own kalaam, already gathered, rather than a description of a feature. It grows as they keep more in Fav, so the pull rises with use and no pop-up is needed (references.md, 16 Dec). The kalaam are not blurred: hiding a reader's own favourites read as a paywall teaser in the walkthrough (9.10).
+
+### 9.6 Content model per screen
+
+| Screen | Shows, in order | Actions |
+| --- | --- | --- |
+| **Details** (`#details`), welcome | Heading; what the details open (2 lines); Name; Phone; "or"; Email; where they go; no tab bar | Save and continue, Skip for now |
+| **Details**, edit | Heading "Your details"; the filled form | Save changes, Remove my details from this phone |
+| **Details sheet** (before Report or to unlock) | Title that names the reason; one line; the same fields | Continue to the report / Unlock, Close |
+| **Collections**, locked | H1; one-sentence definition; locked shelf (or, after a removal, the reader's own collections, read-only); what is asked, why, and that collections stay private | Unlock Collections, open a kept collection |
+| **Collections**, unlocked | H1; "Private: kept on this phone only"; collections (title, count, first two kalaam); first time with Fav: the shelf with a title field; otherwise a new-title field; Your details | Open, Create with these N kalaam, Create |
+| **Collection** (`#collection-<id>`) | "Collection · private"; title; kalaam, numbered in order; empty state; Add kalaam (Fav kalaam not yet in it). Read-only when locked | Open a kalaam, move up, move down, remove, + Add, Rename, Delete |
+| **Add to collection** (sheet) | Kalaam title; collections with ticks; new-title field | Tick, Create and add, Done |
+| **Kalaam** (changes) | Header gains Add to collection; Report opens the gate when not Known; the invitation for New readers | |
+| **Report** (changes) | "Reporting as …" replaces the optional contact field | Change |
+
+### 9.7 Navigation
+
+- **Five tabs on phones:** Home · Library · Search · Fav · Collections. Measured in the prototype at 320px: each tab is 64px wide and the "Collections" label is 61px at 11.5px type, so it fits with 3px to spare. Phase 5 must re-measure with the app's own font and, if it doesn't fit, shorten the label there, not shrink the type.
+- **Wide screens:** the same five links in the top bar.
+- **The welcome page has no tab bar**: only Save or Skip leave it. Esc and Back count as Skip.
+- **Routes:** `#details`, `#collections`, `#collection-<id>`. `tabOf`: `collections` and `collection-…` light Collections; `details` lights Home. `upOf`: a collection goes up to Collections; details to Home. A `#collection-…` id that isn't on this phone shows "This collection isn't on this phone" with a way to Collections.
+- **Back** follows the one rule in §8.3.
+
+### 9.8 Checks on the plan before building
+
+Norman's quick diagnostic on the prototype: discoverability yes (lock on the tab, labelled buttons); what happened yes (toasts, "Reporting as", the lock disappears); recovery yes (Skip, edit, remove; typed words kept on an error); mapping yes (the gate sits at the thing it guards); constraints yes (Save is refused with a named reason). **10/10 on paper**. The walkthrough in 9.10 was the real test, and it found what the paper check missed.
+
+Risks found with the heuristics, and how the flow answers them:
+
+| Risk | Heuristic | Sev. if ignored | Answer in the flow |
+| --- | --- | --- | --- |
+| A form before any value is a login wall; readers leave | NN/g login walls; PRODUCT.md principle 5 | 3 | Skip is a labelled button of equal reach; a shared verse is never gated; reading needs nothing |
+| Losing the report the reader came to make | User control | 3 | The gate hands on to the report for the same couplet (F3) |
+| "Private" collections, yet details go to a Sheet: mixed message | Match with the real world; honesty (principle 4) | 3 | Every form says what goes to the editor and that collections never leave the phone |
+| Nagging hints over the verse | Minimalist design; principle 1 | 2 | One card a page, dismissed for good, none inside a kalaam's couplets |
+| Guilt wording on Skip (confirmshaming) | Dark patterns | 2 | "Skip for now" / "Not now"; no penalty text |
+| Removing details silently loses collections | Error prevention | 3 | Collections are kept and the page says so before the tap |
+| Five tabs crowd a 320px phone | Fitts; consistency | 2 | Measured: fits. Re-measure in Phase 5 |
+
+### 9.9 What else changes, and what is left open
+
+**Changes outside the new screens (for Phases 5 and 6)**
+- **PRODUCT.md.** "Free, with no ads and no login" and "No accounts and no tracking" need new words, for the owner to approve: no account and no password; reading needs nothing; a name and a phone or email, given once, open Report and Collections.
+- **About and Features** say that only a problem report ever leaves the phone. They must add the details.
+- **`scripts/report-sheet.gs`**: a Readers tab; reader columns on Reports; the same checks, caps and formula guard. Then a new deployment version.
+- **Report sheet**: the optional contact field goes.
+- **The Sheet must be set to Restricted.** It will hold names, phone numbers and emails.
+
+**Open decisions for the owner**
+0. **The reason, in the owner's words.** The walkthrough's top finding: nothing said why private, on-phone collections cost a name and a phone number. The prototype now says: "Why ask? The editor would like to know who reads the site, and to be able to reach you about a report. Collections is the thank-you." The owner confirmed on 16 Dec that this is the real reason, so it is the copy.
+1. **Order.** Move up and move down are in the flow (F5). Drag to reorder is deferred.
+2. **"Next in this collection"** on a kalaam opened from a collection, so a reciter moves through the programme at the mehfil without going back to the list. Recommended, in Phase 6.
+3. **Sharing a collection** as a text list of titles and links (WhatsApp). Deferred.
+4. **A word for it.** Reciters call their own notebook of kalaam a *bayaz*. It could be used in the hint copy if the owner confirms the word is right for this audience. The tab stays "Collections".
+5. **Children.** Diaspora families are an audience (PRODUCT.md). The form asks for a phone or email, so it should say "ask a parent" or stay as it is. Owner's call.
+
+### 9.10 Prototype and walkthrough (16 Dec)
+
+**Prototype checks (scripted, by the author).** All six situations run without script errors; no sideways scroll at 390px and 320px; five tabs fit at 320px.
+
+**Walkthrough by someone other than the author** (a fresh agent, acting only on what the phone showed). All 7 tasks could be completed. Ratings on the first version: why details are asked **2/5** (Report 4, Collections 1); ease of declining **4/5**; ease of making a collection **3/5**. It found no guilt wording, and dismissed hints stayed dismissed.
+
+| # | Finding | Sev. | Fix in the flow | Re-checked |
+| --- | --- | --- | --- | --- |
+| W1 | No honest reason for locking Collections: they "never leave this phone" yet cost a phone number | 3 | A "Why ask?" sentence on the welcome page, the locked page and the unlock sheet. Wording is the owner's to confirm (9.9, item 0) | Shown on all three |
+| W2 | After removing details, the locked page said "Your first collection" as if the reader's real one was gone; no confirmation | 3 | Confirmation names the collections; they stay listed and readable while locked | Pass |
+| W3 | "Create" made an empty collection and removed the Fav offer; the "waiting" collection wasn't there after unlock | 3 | The same shelf appears after unlock with a title field and **Create with these N kalaam** | Pass |
+| W4 | "In your order" promised four times; no way to reorder | 3 | Move up and move down on each row | Pass |
+| W5 | "(082) 555-0142" refused, with the wrong reason | 3 | Brackets, dots, spaces and dashes accepted; the message lists them | Pass |
+| W6 | To delete what the editor holds, the page said "ask through Report", which locks on removal; a changed number left two rows | 3 | Removal itself sends the delete request; a change is marked as replacing the earlier row | Pass |
+| W7 | Details reached the Sheet before any report existed, though the copy implied they travel with a report | 2 | Copy says "Sent to the site's editor when you save" | Shown |
+| W8 | "Change" in the report sheet threw the half-written report away | 2 | Change edits in the same sheet and returns with the text | Pass |
+| W9 | From a shared kalaam, Save or Skip landed on Home; dismissing "New here?" didn't count as a no | 2 | Both return to the kalaam; dismissing counts as Skip | Pass |
+| W10 | Home hint at one Fav kalaam | 2 | Starts at 3 | Pass |
+| W11 | The reader's own favourites, blurred under "Waiting for you", read as a paywall teaser | 2 | Readable, under "From your Fav" | Pass (seen) |
+| W12 | "Your details" hard to find; welcome copy pointed to the wrong place | 2 | Link on the Collections page as well as the footer; copy corrected | Pass |
+| W13 | Skip was the weaker control, at the bottom of a form | 2 | Equal-size button, and Skip in the top bar | In view at 320×640 without scrolling |
+| W14 | Each hint card needed its own dismissal; the Home card came back after a removal | 2 | One dismissal quiets all cards for a week; a removal stops them for good | Pass |
+| W15 | Vague email and name messages; "One step, once" for three fields | 1 | Messages say what is needed; "Asked once" | Pass |
+| W16 | Giving details for a report unlocked Collections without saying so | 1 | The sheet says "This also unlocks Collections" | Shown |
+| W17 | Remove on a row has no undo; Rename and Delete use browser dialogs | 1 | Phase 5: an Undo toast and in-app dialogs (the prototype keeps browser dialogs) | Open, Phase 5 |
+
+The fixes were re-checked by the author's script, not by a second fresh walkthrough. The owner's own try of the prototype is the remaining check.
+
+### 9.11 As built (Phase 6, 16 Dec)
+
+The screens follow 9.4 to 9.7. What differs from the plan, and why:
+
+| Plan | Built | Why |
+| --- | --- | --- |
+| "Collection · private" as a line above a collection's title | "Collection · N kalaam · Private, on this phone" on the meta line under the title | No label above a heading (DESIGN.md) |
+| Occasion card: "Reciting at a Milad?" | "Reciting at a gathering?" | The card shows on every occasion page, Urs and Ramzan included |
+| Only Save or Skip leave the first-open page | Also true of Esc, Back, and the brand link: each counts as Skip. The footer keeps its credits and loses its three links there | The credits rule (CLAUDE.md), and a reader must never be stuck |
+| Order controls always on | An "Edit and reorder" button shows them, with Rename and Delete | A reciter reading the list at a mehfil should not remove a kalaam with a stray tap |
+| Reports tab: the Contact column goes | Name, Phone, Email and Reader id take its place before Status; an existing tab is widened in place, and its old rows keep their contact text under Name | Rows already in the Sheet stay readable |
+| Report only checks on the phone | The script also refuses a report with no reader | "Traced back in the Sheet" must hold for anything sent around the site |
+
+Sent to the Sheet (`reader.js` `readerRow`, `scripts/report-sheet.gs`): a Readers row `{ kind: 'reader', rid, name, phone, email, via, again }`, a delete request `{ kind: 'reader', rid, remove: true }`, and a report with `rid`, `name`, `phone`, `email` added. A reply can't be read from a static site, so a request that leaves the phone counts as sent; one that fails is retried on the next open or when the connection returns.
+
+**Next in this collection (9.9 item 2): decided yes by the owner at the Phase 6 gate, and built.** A kalaam opened from a collection page records the collection in its history entry. At its end, above Previous and Next, a line names the collection and the place in it ("2 of 5"); Previous and Next follow the collection's order. Each step replaces the kalaam in history, so one Back returns to the collection however many were stepped through. The tab bar keeps Collections lit. Opened any other way, the same kalaam keeps the book's Previous and Next.
+
+**Owner decisions at the Phase 6 gate (16 Dec):** gate approved; the PRODUCT.md, About and Features wording kept ("no ads, no account and no password… asked once and skippable"); the Sheet script deployed (version 3 of the same web app: Readers tab, reader columns on Reports; one labelled test reader and one test report were sent to prove it, for the owner to delete).
+
+Still open: 9.9 items 3 to 5 (ticket T22), the real-phone keyboard check (T20), and the editor's routine for the Readers tab (T23).

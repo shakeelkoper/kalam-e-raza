@@ -5,5 +5,20 @@
       "maxFindings": 5,
       "maxChars": 8000
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          ".ui-workflow/prototypes/details-collections.html"
+        ],
+        "createdAt": "2026-12-15T22:54:01.235Z",
+        "reason": "Throwaway Phase 3 flow prototype: a sketch that tests order and wording, not the look. Type scale comes from the app's tokens when the screens are built in Phase 6."
+      }
+    ]
   }
 }

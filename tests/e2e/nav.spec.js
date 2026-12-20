@@ -9,7 +9,7 @@ const mainNav = (page) => page.getByRole('navigation', { name: 'Main' }).locator
 test('tabs mark the current section on every page, and Back names where it goes', async ({ page }) => {
   await open(page)
   const nav = mainNav(page)
-  await expect(nav.getByRole('link')).toHaveCount(4)
+  await expect(nav.getByRole('link')).toHaveCount(5) // Home, Library, Search, Fav, Collections
   await expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page')
 
   await nav.getByRole('link', { name: 'Library' }).click()
