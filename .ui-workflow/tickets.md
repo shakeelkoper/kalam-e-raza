@@ -93,3 +93,19 @@ Done when: both are watched and anything worth taking is added to references.md,
 **T19. Sign in to the Details MCP.** S (owner)
 Why: it was added on 15 Dec for web navigation and transition references, but needs the owner's OAuth sign-in.
 Done when: `/mcp` → Details → Authenticate succeeds, and `/ask-ui-workflow` can search it.
+
+**T20. Try the details form and the sheets on a real iPhone and a real Android phone.** S (check, not code)
+Why: the on-screen keyboard over the first-open page, the "Who is reporting?" sheet and Add to collection was only checked in a desktop browser at phone size (Phase 6, 16 Dec).
+Done when: on both phones the field being typed in stays in view, Skip in the top bar stays reachable with the keyboard up, autofill offers the name, phone and email, and no field zooms the page.
+
+**T21. Decide "Next in this collection".** Done, 16 Dec: the owner said yes and it is built (ia.md §9.11).
+Why: a reciter working through a programme at a mehfil has to go Back to the collection for each kalaam. A kalaam opened from a collection could offer Previous and Next in that collection (ia.md §9.9, item 2).
+Done when: the owner says yes or no; if yes, a kalaam opened from a collection steps through it in the reader's order, and Back still returns to the collection.
+
+**T22. Decide sharing a collection, the word *bayaz*, and wording for children.** S (owner)
+Why: the three decisions left open in ia.md §9.9 (items 3 to 5).
+Done when: each is decided and recorded there.
+
+**T23. Editor's routine for the Readers tab.** S (owner)
+Why: a reader who removes their details adds a DELETE REQUEST row; nothing deletes for them. A changed detail adds a row marked as replacing the earlier one.
+Done when: the owner has deleted one test reader by hand, and the Sheet's sharing is Restricted.

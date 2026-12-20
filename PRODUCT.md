@@ -53,10 +53,12 @@ These three together, which neighbouring sites (Rekhta, naat-hindi.com, Dawat-e-
 - "Sher of the day" on the home page.
 - Copy a couplet.
 - Favourite couplets and kalaam, stored only in the browser.
+- Collections: a reader's own titled lists of kalaam, in their order, one for each gathering. Private, stored only in the browser.
+- Report a problem with a kalaam or a couplet to the site's editor.
 
 **Constraints**
-- **Static site.** React and Vite with no server or database, deployed to GitHub Pages by GitHub Actions. All search runs in the browser from one `data.json`.
-- **Free, with no ads and no login.** No accounts and no tracking beyond basic hosting. Favourites stay on the device.
+- **Static site.** React and Vite with no server or database, deployed to GitHub Pages by GitHub Actions. All search runs in the browser from one `data.json`. The one thing the site writes anywhere is a row in the editor's Google Sheet: a reader's report, or a reader's details.
+- **Free, with no ads, no account and no password.** Reading needs nothing. A name and a phone number or email, asked once and skippable, open Report a problem and Collections. They go to the site's editor and to no one else, and the reader can change or remove them. A shared link to a kalaam or couplet is never behind the question. No tracking beyond basic hosting. Favourites and collections stay on the device.
 - **Works on slow, low-data connections.** After one visit every kalaam opens offline (`public/sw.js`: built files cache-first; the page and `data.json` network-first with a 4-second fallback).
 - **Terms.** "Kalaam" is the unit, and a couplet is a "sher". The six subjects are Hamd, Naat, Manqabat, Munajat (Munajaat), Salam (Salaam) and Nasheed. Themes are the topics within them.
 - **Undecided.** Urdu (Nastaliq) or Hindi (Devanagari) text alongside the Roman has not been chosen as a requirement.

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PROTOTYPE · details, gated Report, locked Collections</title>
+<!--
+  THROWAWAY PROTOTYPE (UI workflow Phase 3, 16 Dec 2026). Not production code, not deployed.
+  Question: does the flow feel right? A reader is asked once for a name and a phone or email (skippable, never in
+  front of a verse); Report needs those details; Collections is a fifth tab that stays locked, with hints, until
+  they are given. Nothing here is saved: reload to start again. Spec: ../ia.md §9.
+-->
+<style>
+  :root{--green:#0e5a3a;--green-d:#0b2e21;--paper:#fbfaf6;--ink:#1b1f1c;--soft:#5d665f;--line:#e2e0d6;--tint:#edf3ee;--gold:#a87a1c;--rose:#c0284a;--r:10px}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#e9e7df}
+  button,input,select,textarea{font:inherit;color:inherit}
+  .shell{display:grid;grid-template-columns:minmax(300px,440px) 390px;gap:28px;justify-content:center;padding:24px}
+  .panel{background:#fff;border-radius:14px;padding:18px 20px;align-self:start;max-height:calc(100vh - 48px);overflow:auto}
+  .panel h1{font-size:18px;margin:0 0 4px}.panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin:18px 0 6px}
+  .panel p{margin:6px 0;color:var(--soft)}
+  .state{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:14px}.state dt{color:var(--soft)}.state dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+  .rows{font:12px/1.5 ui-monospace,Menlo,monospace;background:#f5f4ee;border-radius:8px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+  .sc{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;margin:6px 0;cursor:pointer}
+  .sc b{display:block}.sc span{color:var(--soft);font-size:13px}.sc.on{border-color:var(--green);background:var(--tint)}
+  .free{display:flex;flex-wrap:wrap;gap:6px}.free button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer;font-size:13px}
+  .phone{position:sticky;top:24px;width:390px;height:780px;background:var(--paper);border-radius:28px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.25);display:flex;flex-direction:column}
+  .top{background:var(--green);color:#fff;padding:14px 16px;font-weight:700;display:flex;align-items:center;gap:8px;flex:none}
+  .top small{font-weight:400;opacity:.8}.top button{background:none;border:0;color:#fff;cursor:pointer;padding:4px 6px 4px 0;font-weight:600}
+  .page{flex:1;overflow:auto;padding:16px 16px 24px}
+  .page h1{font:700 24px/1.2 Georgia,serif;margin:4px 0 6px}.page h2{font:700 17px/1.3 Georgia,serif;margin:20px 0 6px}
+  .meta{color:var(--soft);font-size:14px}
+  .tabbar{flex:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:#fff}
+  .tabbar button{position:relative;border:0;background:none;padding:8px 0 9px;min-height:56px;cursor:pointer;color:var(--soft);font-size:11.5px;display:grid;justify-items:center;gap:2px}
+  .tabbar svg{width:22px;height:22px}.tabbar [aria-current]{color:var(--green);font-weight:700}
+  .lockdot{position:absolute;top:5px;left:calc(50% + 6px);width:15px;height:15px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center}
+  .lockdot svg{width:9px;height:9px}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer;color:var(--green);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+  .btn.pri{background:var(--green);border-color:var(--green);color:#fff}.btn.link{border:0;background:none;padding:8px 4px}
+  .btn svg{width:16px;height:16px}.btn.wide{width:100%;justify-content:center}
+  .row{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+  .row .t{flex:1;font:600 17px/1.3 Georgia,serif}.row .c{display:block;font:400 13px/1.3 system-ui;color:var(--soft)}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .v{font:italic 19px/1.7 Georgia,serif;margin:14px 0 4px}.v span{display:block}
+  .sfoot{display:flex;align-items:center;gap:6px;color:var(--soft);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:10px}.sfoot span{margin-right:auto}
+  .card{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#fff}
+  .hint{position:relative;border:1px dashed var(--gold);border-radius:12px;padding:12px 40px 12px 14px;margin:14px 0;background:#fffaf0}
+  .hint b{display:block}.hint .x{position:absolute;top:4px;right:4px;border:0;background:none;width:36px;height:36px;cursor:pointer;color:var(--soft);font-size:18px}
+  .hint .btn{margin-top:8px}
+  .draft{font-size:13px;color:var(--soft);background:var(--tint);border-radius:8px;padding:8px 12px;margin:10px 0}
+  .fld{display:block;margin:12px 0}.fld>span{display:block;font-weight:600;font-size:14px;margin-bottom:4px}.fld small{font-weight:400;color:var(--soft)}
+  .fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px;font-size:16px;background:#fff}
+  .fld [aria-invalid=true]{border-color:var(--rose)}.err{color:var(--rose);font-weight:600;font-size:14px;margin:4px 0}
+  .or{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:13px;margin:-4px 0}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+  .scrim{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+  .sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow:auto;background:#fff;border-radius:18px 18px 0 0;padding:14px 20px 22px;box-shadow:0 -8px 30px rgba(0,0,0,.18)}
+  .sheet h2{font:700 22px/1.2 Georgia,serif;margin:4px 40px 2px 0}.sheet .close{position:absolute;top:8px;right:10px;border:0;background:none;width:44px;height:44px;font-size:22px;cursor:pointer}
+  .toast{position:absolute;left:16px;right:16px;bottom:72px;background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;text-align:center}
+  /* The locked shelf: the reader's own Fav kalaam, already arranged, behind a clasp */
+  .shelf{position:relative;border-radius:14px;border:1px solid var(--line);background:#fff;padding:14px 14px 12px;margin:14px 0;overflow:hidden}
+  .shelf .lbl{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .shelf h3{font:700 19px/1.25 Georgia,serif;margin:2px 0 8px}
+  .shelf ol{margin:0 0 4px;padding-left:22px;font:16px/1.6 Georgia,serif}
+  .clasp{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center}.clasp svg{width:18px;height:18px}
+  .chk{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--green)}
+  .newc{display:flex;gap:8px;margin-top:12px}.newc input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px;font-size:16px}
+  .as{font-size:14px;background:var(--tint);border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:8px}.as span{flex:1}
+  .acts.two .btn{flex:1;justify-content:center}.top .skip{margin-left:auto;padding:4px 0 4px 8px}.ord{display:flex;gap:4px}.ord .btn{min-width:40px;justify-content:center;padding:8px}.btn:disabled{opacity:.35;cursor:default}
+  .ul{margin:8px 0;padding-left:20px}.ul li{margin:4px 0}
+  @media (max-width:860px){.shell{grid-template-columns:1fr;padding:0;gap:0}.phone{width:100%;height:100dvh;border-radius:0;position:relative;top:0}.panel{border-radius:0;max-height:none;order:2}}
+</style>
+
+<div class="shell">
+  <aside class="panel">
+    <h1>Prototype: details, Report and Collections</h1>
+    <p><b>The question:</b> does this flow feel right? Readers are asked once for a name and a phone or email. They can skip. A shared verse is never blocked. Report needs the details. Collections is a fifth tab that stays locked, with hints, until the details are given.</p>
+    <p>Tap inside the phone. Nothing is saved; this is a sketch, not the real look.</p>
+    <h2>Try a situation</h2>
+    <div id="scenarios"></div>
+    <h2>Right now</h2>
+    <dl class="state" id="state"></dl>
+    <h2>What the editor's Google Sheet has</h2>
+    <div class="rows" id="sheetrows"></div>
+    <h2>Stays on this phone only</h2>
+    <div class="rows" id="local"></div>
+    <h2>Shortcuts</h2>
+    <div class="free" id="free"></div>
+  </aside>
+  <div class="phone" id="phone"></div>
+</div>
+
+<script>
+/* ───────── 1. The logic. Pure: no DOM. This is the part that would move into src/ ───────── */
+const Logic = (() => {
+  const init = () => ({ reader: { status: 'none' }, favs: [], collections: [], hintsOff: [], quiet: false, readers: [], reports: [], seq: 1 })
+  const digits = (v) => v.replace(/\D/g, '')
+  // Name, plus a phone number or an email (at least one). Nothing can be verified without a server: format checks only.
+  function validate({ name = '', phone = '', email = '' }) {
+    const e = {}, p = phone.trim(), m = email.trim()
+    if (name.trim().length < 2) e.name = 'Enter your name: 2 letters or more.'
+    if (p && !(/^[+\d(][\d\s().-]*$/.test(p) && digits(p).length >= 7 && digits(p).length <= 15)) e.phone = 'Check the phone number: it needs 7 to 15 digits. Spaces, brackets, dots and dashes are fine.'
+    if (m && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) e.email = 'Check the email: it needs a name, an @ and a domain, like name@example.com.'
+    if (!p && !m) e.contact = 'Add a phone number or an email: at least one.'
+    return e
+  }
+  const unlocked = (s) => s.reader.status === 'given'
+  // The details page shows once, on the first page that is not a kalaam. A shared verse is never blocked.
+  const showWelcome = (s, route) => s.reader.status === 'none' && !route.startsWith('k-')
+  // At most one hint card per page. Dismissing one removes it for good and quiets the others for a week.
+  // The tab's lock and the locked button are signifiers, not hints: they stay.
+  const HINTS = ['invite', 'fav3', 'occasion', 'home']
+  function hint(s, place) {
+    if (unlocked(s) || s.quiet) return null
+    const on = (id) => !s.hintsOff.includes(id)
+    if (place === 'kalaam' && s.reader.status === 'none' && on('invite')) return 'invite'
+    if (place === 'fav' && s.favs.length >= 3 && on('fav3')) return 'fav3'
+    if (place === 'occasion' && on('occasion')) return 'occasion'
+    if (place === 'home' && s.reader.status === 'skipped' && s.favs.length >= 3 && on('home')) return 'home'
+    return null
+  }
+  function reduce(s, a) {
+    switch (a.type) {
+      case 'SKIP': return { ...s, reader: { status: 'skipped' } }
+      case 'GIVE': {
+        if (Object.keys(validate(a)).length) return s
+        const id = s.reader.id || 'R' + String(s.seq).padStart(3, '0') // real build: a random id made on the phone
+        const r = { id, name: a.name.trim(), phone: a.phone.trim(), email: a.email.trim() }
+        return { ...s, seq: s.seq + (s.reader.id ? 0 : 1), reader: { status: 'given', ...r }, readers: [...s.readers, { ...r, source: s.reader.id ? 'changed (replaces the row above)' : a.source }] }
+      }
+      // Removing: the editor is asked to delete the row; collections stay on the phone, readable, and locked for
+      // changes. Someone who removed their details has said no, so the hint cards stop for good.
+      case 'FORGET': return { ...s, reader: { status: 'skipped' }, hintsOff: [...HINTS], readers: [...s.readers, { id: s.reader.id, name: s.reader.name, removal: true }] }
+      case 'MOVE': return { ...s, collections: s.collections.map(c => { if (c.id !== a.c || !unlocked(s)) return c
+        const k = [...c.k], i = k.indexOf(a.k), j = i + a.d; if (i < 0 || j < 0 || j >= k.length) return c;[k[i], k[j]] = [k[j], k[i]]; return { ...c, k } }) }
+      case 'WEEK': return { ...s, quiet: false }
+      case 'FAV': return { ...s, favs: s.favs.includes(a.k) ? s.favs.filter(x => x !== a.k) : [...s.favs, a.k] }
+      case 'NEW': {
+        if (!unlocked(s) || !a.title.trim()) return s
+        return { ...s, seq: s.seq + 1, collections: [...s.collections, { id: 'c' + s.seq, title: a.title.trim().slice(0, 60), k: a.ks || [] }] }
+      }
+      case 'TOGGLE': return !unlocked(s) ? s : { ...s, collections: s.collections.map(c => c.id !== a.c ? c : { ...c, k: c.k.includes(a.k) ? c.k.filter(x => x !== a.k) : [...c.k, a.k] }) }
+      case 'RENAME': return { ...s, collections: s.collections.map(c => c.id !== a.c || !a.title.trim() ? c : { ...c, title: a.title.trim().slice(0, 60) }) }
+      case 'DELETE': return { ...s, collections: s.collections.filter(c => c.id !== a.c) }
+      case 'REPORT': {
+        if (!unlocked(s) || a.text.trim().length < 5) return s
+        return { ...s, reports: [...s.reports, { reader: s.reader.id, name: s.reader.name, contact: s.reader.phone || s.reader.email, k: a.k, couplet: a.n || 'whole kalaam', issue: a.issue, text: a.text.trim() }] }
+      }
+      // Dismissing the invitation on a shared kalaam is a no: it counts as Skip, so the details page won't follow
+      case 'HINT_OFF': return { ...s, hintsOff: [...s.hintsOff, a.id], quiet: true, reader: a.id === 'invite' && s.reader.status === 'none' ? { status: 'skipped' } : s.reader }
+    }
+    return s
+  }
+  return { init, validate, unlocked, showWelcome, hint, reduce }
+})()
+
+/* ───────── 2. The page around it. Throwaway ───────── */
+// Real titles and first couplets, copied from public/data.json
+const K = [
+  { id: '1-1', title: 'Waah Kya Jood o Karam', short: 'Ala Hazrat', n: 25, l: ['Waah! Kya Jood o Karam Hai Shah e Bat’ha Tera', '‘Nahiñ’ Sunta Hee Nahiñ Maangne Waala Tera'] },
+  { id: '1-2', title: 'Waah! Kya Martaba Ay Ghaus Hai Baala Tera', short: 'Ala Hazrat', n: 24, l: ['Waah! Kya Martaba Ay Ghaus Hai Baala Tera', 'Oonche Oonchoñ Ke Saroñ Se Qadam Aa’la Tera'] },
+  { id: '1-5', title: 'Ham Khaak Hai', short: 'Ala Hazrat', n: 8, l: ['Ham Khaak Haiñ Awr Khaak Hee Maawa Hai Hamaara', 'Khaaki To Wo Aadam Jade Aa’la Hai Hamaara'] },
+  { id: 'hr-1', title: 'Waah Kya Martaba Huaa Tera', short: 'Hasan Raza', n: 22, l: ['Waah Kya Martaba Huaa Tera', 'Tu Khuda Ka Khuda Huaa Tera'] },
+  { id: 'ia-1', title: 'Tere Dar Se Hai Mangtoñ Ka Guzaara, Ya Shah e Baghdaad', short: 'Ilyas Qadri', n: 7, l: ['Tere Dar Se Hai Mangtoñ Ka Guzaara, Ya Shah e Baghdaad!', 'Ye Sun Kar Maiñ Ne Bhi Daaman Pasaara, Ya Shah e Baghdaad!'] },
+  { id: 'or-1', title: 'Ai Shah e Abraar! Ahlan Wa Sahlan Marhaba', short: 'Owais Qadri', n: 9, l: ['Ai Shah e Abraar! Ahlan Wa Sahlan Marhaba!', 'Ai Mere Sardaar! Ahlan Wa Sahlan Marhaba!'] },
+]
+const byId = Object.fromEntries(K.map(k => [k.id, k]))
+const ISSUES = ['Spelling or a wrong word', 'Missing or extra lines', 'Word meaning', 'Theme or subject', 'Something else']
+const esc = (v) => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+const IC = {
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20.5s-7.5-4.6-9.3-9.1C1.4 8 3.3 4.5 6.9 4.5c2 0 3.7 1 5.1 2.9 1.4-1.9 3.1-2.9 5.1-2.9 3.6 0 5.5 3.5 4.2 6.9-1.8 4.5-9.3 9.1-9.3 9.1Z"/></svg>',
+  stack: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 4 3 8.5l9 4.5 9-4.5L12 4Z"/><path d="m3 13 9 4.5 9-4.5"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h12l-2.5 4L17 12H5"/></svg>',
+}
+
+let S = Logic.init()
+let ui = { route: '', next: '', sheet: null, toast: '', err: {}, form: {}, scenario: 0 }
+const dispatch = (a) => { S = Logic.reduce(S, a) }
+const tabOf = (r) => r.startsWith('collection') ? 'collections' : r === 'fav' ? 'fav' : r === 'search' ? 'search' : r === 'library' || r === 'occasion' || r.startsWith('k-') ? 'library' : 'home'
+function go(route) {
+  ui.sheet = null; ui.err = {}; ui.form = {}
+  if (Logic.showWelcome(S, route) && route !== 'details') { ui.next = route; ui.route = 'details' }
+  else { if (route === 'details' && ui.route !== 'details') ui.next = ui.route; ui.route = route } // Save, Skip and Back return there
+  render()
+}
+function toast(t) { ui.toast = t; render(); setTimeout(() => { if (ui.toast === t) { ui.toast = ''; render() } }, 2600) }
+
+/* One details form, three settings: the first-open page, the sheet before Report, the sheet that unlocks Collections */
+function detailsFields() {
+  const f = { name: S.reader.name || '', phone: S.reader.phone || '', email: S.reader.email || '', ...ui.form }, e = ui.err
+  const fld = (id, label, type, extra) => `<label class="fld"><span>${label}</span><input id="f-${id}" type="${type}" value="${esc(f[id])}" ${extra} ${e[id] ? 'aria-invalid="true"' : ''}></label>${e[id] ? `<p class="err">${e[id]}</p>` : ''}`
+  return fld('name', 'Your name', 'text', 'autocomplete="name"')
+    + fld('phone', 'Phone number <small>(WhatsApp, if you have it)</small>', 'tel', 'autocomplete="tel" inputmode="tel"')
+    + '<div class="or">or</div>'
+    + fld('email', 'Email', 'email', 'autocomplete="email"')
+    + (e.contact ? `<p class="err">${e.contact}</p>` : '')
+    + '<p class="draft">Sent to the site’s editor when you save, and to no one else. No password. The editor contacts you only about something you reported. Your collections never leave this phone.</p>'
+}
+
+const WHY = '<p class="meta"><b>Why ask?</b> The editor would like to know who reads the site, and to be able to reach you about a report. Collections is the thank-you.</p>'
+const view = {
+  '': () => {
+    const h = Logic.hint(S, 'home')
+    return `<h1>The na’at of Ala Hazrat, in Roman Urdu</h1><p class="meta">Home (sketch). Sher of the day:</p>
+      <p class="v">${K[0].l.map(l => `<span>${l}</span>`).join('')}</p>
+      ${h ? `<div class="hint"><button class="x" data-a="hint-off" data-id="home" aria-label="Dismiss">×</button><b>${S.favs.length} kalaam in your Fav</b>Put them in order for your next mehfil. Collections is one step away.<br><button class="btn" data-a="nav" data-r="collections">${IC.lock}See Collections</button></div>` : ''}
+      <h2>For an occasion</h2><div class="acts"><button class="btn" data-a="nav" data-r="occasion">Eid-e-Miladunnabi</button><button class="btn" data-a="nav" data-r="library">Library</button></div>
+      <p class="meta" style="margin-top:28px"><button class="btn link" data-a="nav" data-r="details">Your details</button> · About · Features</p>`
+  },
+  library: () => `<h1>Library</h1><p class="meta">Six real kalaam stand in for the 307.</p>` + K.map(rowK).join(''),
+  occasion: () => {
+    const h = Logic.hint(S, 'occasion')
+    return `<h1>Eid-e-Miladunnabi</h1><p class="meta">Occasion · sketch list</p>` + K.slice(3).map(rowK).join('')
+      + (h ? `<div class="hint"><button class="x" data-a="hint-off" data-id="occasion" aria-label="Dismiss">×</button><b>Reciting at a Milad?</b>Keep the kalaam you choose together, in your order, as a collection.<br><button class="btn" data-a="nav" data-r="collections">${IC.lock}See Collections</button></div>` : '')
+  },
+  search: () => `<h1>Search</h1><p class="meta">Not part of this sketch.</p>`,
+  fav: () => {
+    const h = Logic.hint(S, 'fav')
+    return `<h1>Fav</h1><p class="meta">Kept on this device only.</p>`
+      + (h ? `<div class="hint"><button class="x" data-a="hint-off" data-id="fav3" aria-label="Dismiss">×</button><b>${S.favs.length} kalaam kept.</b>That is a programme. Give it a title and an order in Collections.<br><button class="btn" data-a="nav" data-r="collections">${IC.lock}See Collections</button></div>` : '')
+      + (S.favs.length ? S.favs.map(id => rowK(byId[id])).join('') : '<p class="meta">Nothing in Fav yet. Open a kalaam and tap Fav.</p>')
+  },
+  details: () => {
+    const given = Logic.unlocked(S), first = S.reader.status === 'none'
+    return `<h1>${given ? 'Your details' : first ? 'Welcome. Who is reading?' : 'Add your details'}</h1>
+      ${given ? '<p class="meta">Report and Collections are unlocked.</p>' : `<p>Reading is free and needs nothing. Your name and a phone number or email open two more things:</p>
+      <ul class="ul"><li><b>Collections:</b> your own titled lists of kalaam, one for each gathering, as many as you like.</li><li><b>Report a problem:</b> tell the editor about a wrong word or a missing line.</li></ul>${WHY}`}
+      ${detailsFields()}
+      <div class="acts two"><button class="btn pri" data-a="save-details" data-ctx="page">${given ? 'Save changes' : 'Save and continue'}</button>
+      ${given ? '<button class="btn" data-a="ask-forget">Remove my details</button>' : `<button class="btn" data-a="skip">${first ? 'Skip for now' : 'Not now'}</button>`}</div>
+      ${given ? '' : first ? '<p class="meta">If you skip, nothing is lost: add them later from the Collections tab, or from Your details at the foot of any page.</p>' : ''}`
+  },
+  collections: () => {
+    if (!Logic.unlocked(S)) {
+      const mine = S.favs.map(id => byId[id])
+      const tail = `<button class="btn pri wide" data-a="unlock">${IC.lock}Unlock Collections</button>
+        <p class="meta">It takes your name and a phone number or email. The collections themselves stay private, on this phone.</p>${WHY}`
+      // Had collections, then removed their details: what is on their own phone stays readable
+      if (S.collections.length) return `<h1>Collections</h1><p>Your collections are kept on this phone and you can still open them. Unlock to add to them, change them or make new ones.</p>
+        ${S.collections.map(collRow).join('')}<p></p>${tail}`
+      return `<h1>Collections</h1>
+        <p>A collection is your own programme for a gathering: the kalaam you will recite, in your order, under a title you choose. Make as many as you like.</p>
+        <div class="shelf"><div class="clasp">${IC.lock}</div>
+          ${mine.length ? `<div class="lbl">From your Fav</div><h3>Your first collection</h3><ol>${mine.map(k => `<li>${k.title}</li>`).join('')}</ol><p class="meta" style="margin:8px 0 0">These ${mine.length} are ready. Unlock to give them a title and put them in order.</p>`
+            : `<div class="lbl">For example</div><h3>Milad at the masjid</h3><ol>${K.slice(3).map(k => `<li>${k.title}</li>`).join('')}</ol><p class="meta" style="margin:8px 0 0">An example. Keep kalaam in Fav and they will be listed here, ready to become your first collection.</p>`}
+        </div>${tail}`
+    }
+    const draft = !S.collections.length && S.favs.length // the shelf they were shown while locked, now theirs to title
+    return `<h1>Collections</h1><p class="meta">Private: kept on this phone only.</p>
+      ${S.collections.map(collRow).join('')}
+      ${draft ? `<div class="shelf"><div class="lbl">From your Fav</div><h3>Your first collection</h3><ol>${S.favs.map(id => `<li>${byId[id].title}</li>`).join('')}</ol>
+          <div class="newc"><input id="f-title" aria-label="Collection title" placeholder="Give it a title, e.g. Friday mehfil" maxlength="60"></div>${ui.err.title ? `<p class="err">${ui.err.title}</p>` : ''}
+          <p><button class="btn pri wide" data-a="new-fav">Create with these ${S.favs.length} kalaam</button></p>
+          <p style="text-align:center;margin:0"><button class="btn link" data-a="new">or start an empty one with this title</button></p></div>`
+        : `${!S.collections.length ? '<div class="card"><b>No collections yet.</b><p class="meta">Give your first one a title: the gathering, the date, or anything you like.</p></div>' : '<h2>New collection</h2>'}
+          <div class="newc"><input id="f-title" aria-label="Collection title" placeholder="Title, e.g. Milad at the masjid" maxlength="60"><button class="btn pri" data-a="new">Create</button></div>${ui.err.title ? `<p class="err">${ui.err.title}</p>` : ''}`}
+      <p class="meta">To add a kalaam, open it and tap Add to collection, or add from Fav inside a collection.</p>
+      <p class="meta"><button class="btn link" data-a="nav" data-r="details">Your details</button></p>`
+  },
+}
+const collRow = (c) => `<div class="row" data-a="nav" data-r="collection-${c.id}"><span class="t">${esc(c.title)}<span class="c">${c.k.length} kalaam${c.k.length ? ' · ' + c.k.slice(0, 2).map(id => byId[id].title).join(', ') : ''}</span></span></div>`
+const rowK = (k) => `<div class="row" data-a="nav" data-r="k-${k.id}"><span class="t">${k.title}<span class="c">${k.short} · ${k.n} couplets</span></span></div>`
+function viewKalaam(id) {
+  const k = byId[id], fav = S.favs.includes(id), h = Logic.hint(S, 'kalaam'), inN = S.collections.filter(c => c.k.includes(id)).length
+  return `<p class="meta">${k.short}</p><h1>${k.title}</h1>
+    <div class="acts"><button class="btn pri">Recite</button><button class="btn" data-a="fav" data-k="${id}">${fav ? '♥ In Fav' : '♡ Fav'}</button><button class="btn" data-a="open-add" data-k="${id}">${Logic.unlocked(S) ? '' : IC.lock}${inN && Logic.unlocked(S) ? '✓ In ' + inN + (inN === 1 ? ' collection' : ' collections') : 'Add to collection'}</button></div>
+    <p class="v">${k.l.map(l => `<span>${l}</span>`).join('')}</p>
+    <div class="sfoot"><span>1</span><button class="btn">Copy</button><button class="btn">Share</button><button class="btn" data-a="open-report" data-k="${id}" data-n="1" aria-label="Report a problem with couplet 1">${IC.flag}</button></div>
+    <p class="meta">… ${k.n - 1} more couplets</p>
+    <p class="meta">Something wrong in this kalaam? <button class="btn link" data-a="open-report" data-k="${id}">${IC.flag}Report a problem</button></p>
+    ${h ? `<div class="hint"><button class="x" data-a="hint-off" data-id="invite" aria-label="Dismiss">×</button><b>New here?</b>Keep kalaam for a gathering in your own collections, and tell the editor when a word looks wrong.<br><button class="btn" data-a="nav" data-r="details">Add your details</button></div>` : ''}`
+}
+function viewCollection(cid) {
+  const c = S.collections.find(x => x.id === cid)
+  if (!c) return `<h1>This collection isn’t on this phone</h1><p class="meta">Collections are private and stay on the phone that made them.</p><button class="btn" data-a="nav" data-r="collections">Collections</button>`
+  const open = Logic.unlocked(S), rest = S.favs.filter(id => !c.k.includes(id))
+  return `<p class="meta">Collection · private, on this phone</p><h1>${esc(c.title)}</h1>
+    ${open ? `<div class="acts"><button class="btn" data-a="rename" data-c="${cid}">Rename</button><button class="btn" data-a="delete" data-c="${cid}">Delete</button></div>`
+      : `<p class="draft">You can read this collection. To change it, <button class="btn link" data-a="unlock">unlock Collections</button></p>`}
+    ${c.k.length ? c.k.map((id, i) => `<div class="row"><span class="t" data-a="nav" data-r="k-${id}">${i + 1}. ${byId[id].title}<span class="c">${byId[id].short}</span></span>${open ? `<span class="ord"><button class="btn" data-a="move" data-d="-1" data-c="${cid}" data-k="${id}" aria-label="Move ${byId[id].title} up" ${i === 0 ? 'disabled' : ''}>↑</button><button class="btn" data-a="move" data-d="1" data-c="${cid}" data-k="${id}" aria-label="Move ${byId[id].title} down" ${i === c.k.length - 1 ? 'disabled' : ''}>↓</button><button class="btn" data-a="toggle" data-c="${cid}" data-k="${id}" aria-label="Remove ${byId[id].title}">×</button></span>` : ''}</div>`).join('')
+      : '<div class="card"><b>Empty so far.</b><p class="meta">Add from your Fav below, or open any kalaam and tap Add to collection.</p></div>'}
+    ${open ? `<h2>Add kalaam</h2>${rest.map(id => `<div class="row"><span class="t">${byId[id].title}<span class="c">In your Fav · ${byId[id].short}</span></span><button class="btn" data-a="toggle" data-c="${cid}" data-k="${id}" aria-label="Add ${byId[id].title}">+ Add</button></div>`).join('')}
+      <p><button class="btn" data-a="nav" data-r="library">Find more in the Library</button></p>` : ''}`
+}
+const sheet = {
+  details: (sh) => `<h2>${sh.then.kind === 'report' ? 'Who is reporting?' : 'Unlock Collections'}</h2>
+    <p class="meta">${sh.then.kind === 'report' ? 'The editor may need to ask you about it. Asked once; your report comes next. This also unlocks Collections.' : sh.then.kind === 'add' ? 'Asked once. Then choose where this kalaam goes.' : 'Asked once. Then make as many collections as you like.'}</p>${sh.then.kind === 'report' ? '' : WHY}
+    ${detailsFields()}<button class="btn pri wide" data-a="save-details" data-ctx="sheet">${sh.then.kind === 'report' ? 'Continue to the report' : 'Unlock'}</button>`,
+  report: (sh) => `<h2>Report a problem</h2><p class="meta">${byId[sh.k].title}${sh.n ? ' · couplet ' + sh.n : ' · the whole kalaam'}</p>
+    <div class="as"><span>Reporting as <b>${esc(S.reader.name)}</b> · ${esc(S.reader.phone || S.reader.email)}</span><button class="btn link" data-a="change-reporter">Change</button></div>
+    <label class="fld"><span>What’s wrong</span><select id="f-issue">${ISSUES.map(x => `<option>${x}</option>`).join('')}</select></label>
+    <label class="fld"><span>Describe it</span><textarea id="f-text" rows="3" ${ui.err.text ? 'aria-invalid="true"' : ''}>${esc(ui.form.text || '')}</textarea></label>${ui.err.text ? `<p class="err">${ui.err.text}</p>` : ''}
+    <button class="btn pri wide" data-a="send-report">Send report</button>`,
+  add: (sh) => `<h2>Add to collection</h2><p class="meta">${byId[sh.k].title}</p>
+    ${S.collections.map(c => `<label class="chk"><input type="checkbox" data-a="toggle" data-c="${c.id}" data-k="${sh.k}" ${c.k.includes(sh.k) ? 'checked' : ''}><span>${esc(c.title)} <small class="meta">· ${c.k.length} kalaam</small></span></label>`).join('') || '<p class="meta">You have no collections yet. Name the first one:</p>'}
+    <div class="newc"><input id="f-title" aria-label="New collection title" placeholder="New collection title" maxlength="60"><button class="btn" data-a="new-add" data-k="${sh.k}">Create and add</button></div>
+    <p><button class="btn pri wide" data-a="close">Done</button></p>`,
+  forget: () => `<h2>Remove your details?</h2>
+    <ul class="ul"><li>Report and Collections lock again.</li>
+    <li>${S.collections.length ? `Your ${S.collections.length === 1 ? 'collection' : S.collections.length + ' collections'} (${S.collections.map(c => esc(c.title)).join(', ')}) stay${S.collections.length === 1 ? 's' : ''} on this phone. You can still open ${S.collections.length === 1 ? 'it' : 'them'}, but not change ${S.collections.length === 1 ? 'it' : 'them'}.` : 'Nothing else on this phone changes.'}</li>
+    <li>The editor is asked to delete your name, phone and email from their records.</li></ul>
+    <div class="acts two"><button class="btn pri" data-a="close">Keep my details</button><button class="btn" data-a="forget">Remove</button></div>`,
+}
+
+function render() {
+  const r = ui.route, locked = !Logic.unlocked(S), tab = tabOf(r)
+  const body = r.startsWith('k-') ? viewKalaam(r.slice(2)) : r.startsWith('collection-') ? viewCollection(r.slice(11)) : (view[r] || view[''])()
+  const inner = r.startsWith('k-') || r.startsWith('collection-') || r === 'occasion' || r === 'details'
+  const tabs = [['', 'Home', IC.home], ['library', 'Library', IC.book], ['search', 'Search', IC.search], ['fav', 'Fav', IC.heart], ['collections', 'Collections', IC.stack]]
+  const welcome = r === 'details' && S.reader.status === 'none' // the first-open page has no tab bar: Save or Skip
+  document.getElementById('phone').innerHTML = `
+    <div class="top">${inner && !welcome ? '<button data-a="back">‹ Back</button>' : ''}<span>Kalam-e-Raza <small>${inner ? '' : '· Roman Urdu'}</small></span>${welcome ? '<button class="skip" data-a="skip">Skip</button>' : ''}</div>
+    <div class="page">${body}</div>
+    ${welcome ? '' : `<nav class="tabbar">${tabs.map(([id, name, ic]) => `<button data-a="nav" data-r="${id}" ${(tab === (id || 'home')) ? 'aria-current="page"' : ''}>${ic}${id === 'collections' && locked ? `<span class="lockdot" title="Locked">${IC.lock}</span>` : ''}<span>${name}</span></button>`).join('')}</nav>`}
+    ${ui.sheet ? `<div class="scrim" data-a="close"></div><div class="sheet" role="dialog" aria-modal="true"><button class="close" data-a="close" aria-label="Close">×</button>${sheet[ui.sheet.kind](ui.sheet)}</div>` : ''}
+    ${ui.toast ? `<div class="toast" role="status">${esc(ui.toast)}</div>` : ''}`
+  renderPanel()
+}
+function renderPanel() {
+  const st = S.reader.status
+  document.getElementById('state').innerHTML = [
+    ['Reader', st === 'none' ? 'Never asked yet' : st === 'skipped' ? 'Skipped the details' : `${esc(S.reader.name)} (${esc(S.reader.phone || S.reader.email)})`],
+    ['Report', st === 'given' ? 'Open' : 'Asks for details first'],
+    ['Collections', st === 'given' ? 'Unlocked' : 'Locked'],
+    ['Fav', S.favs.length + ' kalaam'],
+    ['Hint cards', S.reader.status === 'given' ? 'Off (unlocked)' : S.quiet ? 'Quiet for a week' : 'Can show'],
+    ['Hints dismissed', S.hintsOff.join(', ') || 'none'],
+  ].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')
+  document.getElementById('sheetrows').textContent =
+    'Readers tab\n' + (S.readers.map(r => r.removal ? `  ${r.id} | ${r.name} | ASKED TO BE DELETED` : `  ${r.id} | ${r.name} | ${r.phone || '-'} | ${r.email || '-'} | from: ${r.source}`).join('\n') || '  (empty)')
+    + '\n\nReports tab\n' + (S.reports.map(r => `  ${r.reader} ${r.name} (${r.contact}) | ${r.k} | ${r.couplet} | ${r.issue} | ${r.text}`).join('\n') || '  (empty)')
+  document.getElementById('local').textContent = S.collections.map(c => `${c.title}: ${c.k.map(id => byId[id].title).join('; ') || '(empty)'}`).join('\n') || '(no collections)'
+  document.getElementById('scenarios').innerHTML = SCENARIOS.map((s, i) => `<button class="sc${ui.scenario === i + 1 ? ' on' : ''}" data-sc="${i}"><b>${i + 1}. ${s.name}</b><span>${s.todo}</span></button>`).join('')
+}
+
+const SCENARIOS = [
+  { name: 'First visit, opens Home', todo: 'The details page shows first. Try Skip, or fill it in.', set: () => { go('') } },
+  { name: 'First visit from a WhatsApp link', todo: 'The verse shows, nothing in front. Then tap the Home tab.', set: () => { go('k-1-1') } },
+  { name: 'Skipped, and has 3 kalaam in Fav', todo: 'Look at Home, Fav and the Collections tab. Unlock from there.', set: () => { dispatch({ type: 'SKIP' }); ['1-1', '1-2', 'or-1'].forEach(k => dispatch({ type: 'FAV', k })); go('') } },
+  { name: 'Skipped, wants to report a mistake', todo: 'On the kalaam, tap the flag. Details first, then the report.', set: () => { dispatch({ type: 'SKIP' }); go('k-1-5') } },
+  { name: 'Unlocked reader builds a programme', todo: 'Tap Add to collection, create one, add more kalaam from the Library.', set: () => { dispatch({ type: 'GIVE', name: 'Bilal', phone: '+91 98765 43210', email: '', source: 'welcome' }); go('k-or-1') } },
+  { name: 'Removes their details', todo: 'Home → Your details → Remove my details. See what it warns, and what the Collections tab shows after.', set: () => { dispatch({ type: 'GIVE', name: 'Bilal', phone: '+91 98765 43210', email: '', source: 'welcome' }); dispatch({ type: 'NEW', title: 'Milad at the masjid', ks: ['or-1', '1-1'] }); go('') } },
+]
+document.getElementById('free').innerHTML = '<button data-free="reset">Start over</button><button data-free="fav3">Put 3 kalaam in Fav</button><button data-free="given">Give details instantly</button><button data-free="week">A week later</button>'
+
+const needTitle = () => { ui.err = { title: 'Give it a title first.' }; render(); document.getElementById('f-title').focus() }
+const val = (id) => (document.getElementById('f-' + id) || {}).value || ''
+const act = {
+  nav: (d) => go(d.r),
+  back: () => go(ui.route === 'details' ? ui.next : ui.route.startsWith('collection-') ? 'collections' : ui.route.startsWith('k-') ? 'library' : ''),
+  close: () => { ui.sheet = null; ui.err = {}; ui.form = {}; render() },
+  skip: () => { if (S.reader.status === 'none') dispatch({ type: 'SKIP' }); go(ui.next) },
+  'save-details': (d) => {
+    const f = { name: val('name'), phone: val('phone'), email: val('email') }, e = Logic.validate(f)
+    if (Object.keys(e).length) { ui.err = e; ui.form = f; render(); document.getElementById('f-' + (e.name ? 'name' : e.phone ? 'phone' : e.email ? 'email' : 'phone')).focus(); return }
+    const was = S.reader.status, then = d.ctx === 'sheet' ? ui.sheet.then : null
+    dispatch({ type: 'GIVE', ...f, source: then ? then.kind : was === 'none' ? 'welcome' : 'details page' })
+    ui.err = {}; ui.form = {}
+    if (!then) { go(ui.next); toast(was === 'given' ? 'Details saved' : 'Collections and Report are unlocked') }
+    else if (then.kind === 'report') { ui.sheet = { kind: 'report', k: then.k, n: then.n }; ui.form = { text: then.text || '' }; render() } // what they had written is kept
+    else if (then.kind === 'add') { ui.sheet = { kind: 'add', k: then.k }; render() }
+    else { go('collections'); toast('Collections unlocked') }
+  },
+  'ask-forget': () => { ui.sheet = { kind: 'forget' }; render() },
+  forget: () => { dispatch({ type: 'FORGET' }); go(''); toast('Details removed. The editor has been asked to delete them.') },
+  'change-reporter': () => { const sh = ui.sheet; ui.sheet = { kind: 'details', then: { kind: 'report', k: sh.k, n: sh.n, text: val('text') } }; ui.err = {}; ui.form = {}; render() },
+  move: (d) => { dispatch({ type: 'MOVE', c: d.c, k: d.k, d: +d.d }); render() },
+  unlock: () => { ui.sheet = { kind: 'details', then: { kind: 'collections' } }; render() },
+  'open-report': (d) => { ui.sheet = Logic.unlocked(S) ? { kind: 'report', k: d.k, n: d.n } : { kind: 'details', then: { kind: 'report', k: d.k, n: d.n } }; render() },
+  'open-add': (d) => { ui.sheet = Logic.unlocked(S) ? { kind: 'add', k: d.k } : { kind: 'details', then: { kind: 'add', k: d.k } }; render() },
+  'send-report': () => {
+    const text = val('text'), sh = ui.sheet
+    if (text.trim().length < 5) { ui.err = { text: 'Write a few words about what’s wrong.' }; ui.form = { text }; render(); document.getElementById('f-text').focus(); return }
+    dispatch({ type: 'REPORT', k: sh.k, n: sh.n, issue: val('issue'), text }); ui.sheet = null; ui.err = {}; ui.form = {}; toast('Thank you. Your report was sent to the editor.')
+  },
+  fav: (d) => { dispatch({ type: 'FAV', k: d.k }); render() },
+  new: () => { const t = val('title'); if (!t.trim()) return needTitle(); ui.err = {}; dispatch({ type: 'NEW', title: t }); toast('Created “' + t.trim() + '”') },
+  'new-fav': () => { const t = val('title').trim(); if (!t) return needTitle(); ui.err = {}; dispatch({ type: 'NEW', title: t, ks: [...S.favs] }); toast('Created “' + t + '” with ' + S.favs.length + ' kalaam') },
+  'new-add': (d) => { const t = val('title'); if (!t.trim()) { document.getElementById('f-title').focus(); return } dispatch({ type: 'NEW', title: t, ks: [d.k] }); toast('Added to “' + t.trim() + '”') },
+  toggle: (d) => { const c = S.collections.find(x => x.id === d.c), had = c.k.includes(d.k); dispatch({ type: 'TOGGLE', c: d.c, k: d.k }); toast((had ? 'Removed from “' : 'Added to “') + c.title + '”') }, // real build: the toast carries Undo
+  rename: (d) => { const t = prompt('New title', S.collections.find(x => x.id === d.c).title); if (t) { dispatch({ type: 'RENAME', c: d.c, title: t }); render() } },
+  delete: (d) => { if (confirm('Delete this collection? The kalaam themselves stay in the Library.')) { dispatch({ type: 'DELETE', c: d.c }); go('collections') } },
+  'hint-off': (d) => { dispatch({ type: 'HINT_OFF', id: d.id }); render() },
+}
+document.addEventListener('click', (ev) => {
+  const sc = ev.target.closest('[data-sc]'), fr = ev.target.closest('[data-free]'), el = ev.target.closest('[data-a]')
+  if (sc) { S = Logic.init(); ui = { route: '', next: '', sheet: null, toast: '', err: {}, form: {}, scenario: +sc.dataset.sc + 1 }; SCENARIOS[+sc.dataset.sc].set(); return }
+  if (fr) {
+    if (fr.dataset.free === 'reset') { S = Logic.init(); ui.scenario = 0; go('') }
+    if (fr.dataset.free === 'fav3') { ['1-1', '1-2', 'or-1'].forEach(k => { if (!S.favs.includes(k)) dispatch({ type: 'FAV', k }) }); render() }
+    if (fr.dataset.free === 'week') { dispatch({ type: 'WEEK' }); render() }
+    if (fr.dataset.free === 'given') { dispatch({ type: 'GIVE', name: 'Bilal', phone: '+91 98765 43210', email: '', source: 'shortcut' }); go(ui.route === 'details' ? '' : ui.route) }
+    return
+  }
+  if (el && act[el.dataset.a]) { if (el.tagName !== 'INPUT') ev.preventDefault(); act[el.dataset.a](el.dataset) }
+})
+go('')
+</script>
+</html>

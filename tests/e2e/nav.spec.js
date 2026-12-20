@@ -9,7 +9,7 @@ const mainNav = (page) => page.getByRole('navigation', { name: 'Main' }).locator
 test('tabs mark the current section on every page, and Back names where it goes', async ({ page }) => {
   await open(page)
   const nav = mainNav(page)
-  await expect(nav.getByRole('link')).toHaveCount(4)
+  await expect(nav.getByRole('link')).toHaveCount(5) // Home, Library, Search, Fav, Collections
   await expect(nav.getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'page')
 
   await nav.getByRole('link', { name: 'Library' }).click()
@@ -137,6 +137,8 @@ test('tapping Search focuses the search box, from the tab, the Home box and on S
   // Coming back to Search without a tap: on a phone the keyboard must not cover the results
   await box.fill('madina')
   await page.locator('main a.row').first().click()
+  await expect(page).toHaveURL(/#k-/)
+  await expect(box).toHaveCount(0) // the kalaam has replaced Search, or Back would land on the same, still-focused box
   await page.goBack()
   await expect(box).toHaveValue('madina')
   if (isMobile) await expect(box).not.toBeFocused()

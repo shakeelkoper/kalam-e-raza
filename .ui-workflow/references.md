@@ -76,3 +76,52 @@ Found via 60fps, Shared Element filter. An offer card expands into a full bottom
 - **Design Spells.** "Smooth transitions when browsing looks on Doji" (https://designspells.com/spells/smooth-transitions-when-browsing-looks-on-doji) and "Profile menu open animation in Transit" (https://designspells.com/spells/profile-menu-open-animation-in-transit) fit list-to-detail and menu opening, but the pages only have a title and video. Watch them before taking anything.
 - **Spotted in Prod.** The clips are untitled videos tagged by system area, with no text search an agent can use, so nothing usable came from it for this brief.
 - **Details.** The MCP was added on 15 Dec (`claude mcp add details …`). Once the owner signs in (`/mcp` → Details → Authenticate), search it for web drawer and page-transition references in the next session.
+
+---
+
+# References for asking details late and locking a feature (16 Dec 2026, Phase 3 reopened)
+
+Brief: an optional details step (name, phone or email) shown late; a feature that is visibly locked until then, with hints that don't nag; and a save-to-collection pattern. Read by fetch on 16 Dec. Mobbin and Details are not connected, so these are articles and help pages, not screen libraries.
+
+## 1. NN/g, "Login Walls Stop Users in Their Tracks" (https://www.nngroup.com/articles/login-walls/)
+
+**Take:**
+- **Value first, ask at the moment of commitment.** Login walls "don't belong in the initial experience"; in their example, "only later, when the user has decided to hire contractors or post a job, is login required". Our gates sit at Report and at Collections, and a shared verse is never gated.
+- **Keep a guest path.** Reading, search, Fav and Recite work for everyone, as guest checkout does.
+
+**Avoid:**
+- Tours and previews in place of the real thing: "better than nothing, but far from ideal". Our locked page shows the reader's own Fav kalaam, not a tour.
+
+## 2. Duolingo's delayed sign-up, as described by Appcues (https://goodux.appcues.com/blog/duolingo-user-onboarding)
+
+**Take:**
+- **Sign-up stays optional and comes late**: onboarding "ends with optional account creation", postponed "for as long as possible".
+- **Prompts tied to use**: "As users complete lessons, they are given periodic prompts to create an account. Signup is optional, but becomes increasingly compelling over time". Our hint cards appear when the reader has kept 3 kalaam, or is on an occasion page.
+- **Some features stay off-limits** to unregistered users (leaderboards there, Collections here).
+
+**Avoid:**
+- Prompts that return after being declined. Ours are dismissed for good; the article doesn't say how Duolingo's skip is worded, so nothing is taken from it on that.
+
+## 3. YouTube, "Create and manage playlists" (https://support.google.com/youtube/answer/57792)
+
+**Take:**
+- **Add from the item itself**: on the watch page, Save, then "Select a playlist such as Watch Later, or a playlist you've already created".
+- **Create new inside the same sheet**: "Create new playlist", then "Enter a name for the playlist", then Create. Our Add to collection sheet has the list and a title field with Create and add.
+- **A confirmation at the bottom of the screen** names the playlist. Ours is a toast: "Added to “…”".
+
+**Avoid:**
+- A privacy choice. Every collection here is private, on the phone, so there is nothing to choose.
+
+## 4. Spotify, "Create playlists" (https://support.spotify.com/us/article/create-playlists/)
+
+**Take:**
+- **Name, then Create**: "Name your playlist, and tap Create". One field, one button.
+
+**Avoid:**
+- Separating "create" from "add": its add flow ("Add to Playlist", "Select a playlist", Done) shows no inline create. YouTube's single sheet is shorter.
+
+## Leads that gave nothing
+
+- **Design Spells** front page: no spell about a locked feature or an unlock moment was listed. Look again in Phase 7 for the unlock animation.
+- **Quran.com collections** (https://quran.com/collections/all): the fetch showed only navigation and a Sign in link, so its signed-out wording couldn't be read.
+- **Page Flows, Duolingo onboarding**: the screen list sits behind its own sign-up, so the step where Duolingo asks couldn't be confirmed.
